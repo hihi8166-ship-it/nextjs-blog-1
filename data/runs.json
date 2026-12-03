@@ -89,7 +89,10 @@
           "detail": "hero: \"small wooden cabin countryside\" → pixabay 1547302 (관련도 0.50)"
         }
       ],
-      "finishedAt": "2026-12-03T12:04:20.466Z"
+      "finishedAt": "2026-12-03T12:04:20.466Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-03T23:16:31.907Z"
     },
     "2026-12-04T16:00+09:00": {
       "slotAt": "2026-12-04T07:00:00.000Z",
