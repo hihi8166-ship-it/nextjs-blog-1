@@ -129,6 +129,132 @@
         }
       ],
       "finishedAt": "2026-12-03T12:33:08.221Z"
+    },
+    "2026-12-05T00:00+09:00": {
+      "slotAt": "2026-12-04T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "workflow_dispatch",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47106893897",
+      "startedAt": "2026-12-03T12:34:29.998Z",
+      "topicKey": "rural-second-home-options",
+      "slug": "5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교",
+      "file": "content/posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교.md",
+      "url": "https://choinseo.site/blog/5%EB%8F%842%EC%B4%8C-%EC%A4%80%EB%B9%84-%EB%86%8D%EB%A7%89-%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0-%EB%86%8D%EC%B4%8C-%EC%A3%BC%ED%83%9D-%EB%B9%84%EA%B5%90",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.8,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"rural-second-home-options\",\"question\":\"5도2촌·세컨하우스 준비: 농막·농촌체류형 쉼터·농촌 주택 비교\",\"facet\":\"관련 법령 정리\",\"evidence\":[\"E1 농지법 시행규칙 제3조의2\",\"E2 농지법 시행규칙 제3조의4\",\"E3 농지법 시행령 제29조\",\"E4 건축법 시행령 제18조\",\"E5 농지법 시행규칙 제65조\",\"E6 농지법 시행령 제2조\",\"E7 건축법 제53조\",\"E8 건축법 시행령 제47조\",\"E9 건축법 시행령 제56조\",\"E10 건축법 시행령 제32조\",\"E11 건축법 시행령 제63조의6\",\"E12 건축법 제44조\",\"E13 건축법 시행령 제53조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "1866498.webp 저장 (1280×753, 133KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural farmhouse countryside\" → pixabay 1866498 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-03T12:52:20.630Z"
+    },
+    "2026-12-05T08:00+09:00": {
+      "slotAt": "2026-12-04T23:00:00.000Z",
+      "status": "held",
+      "attempts": 1,
+      "trigger": "workflow_dispatch",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47106893897",
+      "startedAt": "2026-12-03T12:52:20.638Z",
+      "topicKey": "nongmak-container",
+      "slug": "컨테이너-농막-설치-가설건축물-축조신고와-존치기간",
+      "file": "content/drafts/컨테이너-농막-설치-가설건축물-축조신고와-존치기간.md",
+      "url": null,
+      "aiModel": "EXAONE",
+      "errorKind": "validation",
+      "error": "[unsupported] 표의 ‘구조’ 행 및 “가설건축물에는 공통 기준도 함께 적용됩니다. 철근콘크리트조나 철골철근콘크리트조가 아니어야 하고, 전기·수도·가스 등 새로운 간선 공급설비의 설치를 필요로 하지 않아야 하며, 분양을 목적으로 하는 건축물이어서는 안 됩니다.” — 「건축법 시행령」 제15조 제1항은 ‘법 제20조 제2항 제3호’에서 말하는 허가 기준(구조·존치기간·설치목적 등)을 정의한 조항입니다. 원고가 설명하는 컨테이너 농막은 같은 조 제5항 제8호의 임시창고로서 법 제20조 제3항의 축조신고 대상으로 다루어지는데, 제15조 제1항의 기준이 이러한 신고 대상 가설건축물에도 공통 적용된다는 규정은 제시된 조문에서 확인되지 않습니다. 따라서 위 구조·간선공급설비·분양목적 기준을 신고 대상 컨테이너 농막의 당연한 요건처럼 서술한 부분은 근거 조문만으로는 뒷받침되지 않습니다.",
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"nongmak-container\",\"question\":\"컨테이너 농막 설치 방법: 가설건축물 축조신고와 존치기간\",\"facet\":\"신청·신고 절차\",\"evidence\":[\"E1 건축법 시행령 제15조\",\"E2 건축법 시행령 제15조의2\",\"E3 농지법 시행규칙 제3조의2\",\"E4 건축법 시행령 제15조의3\",\"E5 건축법 제20조\",\"E6 농지법 시행규칙 제3조의4\",\"E7 건축법 시행령 제18조\",\"E8 건축법 시행령 제119조의11\",\"E9 건축법 제3조\",\"E10 건축법 시행령 제117조\",\"E11 건축법 제11조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "hold",
+          "detail": "보류 — [unsupported] 표의 ‘구조’ 행 및 “가설건축물에는 공통 기준도 함께 적용됩니다. 철근콘크리트조나 철골철근콘크리트조가 아니어야 하고, 전기·수도·가스 등 새로운 간선 공급설비의 설치를 필요로 하지 않아야 하며, 분양을 목적으로 하는 건축물이어서는 안 됩니다.” — 「건축법 시행령」 제15조 제1항은 ‘법 제20조 제2항 제3호’에서 말하는 허가 기준(구조·존치기간·설치목적 등)을 정의한 조항입니다. 원고가 설명하는 컨테이너 농막은 같은 조 제5항 제8호의 임시창고로서 법 제20조 제3항의 축조신고 대상으로 다루어지는데, 제15조 제1항의 기준이 이러한 신고 대상 가설건축물에도 공통 적용된다는 규정은 제시된 조문에서 확인되지 않습니다. 따라서 위 구조·간선공급설비·분양목적 기준을 신고 대상 컨테이너 농막의 당연한 요건처럼 서술한 부분은 근거 조문만으로는 뒷받침되지 않습니다."
+        },
+        {
+          "type": "image",
+          "detail": "1845350.webp 저장 (1280×853, 129KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"storage container farmland\" → pixabay 1845350 (관련도 0.67)"
+        },
+        {
+          "type": "image",
+          "detail": "\"container shed awning\"와 관련된 사진이 없어 넣지 않음"
+        }
+      ],
+      "finishedAt": "2026-12-03T13:27:08.497Z"
+    },
+    "2026-12-05T16:00+09:00": {
+      "slotAt": "2026-12-05T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "workflow_dispatch",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47106893897",
+      "startedAt": "2026-12-03T13:27:08.505Z",
+      "topicKey": "shelter-duration-extension",
+      "slug": "농촌체류형-쉼터-존치기간과-연장-절차",
+      "file": "content/posts/농촌체류형-쉼터-존치기간과-연장-절차.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0-%EC%A1%B4%EC%B9%98%EA%B8%B0%EA%B0%84%EA%B3%BC-%EC%97%B0%EC%9E%A5-%EC%A0%88%EC%B0%A8",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"shelter-duration-extension\",\"question\":\"농촌체류형 쉼터는 몇 년 둘 수 있나요? 존치기간과 연장 절차\",\"facet\":\"처리 기간\",\"evidence\":[\"E1 건축법 시행령 제15조의3\",\"E2 건축법 시행령 제15조의2\",\"E3 농지법 시행규칙 제3조의4\",\"E4 건축법 시행령 제15조\",\"E5 건축법 제20조\",\"E6 건축법 시행령 제117조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "1886620.webp 저장 (1280×853, 473KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural cabin farmland\" → pixabay 1886620 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-03T13:41:31.902Z"
     }
   }
 }
