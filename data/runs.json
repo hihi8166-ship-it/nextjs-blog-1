@@ -44,7 +44,10 @@
           "detail": "자매 사이트 연결: 관광농원 부지가 농지라면: 농지전용허가 기준과 절차 (https://www.aiden.co.im/blog/%EA%B4%80%EA%B4%91%EB%86%8D%EC%9B%90-%EB%B6%80%EC%A7%80%EA%B0%80-%EB%86%8D%EC%A7%80%EB%9D%BC%EB%A9%B4-%EB%86%8D%EC%A7%80%EC%A0%84%EC%9A%A9%ED%97%88%EA%B0%80-%EA%B8%B0%EC%A4%80%EA%B3%BC-%EC%A0%88%EC%B0%A8)"
         }
       ],
-      "finishedAt": "2026-12-03T11:38:37.885Z"
+      "finishedAt": "2026-12-03T11:38:37.885Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-03T15:29:41.280Z"
     },
     "2026-12-04T08:00+09:00": {
       "slotAt": "2026-12-03T23:00:00.000Z",
