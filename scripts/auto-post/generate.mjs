@@ -18,7 +18,7 @@ import { CATEGORY_SLUGS, repairQuotes, validateDraft } from "./validate.mjs";
 
 const MAX_REVISIONS = 2;
 const SLOT_BUDGET_MS = 60 * 60_000; // 회차 하나에 쓰는 최대 시간
-const RUN_BUDGET_MS = 170 * 60_000; // 워크플로 제한(180분) 전에 정리하고 커밋 단계로 넘긴다
+const RUN_BUDGET_MS = 280 * 60_000; // 워크플로 제한(300분) 전에 정리하고 커밋 단계로 넘긴다
 
 /** 생성 모드: 다가오는 회차 중 글이 없는 회차를 채운다 */
 export async function generateMode({ dryRun, trigger, topic: forcedTopic, now = new Date() }) {
@@ -101,6 +101,10 @@ export const HERO_FALLBACK = {
   "농촌체류형-쉼터": [
     { query: "small cabin countryside", alt: "시골 들판에 지어진 작은 오두막" },
     { query: "tiny house nature", alt: "자연 속에 놓인 소형 주택" },
+  ],
+  "농지-취득-관리": [
+    { query: "farmland field aerial", alt: "위에서 내려다본 구획된 농경지" },
+    { query: "vegetable garden field", alt: "채소가 자라는 텃밭" },
   ],
   "건축-소방-위생": [
     { query: "fire extinguisher", alt: "벽에 걸린 소화기" },

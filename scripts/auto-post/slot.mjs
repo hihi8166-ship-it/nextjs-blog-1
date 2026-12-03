@@ -20,8 +20,8 @@ export function currentSlot(now = new Date()) {
   return candidates.filter((s) => s.at <= now).at(-1);
 }
 
-/** 미리 만들어 둘 글 수 (회차 3개 = 1일치). 생성이 실패해도 다음 생성 실행(4시간 뒤)이 다시 채운다. */
-export const DRAFTS_AHEAD = 3;
+/** 미리 만들어 둘 글 수 (회차 6개 = 2일치). 생성이 하루 실패해도 발행이 끊기지 않는다. */
+export const DRAFTS_AHEAD = 6;
 
 /**
  * 초안을 만들 회차: now + leadMinutes 이후의 다가오는 회차 count개.

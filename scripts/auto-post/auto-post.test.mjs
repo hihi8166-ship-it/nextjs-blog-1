@@ -29,10 +29,13 @@ test("지난 가장 최근 회차를 KST로 계산한다", () => {
   assert.equal(currentSlot(new Date("2026-12-03T15:00:00Z")).key, "2026-12-04T00:00+09:00"); // KST 자정
 });
 
-test("생성 대상 회차: 1시간 이후의 다가오는 3개 회차", () => {
-  // KST 10:30 실행 → 오늘 16:00, 내일 00:00·08:00
+test("생성 대상 회차: 1시간 이후의 다가오는 6개 회차 (2일치)", () => {
+  // KST 10:30 실행 → 오늘 16:00부터 모레 08:00까지
   const keys = upcomingSlots(new Date("2026-12-03T01:30:00Z")).map((s) => s.key);
-  assert.deepEqual(keys, ["2026-12-03T16:00+09:00", "2026-12-04T00:00+09:00", "2026-12-04T08:00+09:00"]);
+  assert.deepEqual(keys, [
+    "2026-12-03T16:00+09:00", "2026-12-04T00:00+09:00", "2026-12-04T08:00+09:00",
+    "2026-12-04T16:00+09:00", "2026-12-05T00:00+09:00", "2026-12-05T08:00+09:00",
+  ]);
   // KST 15:30 → 16:00은 1시간 안이라 제외
   assert.equal(upcomingSlots(new Date("2026-12-03T06:30:00Z"))[0].key, "2026-12-04T00:00+09:00");
 });
@@ -143,6 +146,14 @@ test("이미 쓴 주제(보류 초안 포함)는 후보에서 빠지고 최근 �
   assert.ok(!ranked.some((t) => t.key === "minbak-who-can-report" || t.key === "nongmak-standard"));
   const firstFacet = TOPICS.find((t) => t.key === "minbak-who-can-report").facet;
   assert.notEqual(ranked[0].facet, firstFacet);
+});
+
+test("검색 수요가 큰 주제(popular)를 먼저 고른다", () => {
+  for (const seed of [1, 7, 42, 999, 123456]) {
+    const top5 = rankTopics([], seed).slice(0, 5);
+    assert.ok(top5.every((t) => (t.popular ?? 0) >= 2), `seed ${seed}: ${top5.map((t) => t.key).join(", ")}`);
+  }
+  assert.ok(TOPICS.filter((t) => (t.popular ?? 0) >= 2).length >= 20);
 });
 
 test("같은 주제 key나 비슷한 제목의 글을 겹침으로 찾는다", () => {

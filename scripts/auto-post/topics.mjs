@@ -47,7 +47,8 @@ export function findOverlap(topic, posts) {
 /**
  * 이번 회차 주제 후보를 우선순위대로 반환한다.
  * - 이미 쓴 주제(topicKey, 보류 초안 포함)는 제외
- * - 최근 2편과 같은 유형(facet)·직전 글과 같은 대상(subject)은 뒤로
+ * - 검색 수요가 큰 주제(popular 0~3)를 앞으로: 많은 사람이 찾는 질문부터 쓴다
+ * - 최근 2편과 같은 유형(facet)·직전 글과 같은 대상(subject)은 뒤로 (같은 종류 글이 몰리지 않게)
  * posts는 최신순
  */
 export function rankTopics(posts, seed = Date.now()) {
@@ -60,7 +61,7 @@ export function rankTopics(posts, seed = Date.now()) {
 
   return TOPICS.filter((t) => !used.has(t.key))
     .map((t) => {
-      let score = random();
+      let score = random() + (t.popular ?? 0) * 1.2;
       if (recentFacets.includes(t.facet)) score -= 2;
       if (lastSubject && t.subject === lastSubject) score -= 1;
       return { topic: t, score };

@@ -30,7 +30,7 @@ export function checkTitle(title) {
   const counts = new Map();
   for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
   for (const [w, c] of counts) if (c >= 3) problems.push(`제목에 "${w}"를 ${c}번 반복했습니다`);
-  const kwRepeat = (title.match(/농어촌민박|민박|농막|농촌체류형|쉼터|신고|허가/g) ?? []).length;
+  const kwRepeat = (title.match(/농어촌민박|민박|농막|농촌체류형|쉼터|농지|신고|허가/g) ?? []).length;
   if (kwRepeat >= 4) problems.push("제목에 키워드를 반복 나열하지 마세요");
   return problems;
 }
