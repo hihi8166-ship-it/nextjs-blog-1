@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)data'",
+  "crons": [
+    { "path": "/api/cron/auto-post?mode=publish", "schedule": "5 15 * * *" },
+    { "path": "/api/cron/auto-post?mode=publish", "schedule": "5 23 * * *" },
+    { "path": "/api/cron/auto-post?mode=publish", "schedule": "5 7 * * *" },
+    { "path": "/api/cron/auto-post?mode=generate", "schedule": "30 1 * * *" },
+    { "path": "/api/cron/auto-post?mode=generate", "schedule": "30 5 * * *" }
+  ]
+}
