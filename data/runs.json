@@ -1,0 +1,134 @@
+{
+  "runs": {
+    "2026-12-04T00:00+09:00": {
+      "slotAt": "2026-12-03T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "workflow_dispatch",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47093349339",
+      "startedAt": "2026-12-03T11:11:03.005Z",
+      "topicKey": "farmland-facilities-overview",
+      "slug": "농지에-둘-수-있는-시설-농막-농촌체류형-쉼터-화장실-주차장",
+      "file": "content/posts/농지에-둘-수-있는-시설-농막-농촌체류형-쉼터-화장실-주차장.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%A7%80%EC%97%90-%EB%91%98-%EC%88%98-%EC%9E%88%EB%8A%94-%EC%8B%9C%EC%84%A4-%EB%86%8D%EB%A7%89-%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0-%ED%99%94%EC%9E%A5%EC%8B%A4-%EC%A3%BC%EC%B0%A8%EC%9E%A5",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"farmland-facilities-overview\",\"question\":\"농지에 둘 수 있는 시설 정리: 농막·쉼터·화장실·주차장 관련 농지법령\",\"facet\":\"관련 법령 정리\",\"evidence\":[\"E1 농지법 시행규칙 제3조의4\",\"E2 농지법 시행령 제2조\",\"E3 농지법 시행령 제29조\",\"E4 농지법 시행규칙 제65조\",\"E5 농지법 시행규칙 제3조의2\",\"E6 농지법 제2조\",\"E7 농지법 시행령 제30조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 4건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "192058.webp 저장 (1280×960, 480KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farmland storage shed\" → pixabay 192058 (관련도 0.67)"
+        },
+        {
+          "type": "links",
+          "detail": "자매 사이트 연결: 관광농원 부지가 농지라면: 농지전용허가 기준과 절차 (https://www.aiden.co.im/blog/%EA%B4%80%EA%B4%91%EB%86%8D%EC%9B%90-%EB%B6%80%EC%A7%80%EA%B0%80-%EB%86%8D%EC%A7%80%EB%9D%BC%EB%A9%B4-%EB%86%8D%EC%A7%80%EC%A0%84%EC%9A%A9%ED%97%88%EA%B0%80-%EA%B8%B0%EC%A4%80%EA%B3%BC-%EC%A0%88%EC%B0%A8)"
+        }
+      ],
+      "finishedAt": "2026-12-03T11:38:37.885Z"
+    },
+    "2026-12-04T08:00+09:00": {
+      "slotAt": "2026-12-03T23:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "workflow_dispatch",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47093349339",
+      "startedAt": "2026-12-03T11:38:37.894Z",
+      "topicKey": "shelter-requirements",
+      "slug": "농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고",
+      "file": "content/posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0-%EC%84%A4%EC%B9%98-%EC%9A%94%EA%B1%B4-%EC%97%B0%EB%A9%B4%EC%A0%81-%EC%9A%A9%EB%8F%84-%EA%B0%80%EC%84%A4%EA%B1%B4%EC%B6%95%EB%AC%BC-%EC%8B%A0%EA%B3%A0",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"shelter-requirements\",\"question\":\"농촌체류형 쉼터 설치 요건: 연면적·용도·필수 신고\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 시행규칙 제3조의4\",\"E2 농지법 시행규칙 제65조\",\"E3 농지법 시행령 제2조\",\"E4 농지법 시행령 제29조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 3건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "1547302.webp 저장 (1280×853, 296KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"small wooden cabin countryside\" → pixabay 1547302 (관련도 0.50)"
+        }
+      ],
+      "finishedAt": "2026-12-03T12:04:20.466Z"
+    },
+    "2026-12-04T16:00+09:00": {
+      "slotAt": "2026-12-04T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "workflow_dispatch",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47093349339",
+      "startedAt": "2026-12-03T12:04:20.477Z",
+      "topicKey": "minbak-penalties",
+      "slug": "농어촌민박-무신고-운영-적용될-수-있는-벌칙과-과태료",
+      "file": "content/posts/농어촌민박-무신고-운영-적용될-수-있는-벌칙과-과태료.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%96%B4%EC%B4%8C%EB%AF%BC%EB%B0%95-%EB%AC%B4%EC%8B%A0%EA%B3%A0-%EC%9A%B4%EC%98%81-%EC%A0%81%EC%9A%A9%EB%90%A0-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%B2%8C%EC%B9%99%EA%B3%BC-%EA%B3%BC%ED%83%9C%EB%A3%8C",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"minbak-penalties\",\"question\":\"신고 없이 민박을 운영하면 어떤 벌칙·과태료를 받나요?\",\"facet\":\"위반·처분 사유\",\"evidence\":[\"E1 농어촌정비법 제130조\",\"E2 농어촌정비법 제132조\",\"E3 농어촌정비법 시행규칙 제49조의3\",\"E4 농어촌정비법 제86조의3\",\"E5 농어촌정비법 제86조의4\",\"E6 농어촌정비법 제86조의2\",\"E7 농어촌정비법 시행규칙 제49조\",\"E8 농어촌정비법 제86조\",\"E9 농어촌정비법 시행규칙 제51조\",\"E10 농어촌정비법 제88조\",\"E11 농어촌정비법 제90조\",\"E12 농어촌정비법 제118조\",\"E13 농어촌정비법 제119조\",\"E14 농어촌정비법 시행규칙 제49조의2\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "832079.webp 저장 (1280×853, 86KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural homestay countryside\" → pixabay 832079 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-03T12:33:08.221Z"
+    }
+  }
+}
