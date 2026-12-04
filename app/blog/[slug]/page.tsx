@@ -10,7 +10,7 @@ import PostInfo from "@/components/PostInfo";
 import ShareButton from "@/components/ShareButton";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { getPostBySlug, getPostsByCategory, getPublishedPosts, postDescription } from "@/lib/posts";
-import { OPERATOR_NAME, OPERATOR_URL, RSS_ALTERNATE, SITE_LOCALE, SITE_NAME, SITE_URL, absoluteUrl, categoryPath, getCategory, postPath } from "@/lib/site";
+import { RSS_ALTERNATE, SITE_LOCALE, SITE_NAME, SITE_URL, absoluteUrl, categoryPath, getCategory, postPath } from "@/lib/site";
 import { normalizeSlug } from "@/lib/slug";
 
 // 완성된 정적 페이지만 내보낸다: 빌드 뒤에 공개된 글도 첫 요청 때 페이지 전체를 만든 뒤 응답하므로
@@ -76,7 +76,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const url = absoluteUrl(postPath(post.slug));
   const heroImage = post.images.find((img) => img.role === "hero" && img.url === post.thumbnail);
 
-  // 페이지에 실제로 보이는 내용과 같은 값만 넣는다 (제목·요약·이미지·날짜·운영자·근거 자료)
+  // 페이지에 실제로 보이는 내용과 같은 값만 넣는다 (제목·요약·이미지·날짜·참고한 법령)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -85,7 +85,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     image: post.thumbnail ? [absoluteUrl(post.thumbnail)] : undefined,
     datePublished: post.publishAt,
     dateModified: post.updatedAt,
-    author: { "@type": "Organization", name: OPERATOR_NAME, url: OPERATOR_URL },
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
@@ -106,7 +106,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       )}
       <article>
         <header className="mb-8">
-          <nav aria-label="breadcrumb" className="mb-3 text-sm text-stone-500">
+          <nav aria-label="breadcrumb" className="mb-3 text-sm text-ink-soft">
             <Link href="/" className="hover:underline">홈</Link>
             {category && (
               <>
@@ -116,8 +116,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             )}
           </nav>
           {/* 페이지의 유일한 h1 */}
-          <h1 className="text-2xl font-extrabold leading-tight text-stone-900 sm:text-4xl">{post.title}</h1>
-          <p className="mt-4 text-sm text-stone-500">
+          <h1 className="font-serif text-2xl font-bold leading-snug text-ink sm:text-4xl">{post.title}</h1>
+          <p className="mt-4 text-sm text-ink-soft">
             <time dateTime={post.publishAt}>{formatDate(post.publishAt)}</time>
             {updatedShown && (
               <>
@@ -136,11 +136,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 height={675}
                 priority
                 sizes="(max-width: 768px) 100vw, 768px"
-                className="aspect-[16/9] w-full rounded-xl object-cover"
+                className="aspect-[16/9] w-full rounded-sm object-cover"
               />
               {heroImage && (
-                <figcaption className="mt-2 text-xs text-stone-500">
-                  예시 사진 ·{" "}
+                <figcaption className="mt-2 text-xs text-ink-soft">
+                  사진:{" "}
                   {heroImage.pageURL ? (
                     <a href={heroImage.pageURL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
                       {heroImage.source} {heroImage.author}
@@ -160,7 +160,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         {post.tags.length > 0 && (
           <ul className="mt-10 flex flex-wrap gap-2" aria-label="태그">
             {post.tags.map((tag) => (
-              <li key={tag} className="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-600">#{tag}</li>
+              <li key={tag} className="rounded-full bg-paper-dark px-3 py-1 text-sm text-ink-soft">#{tag}</li>
             ))}
           </ul>
         )}

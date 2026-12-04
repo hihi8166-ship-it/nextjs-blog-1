@@ -12,7 +12,7 @@ const limiter = createRateLimiter({ windowMs: 10 * 60_000, max: 3 });
 
 /**
  * 문의 남기기 제출: 운영자 메일로 바로 보낸다. 사이트·저장소·DB에는 저장하지 않는다.
- * 메일 발송에 실패하면 문의가 남지 않으므로 방문자에게 전화 연락을 안내한다.
+ * 메일 발송에 실패하면 문의가 남지 않으므로 방문자에게 다시 시도하도록 안내한다.
  */
 export async function submitInquiry(_prev: InquiryState, formData: FormData): Promise<InquiryState> {
   const check = checkInquiry(formData);
@@ -25,7 +25,7 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
   if (!limiter.take(ipKey)) return { error: "짧은 시간에 너무 많이 보내셨어요. 잠시 후 다시 시도해 주세요." };
 
   if (!(await sendInquiryMail(check.value))) {
-    return { error: "문의를 보내지 못했습니다. 잠시 후 다시 시도하거나 전화로 연락해 주세요." };
+    return { error: "문의를 보내지 못했습니다. 잠시 후 다시 시도해 주세요." };
   }
   return { ok: true };
 }

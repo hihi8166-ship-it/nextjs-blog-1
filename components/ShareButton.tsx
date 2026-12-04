@@ -6,7 +6,7 @@ import type { PostSource } from "@/lib/posts";
 const noopSubscribe = () => () => {};
 
 /**
- * 글 우측 하단 고정 "공유하기" 버튼.
+ * 글 우측 하단 고정 "보내기" 버튼.
  * 누르면 공유 수단과 함께 이 글이 참조한 원문(출처)을 보여준다.
  */
 export default function ShareButton({ url, title, sources }: { url: string; title: string; sources: PostSource[] }) {
@@ -63,12 +63,12 @@ export default function ShareButton({ url, title, sources }: { url: string; titl
       {open && (
         <div
           role="dialog"
-          aria-label="공유하기"
-          className="max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-stone-200 bg-white p-5 text-sm shadow-xl"
+          aria-label="이 글 보내기"
+          className="max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-sm border border-line bg-white p-5 text-sm shadow-xl"
         >
-          <p className="font-bold text-stone-900">이 글 공유하기</p>
+          <p className="font-bold text-ink">이 글 보내기</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={copyLink} className="rounded-full bg-emerald-700 px-3 py-1.5 font-medium text-white hover:bg-emerald-800">
+            <button type="button" onClick={copyLink} className="rounded-full bg-ink px-3 py-1.5 font-medium text-white hover:bg-clay-dark">
               {copied ? "복사됨 ✓" : "링크 복사"}
             </button>
             {links.map((l) => (
@@ -77,29 +77,29 @@ export default function ShareButton({ url, title, sources }: { url: string; titl
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-stone-300 px-3 py-1.5 hover:bg-stone-50"
+                className="rounded-full border border-line px-3 py-1.5 hover:bg-paper-dark"
               >
                 {l.name}
               </a>
             ))}
             {canNativeShare && (
-              <button type="button" onClick={nativeShare} className="rounded-full border border-stone-300 px-3 py-1.5 hover:bg-stone-50">
+              <button type="button" onClick={nativeShare} className="rounded-full border border-line px-3 py-1.5 hover:bg-paper-dark">
                 다른 앱
               </button>
             )}
           </div>
 
-          <div className="mt-5 border-t border-stone-200 pt-4">
-            <p className="font-bold text-stone-900">참조한 내용</p>
+          <div className="mt-5 border-t border-line pt-4">
+            <p className="font-bold text-ink">참조한 내용</p>
             {sources.length === 0 ? (
-              <p className="mt-2 text-stone-500">외부 글을 참조하지 않고 작성한 글입니다.</p>
+              <p className="mt-2 text-ink-soft">외부 글을 참조하지 않고 작성한 글입니다.</p>
             ) : (
               <>
-                <p className="mt-1 text-stone-500">이 글은 아래 원문을 인용해 작성했습니다.</p>
+                <p className="mt-1 text-ink-soft">이 글은 아래 원문을 인용해 작성했습니다.</p>
                 <ul className="mt-3 flex flex-col gap-3">
                   {sources.map((s) => (
-                    <li key={s.url} className="rounded-lg bg-stone-50 p-3">
-                      <a href={s.url} target="_blank" rel="noopener" className="font-medium text-emerald-800 underline underline-offset-2">
+                    <li key={s.url} className="rounded-sm bg-paper-dark p-3">
+                      <a href={s.url} target="_blank" rel="noopener" className="font-medium text-clay-dark underline underline-offset-2">
                         {s.title}
                       </a>
                     </li>
@@ -115,7 +115,7 @@ export default function ShareButton({ url, title, sources }: { url: string; titl
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-3 font-semibold text-white shadow-lg hover:bg-emerald-800"
+        className="flex items-center gap-2 rounded-full bg-ink px-4 py-3 font-semibold text-white shadow-lg hover:bg-clay-dark"
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="18" cy="5" r="3" />
@@ -123,7 +123,7 @@ export default function ShareButton({ url, title, sources }: { url: string; titl
           <circle cx="18" cy="19" r="3" />
           <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
         </svg>
-        공유하기
+        보내기
       </button>
     </div>
   );

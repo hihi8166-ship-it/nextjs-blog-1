@@ -39,7 +39,7 @@ export default function PostBody({ content, fallbackAlt }: { content: string; fa
           height={675}
           sizes="(max-width: 768px) 100vw, 768px"
           unoptimized={!isLocal(src)}
-          className="h-auto w-full rounded-lg"
+          className="h-auto w-full rounded-sm"
         />
       );
     },

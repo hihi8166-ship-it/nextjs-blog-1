@@ -3,7 +3,7 @@
 //  - 미통과        → content/drafts/<slug>.md (reviewNotes에 사유. 운영자가 고쳐 content/posts로 옮겨야 공개)
 //  - 이미지는 public/images/pixabay/<id>.webp, 회차 기록은 data/runs.json. 커밋·푸시는 워크플로가 한다.
 
-import { SISTER_SITE, SITE_URL } from "../../lib/site.ts";
+import { SITE_URL } from "../../lib/site.ts";
 import { slugify } from "../../lib/slug.ts";
 import { GITHUB_RUN, IMAGES_DIR, SourceError, createNotes, env, errorKind, kstYmd, redact, requireEnv, summary } from "./common.mjs";
 import { buildReferences, composeMarkdown, reviewText } from "./compose.mjs";
@@ -131,26 +131,6 @@ export function usedPixabayIds(posts) {
     }
   }
   return ids;
-}
-
-/** 자매 사이트(관광농원·야영장·농지전용 안내) RSS에서 주제와 이어지는 글 1개. 없으면 사이트 첫 화면 */
-export function pickSisterPost(items, words) {
-  if (!words?.length) return null;
-  const hit = items.find((it) => words.some((w) => it.title.includes(w)));
-  return hit ? { ...hit, siteName: SISTER_SITE.name } : { title: `${SISTER_SITE.name} 첫 화면`, url: SISTER_SITE.url, siteName: SISTER_SITE.name };
-}
-
-export function parseRssItems(xml) {
-  const decode = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').trim();
-  return [...String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)]
-    .map((m) => ({ title: decode(m[1].match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? ""), url: decode(m[1].match(/<link>([\s\S]*?)<\/link>/)?.[1] ?? "") }))
-    .filter((it) => it.title && /^https:\/\/(www\.)?aiden\.co\.im\//.test(it.url));
-}
-
-async function fetchSisterItems() {
-  const res = await fetch(`${SISTER_SITE.url}/rss.xml`, { signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return parseRssItems(await res.text());
 }
 
 /** 한국 시간 회차 → publishAt 문자열 (예: 2026-12-05T08:00:00+09:00) */
@@ -291,23 +271,10 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
   if (!hero) note("image", "대표 이미지를 찾지 못함 — 이미지 없이 저장");
   for (const spec of draft.images.inline.filter((i) => i.after_section >= 0 && i.after_section < draft.sections.length)) await place(spec, "inline");
 
-  // 5. 자매 사이트 연결 (관광농원·야영장·농지전용으로 이어지는 주제만, 1개)
-  let sisterPost = null;
-  if (topic.sister?.length) {
-    let items = [];
-    try {
-      items = await fetchSisterItems();
-    } catch (e) {
-      note("links", `${SISTER_SITE.url}/rss.xml 조회 실패: ${e.message} — 첫 화면으로 연결`);
-    }
-    sisterPost = pickSisterPost(items, topic.sister);
-    note("links", `자매 사이트 연결: ${sisterPost.title} (${sisterPost.url})`);
-  }
-
-  // 6. 본문 조립
+  // 5. 본문 조립
   const references = buildReferences(draft, evidence);
   const allowedPaths = new Set(relatedPosts.map((p) => `/blog/${p.slug}`.normalize("NFC")));
-  const { content, removedLinks } = composeMarkdown(draft, { references, checkedDate, allowedPaths, inlineImages: images.filter((i) => i.role === "inline"), sisterPost });
+  const { content, removedLinks } = composeMarkdown(draft, { references, checkedDate, allowedPaths, inlineImages: images.filter((i) => i.role === "inline") });
   if (removedLinks.length) note("links", `허용되지 않은 링크 제거: ${removedLinks.join(", ")}`);
 
   const slug = uniqueSlug(slugify(draft.title) || `글-${Date.now()}`, files);

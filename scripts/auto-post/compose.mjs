@@ -1,5 +1,5 @@
 // 검증된 원고 → 게시글 Markdown
-// 구성: 서론 → 본론(## 소주제, 필요 시 본문 이미지) → 결론 → 관할 기관에 확인할 사항 → 근거 자료
+// 구성: 서론 → 본론(## 소주제, 필요 시 본문 이미지) → 결론 → 신청 전에 관청에 물어볼 것 → 참고한 법령
 
 import { sanitizeLinks } from "./validate.mjs";
 
@@ -17,29 +17,27 @@ export function buildReferences(draft, evidence) {
 }
 
 function imageBlock(img) {
-  return `![${img.alt}](${img.url})\n\n*예시 사진 · Pixabay ${img.author} · ${img.license}*`;
+  return `![${img.alt}](${img.url})\n\n*사진: Pixabay ${img.author} (${img.license})*`;
 }
 
 /**
  * 반환: { content, removedLinks }
  * inlineImages: [{ after_section, url, alt, author, license }]
  */
-export function composeMarkdown(draft, { references, checkedDate, allowedPaths, inlineImages = [], sisterPost = null }) {
+export function composeMarkdown(draft, { references, checkedDate, allowedPaths, inlineImages = [] }) {
   const blocks = [draft.intro];
   draft.sections.forEach((s, i) => {
     blocks.push(`## ${s.heading}`, s.body);
     for (const img of inlineImages.filter((im) => im.after_section === i)) blocks.push(imageBlock(img));
   });
   blocks.push(`## ${draft.conclusion.heading}`, draft.conclusion.body);
-  // 관광농원·야영장·농지전용처럼 다른 사이트에서 다루는 주제로 이어질 때만 1개 연결한다
-  if (sisterPost) blocks.push(`> 함께 보면 좋은 글: [${sisterPost.title}](${sisterPost.url}) — ${sisterPost.siteName}`);
-  blocks.push("## 관할 기관에 확인할 사항", draft.to_confirm.map((t) => `- [ ] ${t}`).join("\n"));
+  blocks.push("## 신청 전에 관청에 물어볼 것", draft.to_confirm.map((t) => `- [ ] ${t}`).join("\n"));
   blocks.push(
-    "## 근거 자료",
+    "## 참고한 법령",
     [
-      `자료 확인일: ${checkedDate} · 적용 범위: ${draft.scope}`,
+      `법령 원문 확인: ${checkedDate} · 범위: ${draft.scope}`,
       "",
-      ...references.map((r) => `- [「${r.title}」](${r.url}) ${r.articles.join(", ")} — 국가법령정보센터, 시행 ${r.effectiveDate}`),
+      ...references.map((r) => `- [「${r.title}」](${r.url}) ${r.articles.join(", ")} · 시행 ${r.effectiveDate} (국가법령정보센터 원문)`),
     ].join("\n"),
   );
   const raw = blocks.join("\n\n").replace(/\n{3,}/g, "\n\n").trim();

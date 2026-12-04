@@ -44,11 +44,11 @@ export default async function CategoryPage({ params }: PageProps<"/category/[cat
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      <nav aria-label="breadcrumb" className="mb-4 text-sm text-stone-500">
+      <nav aria-label="breadcrumb" className="mb-4 text-sm text-ink-soft">
         <Link href="/" className="hover:underline">홈</Link> <span aria-hidden>›</span> {category.name}
       </nav>
-      <h1 className="text-2xl font-extrabold text-stone-900 sm:text-3xl">{category.name}</h1>
-      <p className="mb-8 mt-2 text-stone-600">{category.description}</p>
+      <h1 className="font-serif text-2xl font-bold text-ink sm:text-3xl">{category.name}</h1>
+      <p className="mb-8 mt-2 text-ink-soft">{category.description}</p>
       <h2 className="sr-only">글 목록</h2>
       <PostList posts={posts} />
     </main>

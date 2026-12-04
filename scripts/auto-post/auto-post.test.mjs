@@ -10,7 +10,7 @@ import { CATEGORIES } from "../../lib/site.ts";
 import { redact } from "./common.mjs";
 import { buildReferences, composeMarkdown } from "./compose.mjs";
 import { normalizeDraft } from "./exaone.mjs";
-import { parseRssItems, pickSisterPost, publishAtOf, usedPixabayIds } from "./generate.mjs";
+import { publishAtOf, usedPixabayIds } from "./generate.mjs";
 import { keyExpiry } from "./health.mjs";
 import { LAWS, norm, parseArticles, parseHistory, pickCurrentVersion, selectEvidence } from "./laws.mjs";
 import { relevance, toWebp } from "./pixabay.mjs";
@@ -259,26 +259,26 @@ test("근거와 맞는 원고는 통과하고, 근거 없는 수치·작성자 �
   assert.ok(kinds.includes("format"));
 });
 
-test("링크: 허용한 내부 글·go.kr·운영자 블로그·자매 사이트만 남긴다", () => {
+test("링크: 허용한 내부 글·go.kr만 남기고 다른 사이트 링크(블로그·다른 운영 사이트 포함)는 뺀다", () => {
   const md = "[a](/blog/허용) [b](/blog/없는글) [c](https://www.law.go.kr/x) [d](https://example.com) [e](https://blog.naver.com/bsgbusiness/1) [f](https://www.aiden.co.im/blog/x)";
   const { markdown, removed } = sanitizeLinks(md, new Set(["/blog/허용"]));
   assert.match(markdown, /\[a\]\(\/blog\/%ED/);
   assert.match(markdown, /\[c\]\(https:\/\/www\.law\.go\.kr\/x\)/);
-  assert.match(markdown, /\[e\]\(https:\/\/blog\.naver\.com/);
-  assert.match(markdown, /\[f\]\(https:\/\/www\.aiden\.co\.im/);
-  assert.deepEqual(removed, ["/blog/없는글", "https://example.com"]);
+  assert.doesNotMatch(markdown, /naver|aiden/);
+  assert.deepEqual(removed, ["/blog/없는글", "https://example.com", "https://blog.naver.com/bsgbusiness/1", "https://www.aiden.co.im/blog/x"]);
 });
 
-test("본문에 확인일·적용 범위·근거 링크·확인 항목·자매 사이트 링크가 들어간다", () => {
+test("본문에 확인일·범위·법령 링크·물어볼 것이 들어가고, 다른 사이트 링크는 빠진다", () => {
   const d = goodDraft();
   const references = buildReferences(d, evidence);
   assert.equal(references.length, 2); // 농지법 시행규칙(2개 조문) + 건축법
-  const { content } = composeMarkdown(d, { references, checkedDate: "2026-12-03", allowedPaths: new Set(), sisterPost: { title: "농지전용 허가 절차", url: "https://www.aiden.co.im/blog/x", siteName: "관광농원·숲속야영장 허가 가이드" } });
-  assert.match(content, /## 관할 기관에 확인할 사항/);
+  const { content } = composeMarkdown(d, { references, checkedDate: "2026-12-03", allowedPaths: new Set() });
+  assert.match(content, /## 신청 전에 관청에 물어볼 것/);
+  assert.match(content, /## 참고한 법령/);
   assert.match(content, /- \[ \] 해당 필지/);
-  assert.match(content, /자료 확인일: 2026-12-03/);
+  assert.match(content, /법령 원문 확인: 2026-12-03/);
   assert.match(content, /\[「농지법 시행규칙」\]\(https:\/\/www\.law\.go\.kr\/x\) 제3조의2\(농막 등의 범위\), 제3조의4/);
-  assert.match(content, /함께 보면 좋은 글: \[농지전용 허가 절차\]\(https:\/\/www\.aiden\.co\.im\/blog\/x\)/);
+  assert.doesNotMatch(content, /함께 보면 좋은 글/);
 });
 
 test("모델 응답을 정규화한다 (## 소제목은 ###로 낮춤)", () => {
@@ -308,17 +308,6 @@ test("가로 1600px 이하 WebP로 바꾼다", async () => {
 test("다른 글이 쓴 Pixabay 사진 id를 모은다", () => {
   const ids = usedPixabayIds([samplePost(), { thumbnail: null, images: [{ url: "/images/pixabay/456.webp" }, { url: "https://cdn.example/x.jpg", pageURL: "https://pixabay.com/photos/farm-789/" }] }]);
   assert.deepEqual([...ids].sort(), ["123", "456", "789"]);
-});
-
-// ── 자매 사이트 ─────────────────────────────────────
-test("자매 사이트 RSS에서 주제 단어가 든 글을 고르고, 없으면 첫 화면으로 연결한다", () => {
-  const xml = `<rss><channel><item><title><![CDATA[농지전용 허가 절차 정리]]></title><link>https://www.aiden.co.im/blog/a</link></item>
-<item><title>남의 글</title><link>https://evil.example/x</link></item></channel></rss>`;
-  const items = parseRssItems(xml);
-  assert.equal(items.length, 1);
-  assert.equal(pickSisterPost(items, ["농지전용"]).url, "https://www.aiden.co.im/blog/a");
-  assert.equal(pickSisterPost(items, ["관광농원"]).url, "https://www.aiden.co.im");
-  assert.equal(pickSisterPost(items, undefined), null);
 });
 
 // ── 공개 확인 ─────────────────────────────────────

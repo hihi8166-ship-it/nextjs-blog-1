@@ -3,7 +3,6 @@
 import { useActionState, useState } from "react";
 import { submitInquiry } from "@/app/inquiry-actions";
 import { LIMITS } from "@/lib/inquiry";
-import { CONTACT_PHONE, CONTACT_PHONE_HREF } from "@/lib/site";
 
 /** "문의글 남기기" (/contact 페이지) */
 export default function InquiryForm() {
@@ -12,28 +11,22 @@ export default function InquiryForm() {
   const [startedAt, setStartedAt] = useState(0);
 
   return (
-    <section aria-labelledby="inquiry-heading" className="grid gap-6 rounded-2xl bg-emerald-50 p-5 ring-1 ring-emerald-100 sm:p-8 md:grid-cols-5">
+    <section aria-labelledby="inquiry-heading" className="grid gap-6 rounded-sm bg-clay-soft p-5 ring-1 ring-line sm:p-8 md:grid-cols-5">
       <div className="md:col-span-2">
         {/* 문의 페이지의 유일한 h1 */}
-        <h1 id="inquiry-heading" className="text-2xl font-extrabold text-stone-900 sm:text-3xl">
+        <h1 id="inquiry-heading" className="font-serif text-2xl font-bold text-ink sm:text-3xl">
           문의글 남기기
         </h1>
-        <p className="mt-2 text-stone-600">
+        <p className="mt-2 text-ink-soft">
           농어촌민박 신고, 농막·농촌체류형 쉼터 설치가 궁금하시면 남겨 주세요. 확인 후 연락드립니다.
         </p>
-        <p className="mt-5 text-sm text-stone-500">바로 상담하고 싶으시면</p>
-        <a href={CONTACT_PHONE_HREF} className="mt-1 inline-flex items-center gap-2 text-2xl font-extrabold text-emerald-800 hover:underline">
-          <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
-          </svg>
-          {CONTACT_PHONE}
-        </a>
+        <p className="mt-5 text-sm text-ink-soft">남겨 주신 내용은 메일로만 전달되며 사이트에 저장되지 않습니다.</p>
       </div>
 
       {state?.ok ? (
-        <div role="status" className="flex flex-col items-center justify-center rounded-xl bg-white p-8 text-center md:col-span-3">
-          <p className="text-lg font-bold text-emerald-800">문의가 접수되었습니다.</p>
-          <p className="mt-2 text-stone-600">내용을 확인한 뒤 남겨 주신 연락처로 연락드리겠습니다.</p>
+        <div role="status" className="flex flex-col items-center justify-center rounded-sm bg-white p-8 text-center md:col-span-3">
+          <p className="text-lg font-bold text-clay-dark">문의가 접수되었습니다.</p>
+          <p className="mt-2 text-ink-soft">내용을 확인한 뒤 남겨 주신 연락처로 연락드리겠습니다.</p>
         </div>
       ) : (
         <form
@@ -59,12 +52,12 @@ export default function InquiryForm() {
           </label>
           <label className="field">
             <span>
-              회신받을 연락처 <small className="text-stone-500">(선택, 전화번호 또는 이메일)</small>
+              회신받을 연락처 <small className="text-ink-soft">(선택, 전화번호 또는 이메일)</small>
             </span>
             <input name="contact" maxLength={LIMITS.contact} autoComplete="tel" placeholder="010-0000-0000" className="input" />
           </label>
-          <label className="flex items-start gap-2 text-sm text-stone-600">
-            <input type="checkbox" name="consent" required className="mt-1 size-4 accent-emerald-700" />
+          <label className="flex items-start gap-2 text-sm text-ink-soft">
+            <input type="checkbox" name="consent" required className="mt-1 size-4 accent-clay" />
             <span>
               문의 답변을 위해 입력하신 내용과 연락처를 수집·이용하는 데 동의합니다. 사이트에 저장하지 않고 운영자 메일로만 받으며, 메일은
               접수일로부터 3년 보관 후 삭제합니다.{" "}

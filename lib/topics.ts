@@ -4,7 +4,6 @@
 //  must : 근거 조문에 들어갈 단어 (하나 이상 들어 있는 조문만 근거 후보)
 //  boost: 관련도 가산 단어
 //  popular: 검색 수요 가중치(0~3). 많은 사람이 찾는 질문일수록 먼저 쓴다 (rankTopics)
-//  sister: 관광농원·야영장·농지전용처럼 운영자의 다른 사이트 주제로 이어지는 질문이면, 그 사이트 글 제목에서 찾을 단어
 //
 // 근거 법령은 2026-12-03 국가법령정보센터 현행 원문으로 확인했다.
 //  - 농어촌정비법 제2조(농어촌민박사업 정의), 제86조~제86조의4(신고·준수사항·표시·불법카메라), 제89조(사업장 폐쇄 등), 제130조·제132조
@@ -23,7 +22,6 @@ export type Topic = {
   laws: string[];
   must: string[];
   boost: string[];
-  sister?: string[];
   popular?: number;
 };
 
@@ -121,7 +119,7 @@ export const TOPICS: Topic[] = [
   { key: "minbak-vs-lodging", subject: "농어촌민박", facet: "law", category: "법령-정리",
     question: "농어촌민박과 숙박업은 무엇이 다른가요? 적용 법률 비교",
     laws: [...RURAL, "hygiene"], must: ["농어촌민박", "숙박업"], boost: ["숙박업", "정의", "신고"],
-    sister: ["관광농원", "숙박"], popular: 2 },
+    popular: 2 },
   { key: "minbak-income-tax", subject: "농어촌민박", facet: "cost", category: "세금-기초",
     question: "농어촌민박 소득은 세금이 없나요? 농어가부업소득 비과세 기준",
     laws: ["incomeTaxDecree", ...RURAL], must: ["민박"], boost: ["농어가부업소득", "3천만원", "농어촌민박사업"], popular: 2 },
@@ -142,7 +140,7 @@ export const TOPICS: Topic[] = [
   { key: "nongmak-prohibited-use", subject: "농막", facet: "rejection", category: "사례-faq",
     question: "농막에서 숙박하거나 사는 것은 왜 안 되나요? 흔한 위반 사례",
     laws: [...FARMLAND, ...BUILDING], must: ["농막"], boost: ["주거", "목적", "일시 휴식", "농작업"],
-    sister: ["농지전용"], popular: 2 },
+    popular: 2 },
   { key: "nongmak-promotion-zone", subject: "농막", facet: "law", category: "농막-설치",
     question: "농업진흥구역 농지에도 농막을 설치할 수 있나요?",
     laws: FARMLAND, must: ["농업진흥구역", "농막"], boost: ["농업진흥구역", "행위", "농막"], popular: 1 },
@@ -183,8 +181,7 @@ export const TOPICS: Topic[] = [
     laws: FARMLAND, must: ["농촌체류형 쉼터", "농막"], boost: ["임시창고", "임시숙소", "연면적", "주거"], popular: 3 },
   { key: "farmland-facilities-overview", subject: "공통", facet: "lawsummary", category: "법령-정리",
     question: "농지에 둘 수 있는 시설 정리: 농막·쉼터·화장실·주차장 관련 농지법령",
-    laws: FARMLAND, must: ["농막", "농촌체류형 쉼터", "화장실"], boost: ["농지의 범위", "시설", "편의 시설"],
-    sister: ["농지전용"] },
+    laws: FARMLAND, must: ["농막", "농촌체류형 쉼터", "화장실"], boost: ["농지의 범위", "시설", "편의 시설"] },
   // ── 많이 찾는 질문 (2026-12-03 추가, 검색 수요 기준) ────────────
   // 농막
   { key: "nongmak-electricity-water", subject: "농막", facet: "site", category: "농막-설치",
@@ -239,7 +236,7 @@ export const TOPICS: Topic[] = [
     laws: FARMLAND, must: ["농지대장"], boost: ["열람", "등본", "농지이용 정보", "변경신청"], popular: 1 },
   { key: "farmland-temporary-use", subject: "농지", facet: "procedure", category: "농지-취득-관리",
     question: "농지에 임시로 시설을 두려면: 타용도 일시사용 허가와 신고",
-    laws: FARMLAND, must: ["타용도 일시사용"], boost: ["일시사용", "기간", "복구", "신고"], popular: 1, sister: ["농지전용"] },
+    laws: FARMLAND, must: ["타용도 일시사용"], boost: ["일시사용", "기간", "복구", "신고"], popular: 1 },
   { key: "farmland-rent-out", subject: "농지", facet: "law", category: "농지-취득-관리",
     question: "농지를 남에게 빌려줄 수 있나요? 농지 임대차 요건과 기간",
     laws: FARMLAND, must: ["임대차"], boost: ["임대차 기간", "3년", "서면", "임대"], popular: 1 },
@@ -258,7 +255,7 @@ export const TOPICS: Topic[] = [
     laws: [...RURAL, "incomeTaxDecree"], must: ["농어가부업소득", "농어촌민박"], boost: ["3천만원", "민박", "농어가부업소득", "비과세"], popular: 2 },
   { key: "minbak-weekend-farm-business", subject: "공통", facet: "law", category: "법령-정리",
     question: "주말농원사업이란? 농어촌정비법상 주말농원·농어촌민박 비교",
-    laws: RURAL, must: ["주말농원", "농어촌민박"], boost: ["주말영농", "체험영농", "임대", "농어촌관광휴양사업"], popular: 1, sister: ["관광농원"] },
+    laws: RURAL, must: ["주말농원", "농어촌민박"], boost: ["주말영농", "체험영농", "임대", "농어촌관광휴양사업"], popular: 1 },
   // 공통·건축
   { key: "rural-second-home-options", subject: "공통", facet: "lawsummary", category: "법령-정리",
     question: "5도2촌·세컨하우스 준비: 농막·농촌체류형 쉼터·농촌 주택 비교",

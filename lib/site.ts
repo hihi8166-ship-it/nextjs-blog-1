@@ -10,21 +10,13 @@ export const SITE_NAME = "농막·민박 허가노트";
 export const siteName = SITE_NAME;
 
 export const SITE_DESCRIPTION =
-  "농어촌민박 신고, 농막 설치 기준, 농촌체류형 쉼터 요건을 농어촌정비법·농지법 등 법령 원문 기준으로 정리하는 블로그입니다.";
+  "농막을 둘 수 있는지, 민박을 신고할 수 있는지, 쉼터는 몇 년 둘 수 있는지. 농어촌정비법·농지법·건축법 조문을 읽고 답부터 정리합니다.";
 export const siteDescription = SITE_DESCRIPTION;
 
 export const SITE_LOCALE = "ko_KR";
 
-/** 실제 운영자 (글 정보·구조화 데이터의 author) */
-export const OPERATOR_NAME = "최앤서 컨설팅";
-export const OPERATOR_URL = "https://blog.naver.com/bsgbusiness";
-
-/** 방문자 문의 연락처 */
-export const CONTACT_PHONE = "010-8890-5608";
-export const CONTACT_PHONE_HREF = `tel:${CONTACT_PHONE.replace(/-/g, "")}`;
-
-/** 관광농원·야영장·휴양림 허가는 운영자의 다른 사이트에서 다룬다 (글 끝에 1개 정도만 연결) */
-export const SISTER_SITE = { name: "관광농원·숲속야영장 허가 가이드", url: "https://www.aiden.co.im" };
+/** 방문자에게 보이는 운영 주체: 사이트 이름으로만 표기한다 (연락은 /contact 문의 폼) */
+export const OPERATOR_NAME = `${SITE_NAME} 운영팀`;
 
 /** <link rel="alternate" type="application/rss+xml"> — 페이지에서 alternates를 덮어쓸 때도 함께 넣는다 */
 export const RSS_ALTERNATE = {

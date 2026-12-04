@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { CONTACT_PHONE, CONTACT_PHONE_HREF, OPERATOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
+import Link from "next/link";
+import { OPERATOR_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** 시행일 = 사이트 공개일 (저장소 공개·첫 배포일) */
 const EFFECTIVE_DATE = "2026년 12월 3일";
-const description = `${SITE_NAME}(${OPERATOR_NAME})의 개인정보 수집·이용, 보관 기간, 광고 쿠키 사용에 관한 안내입니다.`;
+const description = `${SITE_NAME}의 개인정보 수집·이용, 보관 기간, 광고 쿠키 사용에 관한 안내입니다.`;
 
 export const metadata: Metadata = {
   title: "개인정보처리방침",
@@ -12,13 +13,13 @@ export const metadata: Metadata = {
 };
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mt-8 text-lg font-bold text-stone-900">{children}</h2>;
+  return <h2 className="mt-8 text-lg font-bold text-ink">{children}</h2>;
 }
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8 text-[15px] leading-7 text-stone-700 sm:py-12">
-      <h1 className="text-2xl font-extrabold text-stone-900">개인정보처리방침</h1>
+    <main className="mx-auto max-w-3xl px-4 py-8 text-[15px] leading-7 text-ink-soft sm:py-12">
+      <h1 className="text-2xl font-extrabold text-ink">개인정보처리방침</h1>
       <p className="mt-3">
         {OPERATOR_NAME}(이하 &lsquo;운영자&rsquo;)는 {SITE_NAME}({SITE_URL.replace(/^https?:\/\//, "")}) 이용자의 개인정보를
         「개인정보 보호법」에 따라 처리하며, 다음과 같이 처리방침을 공개합니다.
@@ -63,13 +64,13 @@ export default function PrivacyPage() {
       <ul className="mt-2 list-disc space-y-1 pl-5">
         <li>
           Google의 광고 쿠키 사용 방식:{" "}
-          <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener" className="text-emerald-800 underline">
+          <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener" className="text-clay-dark underline">
             Google 광고 정책
           </a>
         </li>
         <li>
           맞춤 광고 끄기:{" "}
-          <a href="https://myadcenter.google.com/?hl=ko" target="_blank" rel="noopener" className="text-emerald-800 underline">
+          <a href="https://myadcenter.google.com/?hl=ko" target="_blank" rel="noopener" className="text-clay-dark underline">
             Google 내 광고 센터
           </a>
           에서 설정하거나, 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.
@@ -83,15 +84,13 @@ export default function PrivacyPage() {
 
       <H2>7. 개인정보 보호책임자</H2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
-        <li>책임자: {OPERATOR_NAME} 대표</li>
+        <li>책임자: {OPERATOR_NAME}</li>
         <li>
           연락처:{" "}
-          <a href={CONTACT_PHONE_HREF} className="text-emerald-800 underline">
-            {CONTACT_PHONE}
-          </a>
+          <Link href="/contact" className="text-clay-dark underline">문의 남기기</Link>로 요청해 주세요
         </li>
       </ul>
-      <p className="mt-2 text-sm text-stone-500">
+      <p className="mt-2 text-sm text-ink-soft">
         개인정보 침해 신고·상담: 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr), 개인정보분쟁조정위원회(1833-6972, www.kopico.go.kr)
       </p>
 

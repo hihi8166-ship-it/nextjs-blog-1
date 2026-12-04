@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import FeaturedPost from "@/components/FeaturedPost";
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import PostList from "@/components/PostList";
 import { getPublishedPosts } from "@/lib/posts";
-import { CONTACT_PHONE, OPERATOR_NAME, OPERATOR_URL, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { categoryPath, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Google 사이트 이름: 홈페이지의 WebSite 구조화 데이터(name, alternateName)를 보고 정한다.
 const SITE_JSON_LD = {
@@ -14,7 +14,7 @@ const SITE_JSON_LD = {
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: SITE_NAME,
-      alternateName: [OPERATOR_NAME, SITE_URL.replace(/^https?:\/\//, "")],
+      alternateName: [SITE_URL.replace(/^https?:\/\//, "")],
       description: SITE_DESCRIPTION,
       inLanguage: "ko-KR",
       publisher: { "@id": `${SITE_URL}/#organization` },
@@ -22,10 +22,8 @@ const SITE_JSON_LD = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: OPERATOR_NAME,
+      name: SITE_NAME,
       url: `${SITE_URL}/`,
-      telephone: CONTACT_PHONE,
-      sameAs: [OPERATOR_URL],
     },
   ],
 };
@@ -43,26 +41,54 @@ export const metadata: Metadata = {
   },
 };
 
+/** 홈 상단 주제 바로가기: 독자가 가장 많이 찾는 네 갈래 */
+const SHORTCUTS = [
+  { slug: "농어촌민박-신고", label: "농어촌민박", line: "신고 대상·요건·서류" },
+  { slug: "농막-설치", label: "농막", line: "면적·용도·가설건축물 신고" },
+  { slug: "농촌체류형-쉼터", label: "농촌체류형 쉼터", line: "설치 요건·존치기간" },
+  { slug: "농지-취득-관리", label: "농지", line: "주말농장 취득·처분 의무" },
+];
+
 // 글 목록은 lib/posts.ts의 캐시(5분)로 예약 시각이 지난 글이 재배포 없이 나타난다.
 export default async function HomePage() {
   const posts = await getPublishedPosts(30);
-  const [featured, ...rest] = posts;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+    <main className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
       <JsonLd data={SITE_JSON_LD} />
-      <section className="mb-8">
-        <h1 className="text-2xl font-extrabold text-stone-900 sm:text-3xl">{SITE_NAME}</h1>
-        <p className="mt-2 text-stone-600">{SITE_DESCRIPTION}</p>
+      <section className="mx-auto max-w-2xl text-center">
+        <h1 className="font-serif text-2xl font-bold leading-snug text-ink sm:text-3xl">
+          농막을 놓기 전에, 민박을 열기 전에
+          <br />
+          법령 원문부터 확인하세요
+        </h1>
+        <p className="mt-4 text-ink-soft">{SITE_DESCRIPTION}</p>
       </section>
-      <h2 className="sr-only">최신 글</h2>
-      {featured && <FeaturedPost post={featured} />}
-      {rest.length > 0 && (
-        <div className="mt-10">
-          <PostList posts={rest} priorityCount={0} />
-        </div>
-      )}
-      {!featured && <PostList posts={[]} />}
+
+      <section aria-labelledby="shortcut-heading" className="mt-10">
+        <h2 id="shortcut-heading" className="sr-only">주제별로 찾기</h2>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {SHORTCUTS.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={categoryPath(s.slug)}
+                className="block h-full rounded-sm border border-line bg-white px-4 py-4 transition hover:border-clay hover:bg-clay-soft"
+              >
+                <span className="block font-serif text-lg font-bold text-ink">{s.label}</span>
+                <span className="mt-1 block text-sm text-ink-soft">{s.line}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="latest-heading" className="mt-14">
+        <h2 id="latest-heading" className="mb-2 flex items-baseline justify-between">
+          <span className="font-serif text-xl font-bold text-ink">새로 정리한 글</span>
+          <span className="text-sm text-ink-soft">매일 0시·8시·16시</span>
+        </h2>
+        <PostList posts={posts} />
+      </section>
     </main>
   );
 }

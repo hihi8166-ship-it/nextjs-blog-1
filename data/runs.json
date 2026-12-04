@@ -180,18 +180,18 @@
     },
     "2026-12-05T08:00+09:00": {
       "slotAt": "2026-12-04T23:00:00.000Z",
-      "status": "held",
+      "status": "scheduled",
       "attempts": 1,
       "trigger": "workflow_dispatch",
       "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47106893897",
       "startedAt": "2026-12-03T12:52:20.638Z",
       "topicKey": "nongmak-container",
       "slug": "컨테이너-농막-설치-가설건축물-축조신고와-존치기간",
-      "file": "content/drafts/컨테이너-농막-설치-가설건축물-축조신고와-존치기간.md",
-      "url": null,
+      "file": "content/posts/컨테이너-농막-설치-가설건축물-축조신고와-존치기간.md",
+      "url": "https://choinseo.site/blog/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88-%EB%86%8D%EB%A7%89-%EC%84%A4%EC%B9%98-%EA%B0%80%EC%84%A4%EA%B1%B4%EC%B6%95%EB%AC%BC-%EC%B6%95%EC%A1%B0%EC%8B%A0%EA%B3%A0%EC%99%80-%EC%A1%B4%EC%B9%98%EA%B8%B0%EA%B0%84",
       "aiModel": "EXAONE",
-      "errorKind": "validation",
-      "error": "[unsupported] 표의 ‘구조’ 행 및 “가설건축물에는 공통 기준도 함께 적용됩니다. 철근콘크리트조나 철골철근콘크리트조가 아니어야 하고, 전기·수도·가스 등 새로운 간선 공급설비의 설치를 필요로 하지 않아야 하며, 분양을 목적으로 하는 건축물이어서는 안 됩니다.” — 「건축법 시행령」 제15조 제1항은 ‘법 제20조 제2항 제3호’에서 말하는 허가 기준(구조·존치기간·설치목적 등)을 정의한 조항입니다. 원고가 설명하는 컨테이너 농막은 같은 조 제5항 제8호의 임시창고로서 법 제20조 제3항의 축조신고 대상으로 다루어지는데, 제15조 제1항의 기준이 이러한 신고 대상 가설건축물에도 공통 적용된다는 규정은 제시된 조문에서 확인되지 않습니다. 따라서 위 구조·간선공급설비·분양목적 기준을 신고 대상 컨테이너 농막의 당연한 요건처럼 서술한 부분은 근거 조문만으로는 뒷받침되지 않습니다.",
+      "errorKind": null,
+      "error": null,
       "notes": [
         {
           "type": "topic",
@@ -220,6 +220,10 @@
         {
           "type": "image",
           "detail": "\"container shed awning\"와 관련된 사진이 없어 넣지 않음"
+        },
+        {
+          "type": "manual",
+          "detail": "운영자 결정으로 보류 초안을 수정 없이 content/posts로 옮겨 예약"
         }
       ],
       "finishedAt": "2026-12-03T13:27:08.497Z"

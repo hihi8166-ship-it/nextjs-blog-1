@@ -168,11 +168,8 @@ export function copiedPhrases(text, refTexts, size = 25, allowedTexts = []) {
   return found;
 }
 
-const OPERATOR_BLOG = /^https:\/\/(m\.)?blog\.naver\.com\/bsgbusiness(\/|$)/i;
-// 운영자의 다른 사이트(관광농원·야영장·농지전용 안내). 관련 주제에서 1개만 연결한다.
-export const SISTER_SITE_RE = /^https:\/\/(www\.)?aiden\.co\.im(\/|$)/i;
 
-/** 내부 링크: 제공한 기존 글 경로만 허용. 외부 링크는 공공기관(go.kr), 운영자 블로그, 운영자의 다른 사이트만 허용 */
+/** 내부 링크: 제공한 기존 글 경로만 허용. 외부 링크는 공공기관(go.kr)만 허용 (다른 사이트로 가는 링크는 넣지 않는다) */
 export function sanitizeLinks(markdown, allowedPaths) {
   const removed = [];
   const out = markdown.replace(/(?<!!)\[([^\]]+)\]\(([^)\s]+)\)/g, (all, text, href) => {
@@ -187,7 +184,7 @@ export function sanitizeLinks(markdown, allowedPaths) {
       removed.push(href);
       return text;
     }
-    if (/^https:\/\/([a-z0-9-]+\.)*go\.kr(\/|$)/i.test(href) || OPERATOR_BLOG.test(href) || SISTER_SITE_RE.test(href)) return all;
+    if (/^https:\/\/([a-z0-9-]+\.)*go\.kr(\/|$)/i.test(href)) return all;
     removed.push(href);
     return text;
   });
@@ -215,7 +212,7 @@ export function validateDraft(d, { evidence, laws }) {
   if (PERSONA.test(text)) f(`작성자 이력처럼 보이는 표현(${text.match(PERSONA)[0]})을 쓰지 마세요`);
   if (/^#\s/m.test(text)) f("본문에 # (h1)을 쓰지 마세요. 소제목은 ### 를 쓰세요");
   const field = text.match(/\b(to_confirm|claims|evidence|after_section)\b/);
-  if (field) f(`본문에 내부 필드 이름(${field[1]})을 쓰지 마세요. "관할 기관에 확인할 사항"처럼 독자가 읽는 말로 쓰세요`);
+  if (field) f(`본문에 내부 필드 이름(${field[1]})을 쓰지 마세요. "신청 전에 관청에 물어볼 것"처럼 독자가 읽는 말로 쓰세요`);
 
   for (const n of unsupportedNumbers(text, evidence)) problems.push({ kind: "unsupported", detail: `수치 "${n}"를 근거 조문에서 찾을 수 없습니다. 근거가 없으면 빼고 to_confirm으로 옮기세요` });
   for (const r of unsupportedLegalRefs(text, evidence, laws)) problems.push({ kind: "unsupported", detail: r });
