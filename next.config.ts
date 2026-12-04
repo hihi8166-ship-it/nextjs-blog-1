@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // CSS를 <style>로 HTML에 넣어 렌더링 차단 요청을 없앤다 (Tailwind라 작고, 검색으로 처음 오는 방문자가 대부분)
+    inlineCss: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

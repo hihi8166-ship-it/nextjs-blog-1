@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -15,14 +14,8 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-// 제목용 명조체 (자체 호스팅). 한글 글자는 브라우저가 필요한 조각만 받는다.
-const serif = Noto_Serif_KR({
-  weight: ["600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-  variable: "--font-noto-serif-kr",
-});
+// 제목 명조체는 웹폰트를 받지 않고 기기에 있는 명조를 쓴다 (globals.css의 --font-serif).
+// 웹폰트(한글 약 200KB)가 첫 화면 표시를 늦춰 Lighthouse 성능 점수를 80점대로 떨어뜨렸다.
 
 // 검색엔진 소유 확인 메타태그 자리: 값(content)만 환경변수에 넣으면 출력된다. 값이 없으면 출력하지 않는다.
 //  - GOOGLE_SITE_VERIFICATION: Google Search Console → HTML 태그 방식의 content 값
@@ -77,7 +70,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`h-full antialiased ${serif.variable}`}>
+    <html lang="ko" className="h-full antialiased">
       <head>
         <meta
           name="naver-site-verification"

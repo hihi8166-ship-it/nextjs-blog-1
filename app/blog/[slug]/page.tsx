@@ -132,7 +132,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
                 alt={post.thumbnailAlt || post.title}
                 width={1200}
                 height={675}
-                priority
+                loading="eager"
+                fetchPriority="high"
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="aspect-[16/9] w-full rounded-sm object-cover"
               />
