@@ -140,7 +140,7 @@ body {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95em;
-  background: white;
+  background: transparent;
 }
 .prose-content th,
 .prose-content td {

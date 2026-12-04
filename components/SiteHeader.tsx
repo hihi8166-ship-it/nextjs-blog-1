@@ -6,7 +6,7 @@ export default function SiteHeader() {
   return (
     <header className="border-b-2 border-ink">
       <div className="bg-ink text-paper">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-1.5 text-xs sm:text-sm">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-5 text-sm sm:text-base">
           <span className="truncate opacity-80">법령 원문으로 확인하는 농막·민박·쉼터 인허가</span>
           <Link href="/contact" className="font-semibold text-clay-soft hover:underline">문의 남기기</Link>
 

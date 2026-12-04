@@ -6,7 +6,6 @@ import JsonLd from "@/components/JsonLd";
 import CategoryNeighbors from "@/components/CategoryNeighbors";
 import CategoryPostsBox, { type CategoryPostItem } from "@/components/CategoryPostsBox";
 import PostBody from "@/components/PostBody";
-import PostInfo from "@/components/PostInfo";
 import ShareButton from "@/components/ShareButton";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { getPostBySlug, getPostsByCategory, getPublishedPosts, postDescription } from "@/lib/posts";
@@ -126,7 +125,6 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               </>
             )}
           </p>
-          <PostInfo post={post} />
           {post.thumbnail && (
             <figure className="mt-6">
               <Image
