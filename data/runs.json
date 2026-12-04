@@ -261,6 +261,94 @@
         }
       ],
       "finishedAt": "2026-12-03T13:41:31.902Z"
+    },
+    "2026-12-06T00:00+09:00": {
+      "slotAt": "2026-12-05T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47247789141",
+      "startedAt": "2026-12-04T01:57:32.586Z",
+      "topicKey": "minbak-airbnb",
+      "slug": "시골집-에어비앤비-운영-전-확인할-농어촌민박-신고와-플랫폼-의무",
+      "file": "content/posts/시골집-에어비앤비-운영-전-확인할-농어촌민박-신고와-플랫폼-의무.md",
+      "url": "https://choinseo.site/blog/%EC%8B%9C%EA%B3%A8%EC%A7%91-%EC%97%90%EC%96%B4%EB%B9%84%EC%95%A4%EB%B9%84-%EC%9A%B4%EC%98%81-%EC%A0%84-%ED%99%95%EC%9D%B8%ED%95%A0-%EB%86%8D%EC%96%B4%EC%B4%8C%EB%AF%BC%EB%B0%95-%EC%8B%A0%EA%B3%A0%EC%99%80-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EC%9D%98%EB%AC%B4",
+      "aiModel": "EXAONE, gpt-5-mini",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"minbak-airbnb\",\"question\":\"시골집 에어비앤비 운영하려면? 농어촌민박 신고와 숙박 중개 플랫폼 확인 의무\",\"facet\":\"관계 법령\",\"evidence\":[\"E1 공중위생관리법 제4조의2\",\"E2 농어촌정비법 시행규칙 제49조의3\",\"E3 농어촌정비법 제86조의3\",\"E4 농어촌정비법 제86조의4\",\"E5 농어촌정비법 제86조의2\",\"E6 농어촌정비법 시행규칙 제49조\",\"E7 농어촌정비법 제86조\",\"E8 공중위생관리법 제22조\",\"E9 농어촌정비법 시행규칙 제51조\",\"E10 농어촌정비법 제88조\",\"E11 농어촌정비법 제90조\",\"E12 농어촌정비법 제118조\",\"E13 공중위생관리법 제13조\",\"E14 농어촌정비법 제119조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 3건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "model",
+          "detail": "대체 모델 사용: EXAONE, gpt-5-mini"
+        },
+        {
+          "type": "image",
+          "detail": "1476062.webp 저장 (1280×854, 135KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"country guesthouse room\" → pixabay 1476062 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-04T02:37:04.658Z"
+    },
+    "2026-12-06T08:00+09:00": {
+      "slotAt": "2026-12-05T23:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47247789141",
+      "startedAt": "2026-12-04T02:37:04.670Z",
+      "topicKey": "farmland-weekend-limit",
+      "slug": "주말농장용-농지-세대-합산-1천제곱미터-미만-기준",
+      "file": "content/posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준.md",
+      "url": "https://choinseo.site/blog/%EC%A3%BC%EB%A7%90%EB%86%8D%EC%9E%A5%EC%9A%A9-%EB%86%8D%EC%A7%80-%EC%84%B8%EB%8C%80-%ED%95%A9%EC%82%B0-1%EC%B2%9C%EC%A0%9C%EA%B3%B1%EB%AF%B8%ED%84%B0-%EB%AF%B8%EB%A7%8C-%EA%B8%B0%EC%A4%80",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"farmland-weekend-limit\",\"question\":\"주말농장용 농지는 얼마까지 살 수 있나요? 주말·체험영농 1천㎡ 미만 기준\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 제7조\",\"E2 농지법 제10조\",\"E3 농지법 시행규칙 제3조의4\",\"E4 농지법 시행령 제7조\",\"E5 농지법 제23조\",\"E6 농지법 시행규칙 제7조\",\"E7 농지법 시행령 제7조의2\",\"E8 농지법 제8조의2\",\"E9 농지법 제8조의3\",\"E10 농지법 제2조\",\"E11 농지법 제8조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 1건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "752153.webp 저장 (1280×876, 128KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"weekend vegetable garden\" → pixabay 752153 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-04T02:56:45.872Z"
     }
   }
 }
