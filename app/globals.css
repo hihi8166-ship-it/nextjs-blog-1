@@ -3,8 +3,8 @@
 /* 「허가노트」 테마: 바랜 종이 바탕, 먹색 글씨, 황토색 강조, 제목은 명조 */
 @theme inline {
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
-  /* 기기에 설치된 명조: 나눔명조 → 맥·iOS AppleMyungjo → 윈도우 바탕 → 리눅스·일부 안드로이드 Noto Serif CJK */
-  --font-serif: "Nanum Myeongjo", "나눔명조", "AppleMyungjo", "Batang", "바탕", "Noto Serif CJK KR", "Noto Serif KR", serif;
+  /* --serif-face: 처음엔 기기 명조, 페이지 로드 후(LateFonts) Noto Serif KR 웹폰트 */
+  --font-serif: var(--serif-face), "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
   --color-paper: #f8f4ec;
   --color-paper-dark: #efe7d8;
   --color-line: #ded3bf;
@@ -13,6 +13,13 @@
   --color-clay: #a3471f;
   --color-clay-dark: #82381a;
   --color-clay-soft: #f6e6da;
+}
+
+:root {
+  --serif-face: "Nanum Myeongjo";
+}
+html[data-fonts="1"] {
+  --serif-face: var(--font-noto-serif-kr);
 }
 
 body {
