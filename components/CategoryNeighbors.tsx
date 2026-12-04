@@ -24,7 +24,7 @@ export default function CategoryNeighbors({
   const rows = posts.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
 
   return (
-    <section className="mt-14 rounded-sm border border-line bg-white px-4 py-5 sm:px-6">
+    <section className="mt-14 rounded-sm border border-line bg-paper px-4 py-5 sm:px-6">
       <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
         <h2 className="font-bold text-ink-soft">
           <span className="text-clay">{categoryName}</span>에서 더 읽기

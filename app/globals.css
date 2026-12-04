@@ -26,7 +26,7 @@ body {
     width: 100%;
     border-radius: 0.25rem;
     border: 1px solid var(--color-line);
-    background: white;
+    background: var(--color-paper);
     padding: 0.55rem 0.75rem;
     font-size: 1rem; /* iOS 확대 방지 */
   }

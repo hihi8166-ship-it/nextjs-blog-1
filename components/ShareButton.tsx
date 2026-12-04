@@ -64,7 +64,7 @@ export default function ShareButton({ url, title, sources }: { url: string; titl
         <div
           role="dialog"
           aria-label="이 글 보내기"
-          className="max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-sm border border-line bg-white p-5 text-sm shadow-xl"
+          className="max-h-[70vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-sm border border-line bg-paper p-5 text-sm shadow-xl"
         >
           <p className="font-bold text-ink">이 글 보내기</p>
           <div className="mt-3 flex flex-wrap gap-2">

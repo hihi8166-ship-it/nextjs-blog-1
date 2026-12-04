@@ -72,7 +72,7 @@ export default async function HomePage() {
             <li key={s.slug}>
               <Link
                 href={categoryPath(s.slug)}
-                className="block h-full rounded-sm border border-line bg-white px-4 py-4 transition hover:border-clay hover:bg-clay-soft"
+                className="block h-full rounded-sm border border-line bg-paper px-4 py-4 transition hover:border-clay hover:bg-clay-soft"
               >
                 <span className="block font-serif text-lg font-bold text-ink">{s.label}</span>
                 <span className="mt-1 block text-sm text-ink-soft">{s.line}</span>

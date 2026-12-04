@@ -34,7 +34,7 @@ export default function CategoryPostsBox({
   }
 
   return (
-    <section aria-label={`${categoryName} 글 목록`} className="mb-8 rounded-sm border border-line bg-white px-4 py-4 sm:px-6">
+    <section aria-label={`${categoryName} 글 목록`} className="mb-8 rounded-sm border border-line bg-paper px-4 py-4 sm:px-6">
       <div className="flex items-center justify-between gap-3">
         <p className="text-ink-soft">
           <strong className="font-bold text-ink">{categoryName}</strong> · {posts.length}편
@@ -102,7 +102,7 @@ export default function CategoryPostsBox({
               <select
                 value={perPage}
                 onChange={(e) => changePerPage(Number(e.target.value))}
-                className="rounded border border-line bg-white px-2 py-1 text-sm text-ink-soft"
+                className="rounded border border-line bg-paper px-2 py-1 text-sm text-ink-soft"
               >
                 {PER_PAGE_OPTIONS.map((n) => (
                   <option key={n} value={n}>

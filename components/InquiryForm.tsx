@@ -24,7 +24,7 @@ export default function InquiryForm() {
       </div>
 
       {state?.ok ? (
-        <div role="status" className="flex flex-col items-center justify-center rounded-sm bg-white p-8 text-center md:col-span-3">
+        <div role="status" className="flex flex-col items-center justify-center rounded-sm bg-paper p-8 text-center md:col-span-3">
           <p className="text-lg font-bold text-clay-dark">문의가 접수되었습니다.</p>
           <p className="mt-2 text-ink-soft">내용을 확인한 뒤 남겨 주신 연락처로 연락드리겠습니다.</p>
         </div>
