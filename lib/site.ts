@@ -10,10 +10,10 @@ export const SITE_NAME = "농막/농촌체류형쉼터/농어촌 민박 허가�
 export const siteName = SITE_NAME;
 
 export const SITE_DESCRIPTION =
-  "농막·농촌체류형 쉼터 설치 기준부터 농업용 창고·컨테이너 같은 가설건축물 신고, 농어촌민박 신고까지. 농지법·건축법·농어촌정비법 조문을 읽고 답부터 정리합니다.";
+  "농막·농촌체류형 쉼터, 농업용 창고·가설건축물, 농어촌민박 신고 기준을 농지법·건축법 조문으로 정리합니다.";
 
-/** 홈 화면 title (검색 결과 제목): 사이트 이름 + 다루는 범위 */
-export const SITE_TITLE = `${SITE_NAME} | 창고·가설건축물 인허가까지 법령 원문으로`;
+/** 홈 화면 title (검색 결과 제목): 사이트 이름 + 다루는 범위. 네이버 권장 40자 이내 (설명은 80자 이내) */
+export const SITE_TITLE = `${SITE_NAME} | 창고·가설건축물`;
 export const siteDescription = SITE_DESCRIPTION;
 
 export const SITE_LOCALE = "ko_KR";
