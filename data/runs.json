@@ -232,7 +232,10 @@
           "detail": "운영자 결정으로 보류 초안을 수정 없이 content/posts로 옮겨 예약"
         }
       ],
-      "finishedAt": "2026-12-03T13:27:08.497Z"
+      "finishedAt": "2026-12-03T13:27:08.497Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-04T23:16:27.329Z"
     },
     "2026-12-05T16:00+09:00": {
       "slotAt": "2026-12-05T07:00:00.000Z",
