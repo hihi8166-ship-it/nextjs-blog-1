@@ -51,8 +51,8 @@ export const metadata: Metadata = {
   verification: {
     ...(googleVerification ? { google: googleVerification } : {}),
     other: {
-      // AdSense 사이트 소유 확인
-      "google-adsense-account": `ca-${ADSENSE_PUBLISHER_ID}`,
+      // AdSense 사이트 소유 확인 (게시자 ID가 있을 때만)
+      ...(ADSENSE_PUBLISHER_ID ? { "google-adsense-account": `ca-${ADSENSE_PUBLISHER_ID}` } : {}),
       ...(naverVerification ? { "naver-site-verification": naverVerification } : {}),
     },
   },

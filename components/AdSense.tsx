@@ -1,8 +1,9 @@
 import Script from "next/script";
 import { ADSENSE_PUBLISHER_ID } from "@/lib/site";
 
-/** Google AdSense 광고 코드 (자동 광고). 관리자 화면이 없으므로 모든 페이지에 넣는다. */
+/** Google AdSense 광고 코드 (자동 광고). 게시자 ID가 없으면 넣지 않는다. */
 export default function AdSense() {
+  if (!ADSENSE_PUBLISHER_ID) return null;
   return (
     <Script
       async

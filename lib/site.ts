@@ -60,5 +60,8 @@ export function categoryPath(slug: string) {
   return `/category/${slug}`;
 }
 
-/** Google AdSense 게시자 ID (공개 값). 광고 코드·ads.txt·사이트 확인 메타태그에 쓴다. */
-export const ADSENSE_PUBLISHER_ID = "pub-2346821295161839";
+/**
+ * Google AdSense 게시자 ID (예: "pub-0000000000000000"). 광고 코드·ads.txt·사이트 확인 메타태그에 쓴다.
+ * 비워 두면 셋 다 나오지 않는다. 애드센스에서 사이트를 추가할 때 받은 번호를 여기에 넣고 배포하면 된다.
+ */
+export const ADSENSE_PUBLISHER_ID: string = "";

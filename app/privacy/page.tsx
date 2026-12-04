@@ -58,7 +58,7 @@ export default function PrivacyPage() {
 
       <H2>5. 광고와 쿠키</H2>
       <p className="mt-2">
-        이 사이트는 Google AdSense 광고를 게재합니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트와 다른
+        이 사이트는 Google AdSense 광고를 게재할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트와 다른
         사이트를 방문한 기록을 바탕으로 광고를 보여 줄 수 있습니다.
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-5">
