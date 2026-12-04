@@ -16,7 +16,13 @@ import {
 } from "@/lib/site";
 
 // 제목용 명조체 (자체 호스팅). 한글 글자는 브라우저가 필요한 조각만 받는다.
-const serif = Noto_Serif_KR({ weight: ["600", "700"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-noto-serif-kr" });
+const serif = Noto_Serif_KR({
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-serif-kr",
+});
 
 // 검색엔진 소유 확인 메타태그 자리: 값(content)만 환경변수에 넣으면 출력된다. 값이 없으면 출력하지 않는다.
 //  - GOOGLE_SITE_VERIFICATION: Google Search Console → HTML 태그 방식의 content 값
@@ -48,13 +54,23 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   // 검색 결과에 큰 썸네일·전체 요약을 보여도 된다고 알린다
-  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+  },
   verification: {
     ...(googleVerification ? { google: googleVerification } : {}),
     other: {
       // AdSense 사이트 소유 확인 (게시자 ID가 있을 때만)
-      ...(ADSENSE_PUBLISHER_ID ? { "google-adsense-account": `ca-${ADSENSE_PUBLISHER_ID}` } : {}),
-      ...(naverVerification ? { "naver-site-verification": naverVerification } : {}),
+      ...(ADSENSE_PUBLISHER_ID
+        ? { "google-adsense-account": `ca-${ADSENSE_PUBLISHER_ID}` }
+        : {}),
+      ...(naverVerification
+        ? { "naver-site-verification": naverVerification }
+        : {}),
     },
   },
 };
@@ -62,6 +78,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`h-full antialiased ${serif.variable}`}>
+      <head>
+        <meta
+          name="naver-site-verification"
+          content="85b9b103d7a4e0909cca564378df113cf2f35053"
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <SiteHeader />
         <div className="flex-1">{children}</div>
