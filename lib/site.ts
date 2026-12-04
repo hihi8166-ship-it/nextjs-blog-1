@@ -6,11 +6,14 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://choinseo.s
 /** 예전 이름 (호환용) */
 export const siteUrl = SITE_URL;
 
-export const SITE_NAME = "농막·민박 허가노트";
+export const SITE_NAME = "농막/농촌체류형쉼터/농어촌 민박 허가노트";
 export const siteName = SITE_NAME;
 
 export const SITE_DESCRIPTION =
-  "농막을 둘 수 있는지, 민박을 신고할 수 있는지, 쉼터는 몇 년 둘 수 있는지. 농어촌정비법·농지법·건축법 조문을 읽고 답부터 정리합니다.";
+  "농막·농촌체류형 쉼터 설치 기준부터 농업용 창고·컨테이너 같은 가설건축물 신고, 농어촌민박 신고까지. 농지법·건축법·농어촌정비법 조문을 읽고 답부터 정리합니다.";
+
+/** 홈 화면 title (검색 결과 제목): 사이트 이름 + 다루는 범위 */
+export const SITE_TITLE = `${SITE_NAME} | 창고·가설건축물 인허가까지 법령 원문으로`;
 export const siteDescription = SITE_DESCRIPTION;
 
 export const SITE_LOCALE = "ko_KR";
@@ -31,6 +34,7 @@ export const CATEGORIES = [
   { slug: "농막-설치", name: "농막 설치 기준", description: "농지법 시행규칙의 농막 설치 기준, 가설건축물 신고, 금지 행위에 관한 글" },
   { slug: "농촌체류형-쉼터", name: "농촌체류형 쉼터", description: "농지법 개정으로 도입된 농촌체류형 쉼터의 요건과 설치 절차에 관한 글" },
   { slug: "농지-취득-관리", name: "농지 취득·관리", description: "주말·체험영농 농지 취득, 농지취득자격증명, 처분명령·원상회복·이행강제금 등 농지 관리 기초" },
+  { slug: "창고-가설건축물", name: "창고·가설건축물", description: "농업용 창고, 컨테이너·조립식 창고, 비닐하우스·온실, 가설건축물 축조신고와 존치기간에 관한 글" },
   { slug: "건축-소방-위생", name: "건축·소방·위생", description: "민박·농막·쉼터와 관련된 건축법, 소방, 위생 기준의 기초" },
   { slug: "세금-기초", name: "세금 기초", description: "농어촌민박 소득, 농막·쉼터 관련 세금의 기초 개념" },
   { slug: "법령-정리", name: "관련 법령 정리", description: "농어촌정비법·농지법 등 관련 법령의 주요 조문 정리" },

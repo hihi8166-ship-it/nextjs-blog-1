@@ -3,7 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import PostList from "@/components/PostList";
 import { getPublishedPosts } from "@/lib/posts";
-import { categoryPath, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { categoryPath, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 // Google 사이트 이름: 홈페이지의 WebSite 구조화 데이터(name, alternateName)를 보고 정한다.
 const SITE_JSON_LD = {
@@ -36,17 +36,19 @@ export const metadata: Metadata = {
     url: "/",
     siteName: SITE_NAME,
     locale: SITE_LOCALE,
-    title: SITE_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
 
-/** 홈 상단 주제 바로가기: 독자가 가장 많이 찾는 네 갈래 */
+/** 홈 상단 주제 바로가기: 독자가 가장 많이 찾는 여섯 갈래 */
 const SHORTCUTS = [
   { slug: "농어촌민박-신고", label: "농어촌민박", line: "신고 대상·요건·서류" },
   { slug: "농막-설치", label: "농막", line: "면적·용도·가설건축물 신고" },
   { slug: "농촌체류형-쉼터", label: "농촌체류형 쉼터", line: "설치 요건·존치기간" },
-  { slug: "농지-취득-관리", label: "농지", line: "주말농장 취득·처분 의무" },
+  { slug: "창고-가설건축물", label: "창고·가설건축물", line: "농업용 창고·컨테이너 신고" },
+  { slug: "농지-취득-관리", label: "농지", line: "주말농장 취득·농업인 주택" },
+  { slug: "건축-소방-위생", label: "건축·소방", line: "건축신고·소방 기준" },
 ];
 
 // 글 목록은 lib/posts.ts의 캐시(5분)로 예약 시각이 지난 글이 재배포 없이 나타난다.
@@ -58,7 +60,7 @@ export default async function HomePage() {
       <JsonLd data={SITE_JSON_LD} />
       <section className="mx-auto max-w-2xl text-center">
         <h1 className="font-serif text-2xl font-bold leading-snug text-ink sm:text-3xl">
-          농막을 놓기 전에, 민박을 열기 전에
+          농막·쉼터·창고를 놓기 전에, 민박을 열기 전에
           <br />
           법령 원문부터 확인하세요
         </h1>
@@ -66,8 +68,8 @@ export default async function HomePage() {
       </section>
 
       <section aria-labelledby="shortcut-heading" className="mt-10">
-        <h2 id="shortcut-heading" className="sr-only">주제별로 찾기</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <h2 id="shortcut-heading" className="mb-3 font-serif text-xl font-bold text-ink">주제별로 찾기</h2>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {SHORTCUTS.map((s) => (
             <li key={s.slug}>
               <Link

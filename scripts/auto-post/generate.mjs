@@ -94,6 +94,10 @@ export const HERO_FALLBACK = {
     { query: "breakfast table countryside", alt: "시골집 식탁에 차려진 아침 식사" },
     { query: "rural guesthouse", alt: "시골 마을의 작은 숙소 건물" },
   ],
+  "창고-가설건축물": [
+    { query: "farm storage shed", alt: "농지 옆에 세워진 농업용 창고" },
+    { query: "greenhouse vinyl farm", alt: "밭에 줄지어 선 비닐하우스" },
+  ],
   "농막-설치": [
     { query: "farm shed field", alt: "밭 한쪽에 놓인 작은 농업용 창고" },
     { query: "garden shed wooden", alt: "텃밭 옆 나무로 지은 작은 창고" },

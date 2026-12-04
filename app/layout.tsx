@@ -11,6 +11,7 @@ import {
   SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
+  SITE_TITLE,
   SITE_URL,
 } from "@/lib/site";
 
@@ -27,7 +28,7 @@ const naverVerification = process.env.NAVER_SITE_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_NAME,
+    default: SITE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -38,12 +39,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: SITE_LOCALE,
-    title: SITE_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   // 검색 결과에 큰 썸네일·전체 요약을 보여도 된다고 알린다

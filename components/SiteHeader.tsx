@@ -7,7 +7,7 @@ export default function SiteHeader() {
     <header className="border-b-2 border-ink">
       <div className="bg-ink text-paper">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 text-sm sm:text-base">
-          <span className="truncate opacity-80">법령 원문으로 확인하는 농막·민박·쉼터 인허가</span>
+          <span className="truncate opacity-80">법령 원문으로 확인하는 농막·쉼터·창고·가설건축물·민박 인허가</span>
           <Link href="/contact" className="shrink-0 rounded-sm border-2 border-clay-soft px-4 py-1.5 font-semibold text-clay-soft transition hover:bg-clay-soft hover:text-ink">문의 남기기</Link>
 
         </div>
@@ -18,8 +18,8 @@ export default function SiteHeader() {
           {SITE_NAME}
         </Link>
       </div>
-      <nav aria-label="카테고리" className="mx-auto max-w-6xl overflow-x-auto px-4">
-        <ul className="mx-auto flex w-max gap-4 whitespace-nowrap text-sm">
+      <nav aria-label="카테고리" className="mx-auto max-w-7xl overflow-x-auto px-4">
+        <ul className="mx-auto flex w-max gap-4 whitespace-nowrap text-sm sm:w-auto sm:flex-wrap sm:justify-center sm:gap-y-0">
           {CATEGORIES.map((c) => (
             <li key={c.slug}>
               <Link

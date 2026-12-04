@@ -1,5 +1,5 @@
 // 주제 카탈로그 (발행 스크립트가 쓴다)
-// 농어촌민박·농막·농촌체류형 쉼터를 준비하는 사람이 실제로 검색할 질문을 유형(facet)별로 정리했다.
+// 농어촌민박·농막·농촌체류형 쉼터·농업용 창고·가설건축물을 준비하는 사람이 실제로 검색할 질문을 유형(facet)별로 정리했다.
 //  laws : 근거로 확인할 법령 key (scripts/auto-post/laws.mjs의 LAWS)
 //  must : 근거 조문에 들어갈 단어 (하나 이상 들어 있는 조문만 근거 후보)
 //  boost: 관련도 가산 단어
@@ -11,11 +11,12 @@
 //  - 농지법 시행령 제2조(농지의 범위: 농막, 화장실·주차장·농촌체류형 쉼터), 제29조(농업진흥구역 행위)
 //  - 농지법 시행규칙 제3조의2(농막: 연면적 20㎡ 이하, 주거 목적 금지), 제3조의4 제3호(농촌체류형 쉼터: 연면적 33㎡ 이하 등, 2026. 9. 22. 신설)
 //  - 건축법 제20조, 같은 법 시행령 제15조(가설건축물 축조신고·존치기간)
+//  - 농지법 제35조(농지전용신고)·제36조, 같은 법 시행령 제2조·제29조(농업진흥구역의 창고·온실·축사·농업인 주택), 건축법 제14조(건축신고)
 //  - 소득세법 시행령 제9조(농어가부업소득, 농어촌민박 포함, 연 3천만원 이하)
 
 export type Topic = {
   key: string;
-  subject: "농어촌민박" | "농막" | "농촌체류형 쉼터" | "농지" | "공통";
+  subject: "농어촌민박" | "농막" | "농촌체류형 쉼터" | "농지" | "창고·가설건축물" | "공통";
   facet: keyof typeof FACETS;
   category: string;
   question: string;
@@ -260,10 +261,32 @@ export const TOPICS: Topic[] = [
   { key: "rural-second-home-options", subject: "공통", facet: "lawsummary", category: "법령-정리",
     question: "5도2촌·세컨하우스 준비: 농막·농촌체류형 쉼터·농촌 주택 비교",
     laws: [...FARMLAND, ...BUILDING], must: ["농막", "농촌체류형 쉼터", "단독주택"], boost: ["임시숙소", "주거", "연면적", "가설건축물"], popular: 3 },
-  { key: "temp-building-report", subject: "공통", facet: "procedure", category: "건축-소방-위생",
+  { key: "temp-building-report", subject: "창고·가설건축물", facet: "procedure", category: "창고-가설건축물",
     question: "가설건축물 축조신고 대상과 절차: 컨테이너·조립식 창고",
     laws: BUILDING, must: ["가설건축물"], boost: ["컨테이너", "축조", "신고", "존치기간"], popular: 2 },
   { key: "rural-house-build-report", subject: "공통", facet: "procedure", category: "건축-소방-위생",
     question: "시골에 작은 집 지을 때 건축허가와 건축신고의 차이",
     laws: BUILDING, must: ["건축신고"], boost: ["연면적", "읍ㆍ면", "신고", "200제곱미터"], popular: 2 },
+  // ── 창고·가설건축물 (2026-12-04 추가) ──────────────────
+  { key: "warehouse-on-farmland", subject: "창고·가설건축물", facet: "procedure", category: "창고-가설건축물",
+    question: "농지에 농업용 창고를 지으려면: 농지전용신고와 건축신고 순서",
+    laws: [...FARMLAND, ...BUILDING], must: ["농지전용신고", "창고", "건축신고"], boost: ["농업용 시설", "농업인", "신고", "창고"], popular: 3 },
+  { key: "warehouse-promotion-zone", subject: "창고·가설건축물", facet: "site", category: "창고-가설건축물",
+    question: "농업진흥구역에도 창고·온실·축사를 지을 수 있나요? 허용되는 농업용 시설",
+    laws: FARMLAND, must: ["농업진흥구역", "창고"], boost: ["농업용 시설", "온실", "축사", "버섯재배사", "농업인 주택"], popular: 2 },
+  { key: "warehouse-small-report", subject: "창고·가설건축물", facet: "law", category: "창고-가설건축물",
+    question: "읍·면 지역 농업용 창고·축사는 건축허가 대신 건축신고로 되나요?",
+    laws: BUILDING, must: ["건축신고", "창고"], boost: ["읍ㆍ면", "농업", "축사", "작물재배사", "연면적"], popular: 2 },
+  { key: "container-warehouse", subject: "창고·가설건축물", facet: "procedure", category: "창고-가설건축물",
+    question: "밭에 농기계·자재 보관용 창고 두기: 건축물로 보는 경우와 신고 대상",
+    laws: BUILDING, must: ["창고", "가설건축물"], boost: ["농기계", "창고", "컨테이너", "축조", "건축물"], popular: 3 },
+  { key: "temp-building-permit-vs-report", subject: "창고·가설건축물", facet: "law", category: "창고-가설건축물",
+    question: "가설건축물 허가와 축조신고는 어떻게 다른가요? 대상과 기준 구분",
+    laws: BUILDING, must: ["가설건축물"], boost: ["허가", "축조", "도시ㆍ군계획시설", "신고"], popular: 2 },
+  { key: "greenhouse-vinyl", subject: "창고·가설건축물", facet: "site", category: "창고-가설건축물",
+    question: "비닐하우스·고정식온실·버섯재배사는 농지로 보나요? 농지에 둘 수 있는 시설",
+    laws: FARMLAND, must: ["비닐하우스", "온실"], boost: ["고정식온실", "버섯재배사", "농지의 범위", "부속시설"], popular: 2 },
+  { key: "farmer-house-report", subject: "농지", facet: "site", category: "농지-취득-관리",
+    question: "농업인 주택 신축은 누가 할 수 있나요? 신고로 전용할 수 있는 범위",
+    laws: FARMLAND, must: ["농업인 주택"], boost: ["농지전용신고", "농업인", "세대", "면적"], popular: 2 },
 ];

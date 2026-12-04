@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 농막·민박 허가노트: 글 자동 작성·검증·예약 발행 (데이터베이스 없이 저장소 파일로 운영)
+// 농막/농촌체류형쉼터/농어촌 민박 허가노트: 글 자동 작성·검증·예약 발행 (데이터베이스 없이 저장소 파일로 운영)
 //
 //   node --env-file=.env scripts/auto-post/index.mjs --generate            # 다가오는 회차 글 생성 → content/posts·drafts, data/runs.json
 //   node --env-file=.env scripts/auto-post/index.mjs --generate --dry-run  # 파일을 쓰지 않고 한 회차 원고·판정 출력
