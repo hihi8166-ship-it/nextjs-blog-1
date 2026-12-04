@@ -8,6 +8,7 @@ import AdSense from "@/components/AdSense";
 import LateFonts from "@/components/LateFonts";
 import {
   ADSENSE_PUBLISHER_ID,
+  DEFAULT_OG_IMAGE,
   RSS_ALTERNATE,
   SITE_DESCRIPTION,
   SITE_LOCALE,
@@ -49,11 +50,13 @@ export const metadata: Metadata = {
     locale: SITE_LOCALE,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
   // 검색 결과에 큰 썸네일·전체 요약을 보여도 된다고 알린다
   robots: {

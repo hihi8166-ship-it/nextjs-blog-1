@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import InquiryForm from "@/components/InquiryForm";
-import { RSS_ALTERNATE, SITE_LOCALE, SITE_NAME } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, RSS_ALTERNATE, SITE_LOCALE, SITE_NAME } from "@/lib/site";
 
 const description = "농어촌민박 신고, 농막·농촌체류형 쉼터 설치 상담 문의를 남겨 주세요. 확인 후 연락드립니다.";
 
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     locale: SITE_LOCALE,
     title: `문의 남기기 | ${SITE_NAME}`,
     description,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

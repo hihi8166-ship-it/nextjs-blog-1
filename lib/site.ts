@@ -69,3 +69,8 @@ export function categoryPath(slug: string) {
  * 비워 두면 셋 다 나오지 않는다. 애드센스에서 사이트를 추가할 때 받은 번호를 여기에 넣고 배포하면 된다.
  */
 export const ADSENSE_PUBLISHER_ID: string = "";
+
+/** 대표 이미지(1200×630): 글 사진이 없는 페이지(홈·카테고리·문의 등)의 공유·검색 미리보기에 쓴다 */
+export const DEFAULT_OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: SITE_NAME };
+/** 구조화 데이터의 로고 (구글은 112px 이상 정사각형 이미지를 권장) */
+export const SITE_LOGO = { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 };

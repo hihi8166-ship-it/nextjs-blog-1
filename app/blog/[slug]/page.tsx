@@ -9,7 +9,7 @@ import PostBody from "@/components/PostBody";
 import ShareButton from "@/components/ShareButton";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { getPostBySlug, getPostsByCategory, getPublishedPosts, postDescription } from "@/lib/posts";
-import { RSS_ALTERNATE, SITE_LOCALE, SITE_NAME, SITE_URL, absoluteUrl, categoryPath, getCategory, postPath } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, RSS_ALTERNATE, SITE_LOCALE, SITE_LOGO, SITE_NAME, SITE_URL, absoluteUrl, categoryPath, getCategory, postPath } from "@/lib/site";
 import { normalizeSlug } from "@/lib/slug";
 
 // 완성된 정적 페이지만 내보낸다: 빌드 뒤에 공개된 글도 첫 요청 때 페이지 전체를 만든 뒤 응답하므로
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   if (!post) return { title: "글을 찾을 수 없습니다", robots: { index: false } };
 
   const url = postPath(post.slug);
-  const images = post.thumbnail ? [{ url: post.thumbnail, alt: post.thumbnailAlt || post.title }] : undefined;
+  const images = post.thumbnail ? [{ url: post.thumbnail, alt: post.thumbnailAlt || post.title }] : [DEFAULT_OG_IMAGE];
   const category = getCategory(post.category);
   const description = postDescription(post);
 
@@ -53,10 +53,10 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       images,
     },
     twitter: {
-      card: post.thumbnail ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: post.title,
       description,
-      images: post.thumbnail ? [post.thumbnail] : undefined,
+      images: [post.thumbnail || DEFAULT_OG_IMAGE.url],
     },
   };
 }
@@ -81,11 +81,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     "@type": "BlogPosting",
     headline: post.title,
     description: postDescription(post),
-    image: post.thumbnail ? [absoluteUrl(post.thumbnail)] : undefined,
+    image: [absoluteUrl(post.thumbnail || DEFAULT_OG_IMAGE.url)],
     datePublished: post.publishAt,
     dateModified: post.updatedAt,
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: SITE_LOGO },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
     inLanguage: "ko-KR",

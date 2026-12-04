@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostList from "@/components/PostList";
 import { getPostsByCategory } from "@/lib/posts";
-import { CATEGORIES, RSS_ALTERNATE, SITE_LOCALE, SITE_NAME, categoryPath, getCategory } from "@/lib/site";
+import { CATEGORIES, DEFAULT_OG_IMAGE, RSS_ALTERNATE, SITE_LOCALE, SITE_NAME, categoryPath, getCategory } from "@/lib/site";
 import { normalizeSlug } from "@/lib/slug";
 
 // 정의된 카테고리만 존재한다. 그 외 주소는 notFound()로 404 (cacheComponents에서는 dynamicParams를 쓰지 않는다)
@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/category/[categor
       locale: SITE_LOCALE,
       title: category.name,
       description: category.description,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

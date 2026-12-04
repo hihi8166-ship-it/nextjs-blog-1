@@ -3,7 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import PostList from "@/components/PostList";
 import { getPublishedPosts } from "@/lib/posts";
-import { categoryPath, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { categoryPath, DEFAULT_OG_IMAGE, RSS_ALTERNATE, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_TITLE, SITE_URL, SITE_LOGO } from "@/lib/site";
 
 // Google 사이트 이름: 홈페이지의 WebSite 구조화 데이터(name, alternateName)를 보고 정한다.
 const SITE_JSON_LD = {
@@ -14,7 +14,7 @@ const SITE_JSON_LD = {
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: SITE_NAME,
-      alternateName: [SITE_URL.replace(/^https?:\/\//, "")],
+      alternateName: ["허가노트", SITE_URL.replace(/^https?:\/\//, "")],
       description: SITE_DESCRIPTION,
       inLanguage: "ko-KR",
       publisher: { "@id": `${SITE_URL}/#organization` },
@@ -24,6 +24,8 @@ const SITE_JSON_LD = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
+      logo: SITE_LOGO,
+      image: `${SITE_URL}${DEFAULT_OG_IMAGE.url}`,
     },
   ],
 };
@@ -38,6 +40,7 @@ export const metadata: Metadata = {
     locale: SITE_LOCALE,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
