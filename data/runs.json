@@ -367,7 +367,10 @@
           "detail": "hero: \"weekend vegetable garden\" → pixabay 752153 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-04T02:56:45.872Z"
+      "finishedAt": "2026-12-04T02:56:45.872Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-05T23:16:25.468Z"
     },
     "2026-12-06T16:00+09:00": {
       "slotAt": "2026-12-06T07:00:00.000Z",
