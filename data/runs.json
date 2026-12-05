@@ -420,6 +420,94 @@
         }
       ],
       "finishedAt": "2026-12-04T14:21:33.334Z"
+    },
+    "2026-12-07T00:00+09:00": {
+      "slotAt": "2026-12-06T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47464562198",
+      "startedAt": "2026-12-05T01:57:28.130Z",
+      "topicKey": "farmland-disposal-order",
+      "slug": "농사를-짓지-않는-농지의-처분의무와-이행강제금",
+      "file": "content/posts/농사를-짓지-않는-농지의-처분의무와-이행강제금.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%82%AC%EB%A5%BC-%EC%A7%93%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%86%8D%EC%A7%80%EC%9D%98-%EC%B2%98%EB%B6%84%EC%9D%98%EB%AC%B4%EC%99%80-%EC%9D%B4%ED%96%89%EA%B0%95%EC%A0%9C%EA%B8%88",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"farmland-disposal-order\",\"question\":\"산 농지에 농사를 짓지 않으면? 처분의무·처분명령과 이행강제금\",\"facet\":\"위반·처분 사유\",\"evidence\":[\"E1 농지법 시행령 제10조\",\"E2 농지법 제11조\",\"E3 농지법 제12조\",\"E4 농지법 시행규칙 제8조\",\"E5 농지법 제63조\",\"E6 농지법 제10조\",\"E7 농지법 제54조의3\",\"E8 농지법 시행령 제76조\",\"E9 농지법 시행규칙 제7조\",\"E10 농지법 시행규칙 제9조\",\"E11 농지법 시행령 제19조\",\"E12 농지법 시행령 제72조\",\"E13 농지법 제55조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "247122.webp 저장 (1280×679, 144KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farmland landscape\" → pixabay 247122 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-05T02:24:43.763Z"
+    },
+    "2026-12-07T08:00+09:00": {
+      "slotAt": "2026-12-06T23:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47464562198",
+      "startedAt": "2026-12-05T02:24:43.773Z",
+      "topicKey": "nongmak-electricity-water",
+      "slug": "농막에-전기-수도-정화조를-설치할-때-확인할-기준",
+      "file": "content/posts/농막에-전기-수도-정화조를-설치할-때-확인할-기준.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EB%A7%89%EC%97%90-%EC%A0%84%EA%B8%B0-%EC%88%98%EB%8F%84-%EC%A0%95%ED%99%94%EC%A1%B0%EB%A5%BC-%EC%84%A4%EC%B9%98%ED%95%A0-%EB%95%8C-%ED%99%95%EC%9D%B8%ED%95%A0-%EA%B8%B0%EC%A4%80",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"nongmak-electricity-water\",\"question\":\"농막에 전기·수도·정화조를 놓아도 되나요? 설치 기준에서 확인할 점\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 시행규칙 제3조의2\",\"E2 농지법 시행령 제29조\",\"E3 농지법 시행규칙 제3조의4\",\"E4 건축법 제44조\",\"E5 건축법 시행령 제18조\",\"E6 농지법 시행규칙 제65조\",\"E7 농지법 시행령 제2조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "3977636.webp 저장 (1280×746, 264KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farm shed utility meter\" → pixabay 3977636 (관련도 0.50)"
+        },
+        {
+          "type": "image",
+          "detail": "7703702.webp 저장 (1280×853, 234KB)"
+        },
+        {
+          "type": "image",
+          "detail": "inline: \"septic tank farm installation\" → pixabay 7703702 (관련도 0.50)"
+        }
+      ],
+      "finishedAt": "2026-12-05T02:37:43.021Z"
     }
   }
 }
