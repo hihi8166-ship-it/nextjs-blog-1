@@ -511,6 +511,48 @@
         }
       ],
       "finishedAt": "2026-12-05T02:37:43.021Z"
+    },
+    "2026-12-07T16:00+09:00": {
+      "slotAt": "2026-12-07T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47509166130",
+      "startedAt": "2026-12-05T10:24:11.837Z",
+      "topicKey": "container-warehouse",
+      "slug": "밭-농기계-자재-창고-허가와-축조신고의-구분",
+      "file": "content/posts/밭-농기계-자재-창고-허가와-축조신고의-구분.md",
+      "url": "https://choinseo.site/blog/%EB%B0%AD-%EB%86%8D%EA%B8%B0%EA%B3%84-%EC%9E%90%EC%9E%AC-%EC%B0%BD%EA%B3%A0-%ED%97%88%EA%B0%80%EC%99%80-%EC%B6%95%EC%A1%B0%EC%8B%A0%EA%B3%A0%EC%9D%98-%EA%B5%AC%EB%B6%84",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"container-warehouse\",\"question\":\"밭에 농기계·자재 보관용 창고 두기: 건축물로 보는 경우와 신고 대상\",\"facet\":\"신청·신고 절차\",\"evidence\":[\"E1 건축법 시행령 제15조\",\"E2 건축법 시행령 제15조의2\",\"E3 건축법 제20조\",\"E4 건축법 시행령 제15조의3\",\"E5 건축법 시행령 제114조\",\"E6 건축법 시행령 제32조의2\",\"E7 건축법 시행령 제57조\",\"E8 건축법 시행령 제39조\",\"E9 건축법 제29조\",\"E10 건축법 제49조\",\"E11 건축법 시행령 제56조\",\"E12 건축법 시행령 제19조의2\",\"E13 건축법 시행령 제61조\",\"E14 건축법 시행령 제18조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "2806281.webp 저장 (1280×868, 330KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farm equipment shed\" → pixabay 2806281 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-05T10:57:46.321Z"
     }
   }
 }
