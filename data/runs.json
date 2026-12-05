@@ -273,7 +273,10 @@
           "detail": "hero: \"rural cabin farmland\" → pixabay 1886620 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-03T13:41:31.902Z"
+      "finishedAt": "2026-12-03T13:41:31.902Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-05T07:43:26.067Z"
     },
     "2026-12-06T00:00+09:00": {
       "slotAt": "2026-12-05T15:00:00.000Z",
