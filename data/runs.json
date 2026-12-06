@@ -522,7 +522,10 @@
           "detail": "inline: \"septic tank farm installation\" → pixabay 7703702 (관련도 0.50)"
         }
       ],
-      "finishedAt": "2026-12-05T02:37:43.021Z"
+      "finishedAt": "2026-12-05T02:37:43.021Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-06T23:16:19.227Z"
     },
     "2026-12-07T16:00+09:00": {
       "slotAt": "2026-12-07T07:00:00.000Z",
