@@ -559,6 +559,86 @@
         }
       ],
       "finishedAt": "2026-12-05T10:57:46.321Z"
+    },
+    "2026-12-08T00:00+09:00": {
+      "slotAt": "2026-12-07T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47595690875",
+      "startedAt": "2026-12-06T01:57:31.419Z",
+      "topicKey": "shelter-sleep-overnight",
+      "slug": "농촌체류형-쉼터에서-잠을-자도-될까-임시숙소와-숙박업의-차이",
+      "file": "content/posts/농촌체류형-쉼터에서-잠을-자도-될까-임시숙소와-숙박업의-차이.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0%EC%97%90%EC%84%9C-%EC%9E%A0%EC%9D%84-%EC%9E%90%EB%8F%84-%EB%90%A0%EA%B9%8C-%EC%9E%84%EC%8B%9C%EC%88%99%EC%86%8C%EC%99%80-%EC%88%99%EB%B0%95%EC%97%85%EC%9D%98-%EC%B0%A8%EC%9D%B4",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"shelter-sleep-overnight\",\"question\":\"농촌체류형 쉼터에서 잠을 자도 되나요? 임시숙소 용도와 주거·숙박 영업의 차이\",\"facet\":\"운영 규정\",\"evidence\":[\"E1 공중위생관리법 제20조\",\"E2 농지법 시행규칙 제3조의4\",\"E3 공중위생관리법 제4조의2\",\"E4 공중위생관리법 제13조\",\"E5 공중위생관리법 제9조\",\"E6 공중위생관리법 제22조\",\"E7 공중위생관리법 제2조\",\"E8 공중위생관리법 제11조\",\"E9 건축법 제22조\",\"E10 농지법 시행규칙 제65조\",\"E11 농지법 시행령 제2조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "5539685.webp 저장 (1280×808, 206KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural farm cabin\" → pixabay 5539685 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-06T02:20:45.518Z"
+    },
+    "2026-12-08T08:00+09:00": {
+      "slotAt": "2026-12-07T23:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47595690875",
+      "startedAt": "2026-12-06T02:20:45.538Z",
+      "topicKey": "nongmak-living-illegal",
+      "slug": "농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금",
+      "file": "content/posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EB%A7%89%EC%97%90%EC%84%9C-%EC%82%B4%EB%A9%B4-%EB%B6%88%EB%B2%95%EC%9D%BC%EA%B9%8C-%EC%A3%BC%EA%B1%B0-%EC%82%AC%EC%9A%A9%EA%B3%BC-%EC%9B%90%EC%83%81%ED%9A%8C%EB%B3%B5-%EC%9D%B4%ED%96%89%EA%B0%95%EC%A0%9C%EA%B8%88",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"nongmak-living-illegal\",\"question\":\"농막에서 살면 불법인가요? 주거 사용 시 원상회복 명령과 이행강제금\",\"facet\":\"위반·처분 사유\",\"evidence\":[\"E1 농지법 제63조\",\"E2 농지법 시행규칙 제3조의2\",\"E3 농지법 시행규칙 제64조\",\"E4 농지법 시행령 제75조\",\"E5 농지법 제42조\",\"E6 농지법 시행규칙 제7조\",\"E7 농지법 시행령 제29조\",\"E8 농지법 제54조의3\",\"E9 농지법 시행령 제59조의3\",\"E10 농지법 시행령 제58조\",\"E11 농지법 제41조\",\"E12 농지법 시행규칙 제65조\",\"E13 농지법 시행령 제72조\",\"E14 농지법 시행령 제51조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 2건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "1587801.webp 저장 (1280×853, 495KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farm storage shed\" → pixabay 1587801 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-06T02:40:28.360Z"
     }
   }
 }
