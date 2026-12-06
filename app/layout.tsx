@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Noto_Serif_KR } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -17,15 +16,8 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-// 제목용 명조체 (자체 호스팅). 한글 글자는 브라우저가 필요한 조각만 받는다.
-// 첫 화면을 늦추지 않도록 페이지가 다 뜬 뒤에 적용한다 (components/LateFonts.tsx, globals.css의 --serif-face).
-const serif = Noto_Serif_KR({
-  weight: ["600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
-  variable: "--font-noto-serif-kr",
-});
+// 제목용 명조체(Noto Serif KR 700)는 페이지 로드가 끝난 뒤 components/LateFonts.tsx가 불러온다.
+// next/font로 넣으면 한글 글자 묶음별 @font-face 규칙(약 160KB)이 HTML에 여러 번 들어가 첫 화면이 느려진다.
 
 // 검색엔진 소유 확인 메타태그 자리: 값(content)만 환경변수에 넣으면 출력된다. 값이 없으면 출력하지 않는다.
 //  - GOOGLE_SITE_VERIFICATION: Google Search Console → HTML 태그 방식의 content 값
@@ -82,7 +74,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`h-full antialiased ${serif.variable}`}>
+    <html lang="ko" className="h-full antialiased">
       <head>
         <meta
           name="naver-site-verification"

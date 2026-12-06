@@ -30,6 +30,7 @@ export default function PostCard({ post, priority = false }: { post: PostSummary
             alt={post.thumbnailAlt || post.title}
             fill
             loading={priority ? "eager" : "lazy"}
+            quality={60}
             sizes="(max-width: 640px) 80px, 160px"
             className="object-cover sepia-[.15]"
           />

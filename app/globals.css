@@ -19,7 +19,7 @@
   --serif-face: "Nanum Myeongjo";
 }
 html[data-fonts="1"] {
-  --serif-face: var(--font-noto-serif-kr);
+  --serif-face: "Noto Serif KR";
 }
 
 body {
