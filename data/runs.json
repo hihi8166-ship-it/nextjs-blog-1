@@ -642,6 +642,64 @@
         }
       ],
       "finishedAt": "2026-12-06T02:40:28.360Z"
+    },
+    "2026-12-08T16:00+09:00": {
+      "slotAt": "2026-12-08T07:00:00.000Z",
+      "status": "held",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47636430220",
+      "startedAt": "2026-12-06T10:04:25.269Z",
+      "topicKey": "greenhouse-vinyl",
+      "slug": "비닐하우스-고정식온실-버섯재배사-농지로-보는-범위와-부속시설",
+      "file": "content/drafts/비닐하우스-고정식온실-버섯재배사-농지로-보는-범위와-부속시설.md",
+      "url": null,
+      "aiModel": "EXAONE",
+      "errorKind": "validation",
+      "error": "[conflict] 자주 묻는 질문 Q. 온실을 설치할 농지를 살 때도 농지취득자격증명이 필요한가요?의 “농지를 취득할 때는 「농지법 시행령」 제6조에 따라 농지 소재지를 관할하는 시장·구청장·읍장·면장에게 농지취득자격증명을 신청하는 절차가 있고...” 부분 — 근거 E6은 「농지법 시행령」 제7조(농지취득자격증명의 발급)이다. 농지취득자격증명 신청서 제출 및 발급 절차를 규정한 조문은 제7조이므로, 원고가 제6조라고 인용한 것은 조문 번호가 잘못되었다.",
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"greenhouse-vinyl\",\"question\":\"비닐하우스·고정식온실·버섯재배사는 농지로 보나요? 농지에 둘 수 있는 시설\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 시행규칙 제23조의3\",\"E2 농지법 시행령 제2조\",\"E3 농지법 시행규칙 제3조\",\"E4 농지법 시행령 제29조\",\"E5 농지법 시행령 제3조\",\"E6 농지법 시행령 제7조\",\"E7 농지법 제36조\",\"E8 농지법 시행령 제24조의2\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 2건 → 수정 요청"
+        },
+        {
+          "type": "hold",
+          "detail": "보류 — [conflict] 자주 묻는 질문 Q. 온실을 설치할 농지를 살 때도 농지취득자격증명이 필요한가요?의 “농지를 취득할 때는 「농지법 시행령」 제6조에 따라 농지 소재지를 관할하는 시장·구청장·읍장·면장에게 농지취득자격증명을 신청하는 절차가 있고...” 부분 — 근거 E6은 「농지법 시행령」 제7조(농지취득자격증명의 발급)이다. 농지취득자격증명 신청서 제출 및 발급 절차를 규정한 조문은 제7조이므로, 원고가 제6조라고 인용한 것은 조문 번호가 잘못되었다."
+        },
+        {
+          "type": "image",
+          "detail": "2139526.webp 저장 (1280×853, 127KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"vinyl greenhouse vegetable field rows\" → pixabay 2139526 (관련도 0.80)"
+        },
+        {
+          "type": "image",
+          "detail": "2139527.webp 저장 (1280×853, 59KB)"
+        },
+        {
+          "type": "image",
+          "detail": "inline: \"greenhouse cultivation rows attached shed\" → pixabay 2139527 (관련도 0.60)"
+        }
+      ],
+      "finishedAt": "2026-12-06T10:35:08.007Z"
     }
   }
 }
