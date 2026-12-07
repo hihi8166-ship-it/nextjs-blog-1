@@ -706,6 +706,106 @@
         }
       ],
       "finishedAt": "2026-12-06T10:35:08.007Z"
+    },
+    "2026-12-09T00:00+09:00": {
+      "slotAt": "2026-12-08T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47732321977",
+      "startedAt": "2026-12-07T01:57:31.554Z",
+      "topicKey": "minbak-side-income",
+      "slug": "농가-부업-민박소득-농어가부업소득-범위와-확인-기준",
+      "file": "content/posts/농가-부업-민박소득-농어가부업소득-범위와-확인-기준.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EA%B0%80-%EB%B6%80%EC%97%85-%EB%AF%BC%EB%B0%95%EC%86%8C%EB%93%9D-%EB%86%8D%EC%96%B4%EA%B0%80%EB%B6%80%EC%97%85%EC%86%8C%EB%93%9D-%EB%B2%94%EC%9C%84%EC%99%80-%ED%99%95%EC%9D%B8-%EA%B8%B0%EC%A4%80",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-checklist\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"minbak-side-income\",\"question\":\"농가 부업으로 민박하면 세금은? 농어가부업소득 비과세 범위\",\"facet\":\"비용·세금\",\"evidence\":[\"E1 소득세법 시행령 제9조\",\"E2 농어촌정비법 시행규칙 제49조의3\",\"E3 농어촌정비법 제86조의3\",\"E4 농어촌정비법 제86조의4\",\"E5 농어촌정비법 제86조의2\",\"E6 농어촌정비법 시행규칙 제49조\",\"E7 농어촌정비법 제86조\",\"E8 농어촌정비법 시행규칙 제51조\",\"E9 농어촌정비법 제88조\",\"E10 농어촌정비법 제90조\",\"E11 농어촌정비법 제118조\",\"E12 농어촌정비법 제119조\",\"E13 농어촌정비법 제132조\",\"E14 농어촌정비법 시행규칙 제49조의2\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 1건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "10401662.webp 저장 (1280×853, 45KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farmhouse guesthouse countryside\" → pixabay 10401662 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-07T02:09:58.602Z"
+    },
+    "2026-12-09T08:00+09:00": {
+      "slotAt": "2026-12-08T23:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47732321977",
+      "startedAt": "2026-12-07T02:09:58.616Z",
+      "topicKey": "rural-house-build-report",
+      "slug": "시골집-건축허가와-건축신고-규모와-입지로-갈리는-기준",
+      "file": "content/posts/시골집-건축허가와-건축신고-규모와-입지로-갈리는-기준.md",
+      "url": "https://choinseo.site/blog/%EC%8B%9C%EA%B3%A8%EC%A7%91-%EA%B1%B4%EC%B6%95%ED%97%88%EA%B0%80%EC%99%80-%EA%B1%B4%EC%B6%95%EC%8B%A0%EA%B3%A0-%EA%B7%9C%EB%AA%A8%EC%99%80-%EC%9E%85%EC%A7%80%EB%A1%9C-%EA%B0%88%EB%A6%AC%EB%8A%94-%EA%B8%B0%EC%A4%80",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"rural-house-build-report\",\"question\":\"시골에 작은 집 지을 때 건축허가와 건축신고의 차이\",\"facet\":\"신청·신고 절차\",\"evidence\":[\"E1 건축법 시행령 제11조\",\"E2 건축법 제14조\",\"E3 건축법 제23조\",\"E4 건축법 시행령 제19조\",\"E5 건축법 제34조\",\"E6 건축법 제19조의2\",\"E7 건축법 제30조\",\"E8 건축법 시행령 제24조\",\"E9 건축법 시행령 제20조\",\"E10 건축법 제4조의4\",\"E11 건축법 시행령 제22조의4\",\"E12 건축법 시행령 제119조의11\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "540796.webp 저장 (1280×853, 206KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"small country house\" → pixabay 540796 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-07T02:26:35.152Z"
     }
   }
 }
