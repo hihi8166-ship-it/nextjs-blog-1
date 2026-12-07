@@ -809,6 +809,76 @@
         }
       ],
       "finishedAt": "2026-12-07T02:26:35.152Z"
+    },
+    "2026-12-09T16:00+09:00": {
+      "slotAt": "2026-12-09T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47807684807",
+      "startedAt": "2026-12-07T11:12:16.666Z",
+      "topicKey": "shelter-who",
+      "slug": "농촌체류형-쉼터는-누가-설치할-수-있나요-농업인-주말-체험영농-기준",
+      "file": "content/posts/농촌체류형-쉼터는-누가-설치할-수-있나요-농업인-주말-체험영농-기준.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0%EB%8A%94-%EB%88%84%EA%B0%80-%EC%84%A4%EC%B9%98%ED%95%A0-%EC%88%98-%EC%9E%88%EB%82%98%EC%9A%94-%EB%86%8D%EC%97%85%EC%9D%B8-%EC%A3%BC%EB%A7%90-%EC%B2%B4%ED%97%98%EC%98%81%EB%86%8D-%EA%B8%B0%EC%A4%80",
+      "aiModel": "gpt-5-mini, EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-enforcement-fine\",\"post\":\"posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금\",\"score\":0.76,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"shelter-who\",\"question\":\"농촌체류형 쉼터는 누가 설치할 수 있나요? 농업인과 주말·체험영농\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 시행규칙 제3조의4\",\"E2 농지법 시행규칙 제7조\",\"E3 농지법 제7조\",\"E4 농지법 시행령 제7조\",\"E5 농지법 제2조\",\"E6 농지법 제10조\",\"E7 농지법 시행령 제29조\",\"E8 농지법 시행령 제7조의2\",\"E9 농지법 제8조의2\",\"E10 농지법 제8조의3\",\"E11 농지법 시행규칙 제65조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 3건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 3건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "model",
+          "detail": "대체 모델 사용: gpt-5-mini, EXAONE"
+        },
+        {
+          "type": "image",
+          "detail": "4493554.webp 저장 (1280×852, 275KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural farm shelter\" → pixabay 4493554 (관련도 1.00)"
+        },
+        {
+          "type": "image",
+          "detail": "\"small farm cabin\"와 관련된 사진이 없어 넣지 않음"
+        }
+      ],
+      "finishedAt": "2026-12-07T11:47:35.896Z"
     }
   }
 }
