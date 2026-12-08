@@ -1012,6 +1012,56 @@
         }
       ],
       "finishedAt": "2026-12-08T02:58:55.387Z"
+    },
+    "2026-12-10T16:00+09:00": {
+      "slotAt": "2026-12-10T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48064979308",
+      "startedAt": "2026-12-08T12:57:47.266Z",
+      "topicKey": "farmer-house-report",
+      "slug": "농업인-주택-신축과-농지전용신고-설치-주체와-범위",
+      "file": "content/posts/농업인-주택-신축과-농지전용신고-설치-주체와-범위.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%97%85%EC%9D%B8-%EC%A3%BC%ED%83%9D-%EC%8B%A0%EC%B6%95%EA%B3%BC-%EB%86%8D%EC%A7%80%EC%A0%84%EC%9A%A9%EC%8B%A0%EA%B3%A0-%EC%84%A4%EC%B9%98-%EC%A3%BC%EC%B2%B4%EC%99%80-%EB%B2%94%EC%9C%84",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"farmer-house-report\",\"question\":\"농업인 주택 신축은 누가 할 수 있나요? 신고로 전용할 수 있는 범위\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 제35조\",\"E2 농지법 시행령 제29조\",\"E3 농지법 제32조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "2730304.webp 저장 (1280×899, 284KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural farmhouse construction\" → pixabay 2730304 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-08T13:18:55.881Z"
     }
   }
 }
