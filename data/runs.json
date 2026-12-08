@@ -714,7 +714,10 @@
           "detail": "inline: \"greenhouse cultivation rows attached shed\" → pixabay 2139527 (관련도 0.60)"
         }
       ],
-      "finishedAt": "2026-12-06T10:35:08.007Z"
+      "finishedAt": "2026-12-06T10:35:08.007Z",
+      "publishStatus": "not_published",
+      "publishError": "보류(검증 미통과) — content/drafts에서 확인 후 content/posts로 옮겨야 공개",
+      "publishCheckedAt": "2026-12-08T07:43:28.888Z"
     },
     "2026-12-09T00:00+09:00": {
       "slotAt": "2026-12-08T15:00:00.000Z",
