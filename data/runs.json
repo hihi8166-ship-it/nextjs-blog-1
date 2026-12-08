@@ -885,6 +885,130 @@
         }
       ],
       "finishedAt": "2026-12-07T11:47:35.896Z"
+    },
+    "2026-12-10T00:00+09:00": {
+      "slotAt": "2026-12-09T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47966829149",
+      "startedAt": "2026-12-08T01:57:42.101Z",
+      "topicKey": "warehouse-small-report",
+      "slug": "읍-면-농업용-창고-축사-건축신고-가능-범위와-제외-구역",
+      "file": "content/posts/읍-면-농업용-창고-축사-건축신고-가능-범위와-제외-구역.md",
+      "url": "https://choinseo.site/blog/%EC%9D%8D-%EB%A9%B4-%EB%86%8D%EC%97%85%EC%9A%A9-%EC%B0%BD%EA%B3%A0-%EC%B6%95%EC%82%AC-%EA%B1%B4%EC%B6%95%EC%8B%A0%EA%B3%A0-%EA%B0%80%EB%8A%A5-%EB%B2%94%EC%9C%84%EC%99%80-%EC%A0%9C%EC%99%B8-%EA%B5%AC%EC%97%AD",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-enforcement-fine\",\"post\":\"posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금\",\"score\":0.76,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"warehouse-small-report\",\"question\":\"읍·면 지역 농업용 창고·축사는 건축허가 대신 건축신고로 되나요?\",\"facet\":\"관계 법령\",\"evidence\":[\"E1 건축법 시행령 제11조\",\"E2 건축법 시행령 제18조\",\"E3 건축법 제14조\",\"E4 건축법 시행령 제15조\",\"E5 건축법 시행령 제114조\",\"E6 건축법 제23조\",\"E7 건축법 시행령 제32조\",\"E8 건축법 시행령 제19조의2\",\"E9 건축법 시행령 제19조\",\"E10 건축법 시행령 제32조의2\",\"E11 건축법 시행령 제57조\",\"E12 건축법 시행령 제39조\",\"E13 건축법 시행령 제20조\",\"E14 건축법 제34조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "1625968.webp 저장 (1280×853, 436KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farm storage barn\" → pixabay 1625968 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-08T02:13:45.044Z"
+    },
+    "2026-12-10T08:00+09:00": {
+      "slotAt": "2026-12-09T23:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/47966829149",
+      "startedAt": "2026-12-08T02:13:45.064Z",
+      "topicKey": "nongmak-buy-farmland-first",
+      "slug": "농막-목적-농지-구매에서-축조신고까지-절차별-한눈정리",
+      "file": "content/posts/농막-목적-농지-구매에서-축조신고까지-절차별-한눈정리.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EB%A7%89-%EB%AA%A9%EC%A0%81-%EB%86%8D%EC%A7%80-%EA%B5%AC%EB%A7%A4%EC%97%90%EC%84%9C-%EC%B6%95%EC%A1%B0%EC%8B%A0%EA%B3%A0%EA%B9%8C%EC%A7%80-%EC%A0%88%EC%B0%A8%EB%B3%84-%ED%95%9C%EB%88%88%EC%A0%95%EB%A6%AC",
+      "aiModel": "gpt-5-mini, EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-build-report\",\"post\":\"posts/컨테이너-농막-설치-가설건축물-축조신고와-존치기간\",\"score\":0.67,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-procedure\",\"post\":\"posts/농촌체류형-쉼터-존치기간과-연장-절차\",\"score\":0.6,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-enforcement-fine\",\"post\":\"posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금\",\"score\":0.76,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"minbak-income-tax\",\"post\":\"posts/농가-부업-민박소득-농어가부업소득-범위와-확인-기준\",\"score\":0.73,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"nongmak-buy-farmland-first\",\"question\":\"농막 두려고 농지 살 때 순서: 농지취득자격증명부터 축조신고까지\",\"facet\":\"신청·신고 절차\",\"evidence\":[\"E1 농지법 시행규칙 제3조의2\",\"E2 농지법 시행규칙 제3조의4\",\"E3 농지법 시행령 제7조의2\",\"E4 농지법 제8조의3\",\"E5 농지법 시행규칙 제57조의2\",\"E6 건축법 시행령 제15조의2\",\"E7 농지법 시행령 제7조\",\"E8 건축법 제20조\",\"E9 농지법 제8조\",\"E10 농지법 시행규칙 제7조\",\"E11 건축법 시행령 제18조\",\"E12 농지법 시행규칙 제65조\",\"E13 농지법 시행령 제6조\",\"E14 건축법 시행령 제15조의3\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 4건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "model",
+          "detail": "대체 모델 사용: gpt-5-mini, EXAONE"
+        },
+        {
+          "type": "image",
+          "detail": "4943002.webp 저장 (1280×853, 282KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farm shed\" → pixabay 4943002 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-08T02:58:55.387Z"
     }
   }
 }
