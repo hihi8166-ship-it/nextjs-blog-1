@@ -771,7 +771,10 @@
           "detail": "hero: \"farmhouse guesthouse countryside\" → pixabay 10401662 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-07T02:09:58.602Z"
+      "finishedAt": "2026-12-07T02:09:58.602Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-08T15:29:46.986Z"
     },
     "2026-12-09T08:00+09:00": {
       "slotAt": "2026-12-08T23:00:00.000Z",
