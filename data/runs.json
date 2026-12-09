@@ -893,7 +893,10 @@
           "detail": "\"small farm cabin\"와 관련된 사진이 없어 넣지 않음"
         }
       ],
-      "finishedAt": "2026-12-07T11:47:35.896Z"
+      "finishedAt": "2026-12-07T11:47:35.896Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-09T07:43:29.751Z"
     },
     "2026-12-10T00:00+09:00": {
       "slotAt": "2026-12-09T15:00:00.000Z",
