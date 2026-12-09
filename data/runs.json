@@ -1183,6 +1183,118 @@
         }
       ],
       "finishedAt": "2026-12-09T02:32:32.462Z"
+    },
+    "2026-12-11T16:00+09:00": {
+      "slotAt": "2026-12-11T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48324569173",
+      "startedAt": "2026-12-09T14:30:20.995Z",
+      "topicKey": "shelter-container-modular",
+      "slug": "컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준",
+      "file": "content/posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준.md",
+      "url": "https://choinseo.site/blog/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88%EB%A1%9C-%EB%91%90%EB%8A%94-%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0-%EC%9E%85%EC%A7%80%EC%99%80-%EB%A9%B4%EC%A0%81-%EA%B8%B0%EC%A4%80",
+      "aiModel": "EXAONE, gpt-5-mini",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"shelter-container-modular\",\"question\":\"농촌체류형 쉼터를 컨테이너·조립식 주택으로 둘 때 확인할 기준\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 건축법 시행령 제15조\",\"E2 농지법 시행규칙 제3조의4\",\"E3 건축법 시행령 제15조의2\",\"E4 건축법 제20조\",\"E5 건축법 시행령 제15조의3\",\"E6 건축법 시행령 제119조의11\",\"E7 농지법 시행규칙 제3조의2\",\"E8 건축법 제11조\",\"E9 건축법 시행령 제18조\",\"E10 농지법 시행규칙 제57조의2\",\"E11 농지법 시행규칙 제65조\",\"E12 건축법 제29조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 3건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "model",
+          "detail": "대체 모델 사용: EXAONE, gpt-5-mini"
+        },
+        {
+          "type": "image",
+          "detail": "\"container rural shelter\"와 관련된 사진이 없어 넣지 않음"
+        },
+        {
+          "type": "image",
+          "detail": "8369444.webp 저장 (1280×853, 286KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"small cabin countryside\" → pixabay 8369444 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-09T14:50:58.971Z"
+    },
+    "2026-12-12T00:00+09:00": {
+      "slotAt": "2026-12-11T15:00:00.000Z",
+      "status": "held",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48324569173",
+      "startedAt": "2026-12-09T14:50:59.011Z",
+      "topicKey": "minbak-vs-lodging",
+      "slug": "농어촌민박과-숙박업-적용-법률과-신고-절차-비교",
+      "file": "content/drafts/농어촌민박과-숙박업-적용-법률과-신고-절차-비교.md",
+      "url": null,
+      "aiModel": "EXAONE",
+      "errorKind": "validation",
+      "error": "[conflict] 신고 절차와 준비 서류의 체크리스트 중 “수돗물이 아닌 지하수를 먹는물이나 식품 조리에 사용하는 경우: 최근 2년 이내 먹는물 수질검사성적서 1부” — 「농어촌정비법 시행규칙」 제49조 제1항 제2호는 수질검사성적서 제출을 “조식을 제공하기 위해” 수돗물이 아닌 지하수를 먹는물 또는 식품의 조리 등에 사용하는 경우로 한정한다. 원고는 ‘조식 제공’ 요건을 누락하여, 조식 제공과 무관한 지하수 사용 일반에도 수질검사성적서가 필요한 것처럼 요건 범위를 넓혀 서술했다. (E1) / [conflict] 신고 이후 지켜야 할 것과 제재의 “출입문과 인터넷 홈페이지에 사업장임을 나타내는 표시를 해야 합니다” 및 FAQ의 “출입문과 홈페이지에 사업장 표시를 해야” — 「농어촌정비법」 제86조의2 제6호는 인터넷 홈페이지 표시 의무를 “홈페이지가 있는 경우만 해당한다”고 한정한다. 원고는 홈페이지가 없는 사업자에게도 홈페이지 표시 의무가 있는 것처럼 서술하여 조건을 누락했다. (E5)",
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"minbak-vs-lodging\",\"question\":\"농어촌민박과 숙박업은 무엇이 다른가요? 적용 법률 비교\",\"facet\":\"관계 법령\",\"evidence\":[\"E1 농어촌정비법 시행규칙 제49조\",\"E2 농어촌정비법 제86조\",\"E3 공중위생관리법 제2조\",\"E4 농어촌정비법 제86조의3\",\"E5 농어촌정비법 제86조의2\",\"E6 농어촌정비법 제2조\",\"E7 농어촌정비법 제106조\",\"E8 농어촌정비법 시행규칙 제49조의3\",\"E9 농어촌정비법 제86조의4\",\"E10 공중위생관리법 제4조의2\",\"E11 공중위생관리법 제20조\",\"E12 공중위생관리법 제11조\",\"E13 농어촌정비법 시행규칙 제51조\",\"E14 농어촌정비법 제88조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 3건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "hold",
+          "detail": "보류 — [conflict] 신고 절차와 준비 서류의 체크리스트 중 “수돗물이 아닌 지하수를 먹는물이나 식품 조리에 사용하는 경우: 최근 2년 이내 먹는물 수질검사성적서 1부” — 「농어촌정비법 시행규칙」 제49조 제1항 제2호는 수질검사성적서 제출을 “조식을 제공하기 위해” 수돗물이 아닌 지하수를 먹는물 또는 식품의 조리 등에 사용하는 경우로 한정한다. 원고는 ‘조식 제공’ 요건을 누락하여, 조식 제공과 무관한 지하수 사용 일반에도 수질검사성적서가 필요한 것처럼 요건 범위를 넓혀 서술했다. (E1) / [conflict] 신고 이후 지켜야 할 것과 제재의 “출입문과 인터넷 홈페이지에 사업장임을 나타내는 표시를 해야 합니다” 및 FAQ의 “출입문과 홈페이지에 사업장 표시를 해야” — 「농어촌정비법」 제86조의2 제6호는 인터넷 홈페이지 표시 의무를 “홈페이지가 있는 경우만 해당한다”고 한정한다. 원고는 홈페이지가 없는 사업자에게도 홈페이지 표시 의무가 있는 것처럼 서술하여 조건을 누락했다. "
+        },
+        {
+          "type": "image",
+          "detail": "354755.webp 저장 (1280×850, 100KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural farmhouse porch\" → pixabay 354755 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-09T15:23:02.603Z"
     }
   }
 }
