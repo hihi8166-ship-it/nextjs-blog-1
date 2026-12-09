@@ -1023,7 +1023,10 @@
           "detail": "hero: \"farm shed\" → pixabay 4943002 (관련도 1.00)"
         }
       ],
-      "finishedAt": "2026-12-08T02:58:55.387Z"
+      "finishedAt": "2026-12-08T02:58:55.387Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-09T23:16:22.548Z"
     },
     "2026-12-10T16:00+09:00": {
       "slotAt": "2026-12-10T07:00:00.000Z",
