@@ -1129,7 +1129,10 @@
           "detail": "hero: \"small farm shed\" → pixabay 321039 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-09T02:24:01.552Z"
+      "finishedAt": "2026-12-09T02:24:01.552Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-10T15:29:47.190Z"
     },
     "2026-12-11T08:00+09:00": {
       "slotAt": "2026-12-10T23:00:00.000Z",
