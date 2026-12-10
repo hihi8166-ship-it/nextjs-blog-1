@@ -1377,6 +1377,138 @@
         }
       ],
       "finishedAt": "2026-12-10T02:20:16.925Z"
+    },
+    "2026-12-12T16:00+09:00": {
+      "slotAt": "2026-12-12T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48594718998",
+      "startedAt": "2026-12-10T16:36:11.289Z",
+      "topicKey": "minbak-who-can-report",
+      "slug": "농어촌민박-신고-거주-6개월과-주택-소유-요건",
+      "file": "content/posts/농어촌민박-신고-거주-6개월과-주택-소유-요건.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%96%B4%EC%B4%8C%EB%AF%BC%EB%B0%95-%EC%8B%A0%EA%B3%A0-%EA%B1%B0%EC%A3%BC-6%EA%B0%9C%EC%9B%94%EA%B3%BC-%EC%A3%BC%ED%83%9D-%EC%86%8C%EC%9C%A0-%EC%9A%94%EA%B1%B4",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"minbak-who-can-report\",\"question\":\"농어촌민박 신고는 누가 할 수 있나요? 거주 기간과 주택 소유 요건\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농어촌정비법 제86조\",\"E2 농어촌정비법 시행규칙 제49조\",\"E3 농어촌정비법 제2조\",\"E4 농어촌정비법 시행규칙 제49조의3\",\"E5 농어촌정비법 제86조의3\",\"E6 농어촌정비법 제86조의4\",\"E7 농어촌정비법 제118조\",\"E8 농어촌정비법 제86조의2\",\"E9 농어촌정비법 시행규칙 제49조의2\",\"E10 농어촌정비법 제89조\",\"E11 농어촌정비법 시행규칙 제51조\",\"E12 농어촌정비법 제88조\",\"E13 농어촌정비법 제90조\",\"E14 농어촌정비법 제119조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 1건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "238506.webp 저장 (1280×853, 96KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural guesthouse\" → pixabay 238506 (관련도 0.50)"
+        }
+      ],
+      "finishedAt": "2026-12-10T17:05:07.276Z"
+    },
+    "2026-12-13T00:00+09:00": {
+      "slotAt": "2026-12-12T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48594718998",
+      "startedAt": "2026-12-10T17:05:07.318Z",
+      "topicKey": "farmland-register-check",
+      "slug": "농지대장-열람-발급과-농막-등재-요건",
+      "file": "content/posts/농지대장-열람-발급과-농막-등재-요건.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%A7%80%EB%8C%80%EC%9E%A5-%EC%97%B4%EB%9E%8C-%EB%B0%9C%EA%B8%89%EA%B3%BC-%EB%86%8D%EB%A7%89-%EB%93%B1%EC%9E%AC-%EC%9A%94%EA%B1%B4",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-checklist\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"temp-building-permit-vs-report\",\"post\":\"posts/밭-농기계-자재-창고-허가와-축조신고의-구분\",\"score\":0.64,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-enforcement-fine\",\"post\":\"posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금\",\"score\":0.76,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"minbak-income-tax\",\"post\":\"posts/농가-부업-민박소득-농어가부업소득-범위와-확인-기준\",\"score\":0.73,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"farmland-register-check\",\"question\":\"농지대장이란? 열람·발급 방법과 농막·쉼터 등재\",\"facet\":\"필요 서류\",\"evidence\":[\"E1 농지법 제50조\",\"E2 농지법 시행규칙 제58조\",\"E3 농지법 제49조의2\",\"E4 농지법 시행규칙 제57조의2\",\"E5 농지법 시행령 제70조\",\"E6 농지법 시행규칙 제55조\",\"E7 농지법 시행규칙 제57조\",\"E8 농지법 시행규칙 제56조\",\"E9 농지법 제49조\",\"E10 농지법 시행규칙 제3조의2\",\"E11 농지법 시행령 제78조\",\"E12 농지법 시행규칙 제3조의4\",\"E13 농지법 제56조\",\"E14 농지법 시행규칙 제60조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 1건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "\"farmland ledger desk\"와 관련된 사진이 없어 넣지 않음"
+        },
+        {
+          "type": "image",
+          "detail": "1867212.webp 저장 (1280×853, 419KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farmland field aerial\" → pixabay 1867212 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-10T17:16:49.791Z"
     }
   }
 }
