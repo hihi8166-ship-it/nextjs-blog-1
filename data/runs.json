@@ -1512,6 +1512,88 @@
         }
       ],
       "finishedAt": "2026-12-10T17:16:49.791Z"
+    },
+    "2026-12-13T08:00+09:00": {
+      "slotAt": "2026-12-12T23:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "vercel-cron",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48694276729",
+      "startedAt": "2026-12-11T01:57:30.039Z",
+      "topicKey": "minbak-procedure",
+      "slug": "농어촌민박사업자-신고-순서와-신고확인증-발급",
+      "file": "content/posts/농어촌민박사업자-신고-순서와-신고확인증-발급.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%96%B4%EC%B4%8C%EB%AF%BC%EB%B0%95%EC%82%AC%EC%97%85%EC%9E%90-%EC%8B%A0%EA%B3%A0-%EC%88%9C%EC%84%9C%EC%99%80-%EC%8B%A0%EA%B3%A0%ED%99%95%EC%9D%B8%EC%A6%9D-%EB%B0%9C%EA%B8%89",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"temp-building-permit-vs-report\",\"post\":\"posts/밭-농기계-자재-창고-허가와-축조신고의-구분\",\"score\":0.64,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"temp-building-report\",\"post\":\"posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준\",\"score\":0.72,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-build-report\",\"post\":\"posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-procedure\",\"post\":\"posts/농촌체류형-쉼터-존치기간과-연장-절차\",\"score\":0.6,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-checklist\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"minbak-income-tax\",\"post\":\"posts/농가-부업-민박소득-농어가부업소득-범위와-확인-기준\",\"score\":0.73,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-enforcement-fine\",\"post\":\"posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금\",\"score\":0.76,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"minbak-procedure\",\"question\":\"농어촌민박사업자 신고는 어떤 순서로 진행되나요? 신고확인증까지\",\"facet\":\"신청·신고 절차\",\"evidence\":[\"E1 농어촌정비법 시행규칙 제49조\",\"E2 농어촌정비법 제86조의2\",\"E3 농어촌정비법 제86조\",\"E4 농어촌정비법 시행규칙 제49조의3\",\"E5 농어촌정비법 제86조의3\",\"E6 농어촌정비법 제86조의4\",\"E7 농어촌정비법 제119조\",\"E8 농어촌정비법 제88조\",\"E9 농어촌정비법 제132조\",\"E10 농어촌정비법 시행규칙 제49조의2\",\"E11 농어촌정비법 제89조\",\"E12 농어촌정비법 시행규칙 제51조\",\"E13 농어촌정비법 제90조\",\"E14 농어촌정비법 제118조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 1건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "3633661.webp 저장 (1280×842, 144KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural guesthouse\" → pixabay 3633661 (관련도 0.50)"
+        }
+      ],
+      "finishedAt": "2026-12-11T02:14:42.077Z"
     }
   }
 }
