@@ -1312,7 +1312,10 @@
           "detail": "hero: \"rural farmhouse porch\" → pixabay 354755 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-09T15:23:02.603Z"
+      "finishedAt": "2026-12-09T15:23:02.603Z",
+      "publishStatus": "not_published",
+      "publishError": "보류(검증 미통과) — content/drafts에서 확인 후 content/posts로 옮겨야 공개",
+      "publishCheckedAt": "2026-12-11T15:29:43.840Z"
     },
     "2026-12-12T08:00+09:00": {
       "slotAt": "2026-12-11T23:00:00.000Z",
