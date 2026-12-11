@@ -1600,6 +1600,142 @@
         }
       ],
       "finishedAt": "2026-12-11T02:14:42.077Z"
+    },
+    "2026-12-13T16:00+09:00": {
+      "slotAt": "2026-12-13T07:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48840860838",
+      "startedAt": "2026-12-11T17:51:35.548Z",
+      "topicKey": "shelter-promotion-zone",
+      "slug": "농업진흥구역-농촌체류형-쉼터-설치-가능-여부와-요건",
+      "file": "content/posts/농업진흥구역-농촌체류형-쉼터-설치-가능-여부와-요건.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%97%85%EC%A7%84%ED%9D%A5%EA%B5%AC%EC%97%AD-%EB%86%8D%EC%B4%8C%EC%B2%B4%EB%A5%98%ED%98%95-%EC%89%BC%ED%84%B0-%EC%84%A4%EC%B9%98-%EA%B0%80%EB%8A%A5-%EC%97%AC%EB%B6%80%EC%99%80-%EC%9A%94%EA%B1%B4",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-enforcement-fine\",\"post\":\"posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금\",\"score\":0.76,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"shelter-promotion-zone\",\"question\":\"농업진흥구역에도 농촌체류형 쉼터를 둘 수 있나요?\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 시행령 제29조\",\"E2 농지법 시행령 제73조\",\"E3 농지법 제53조\",\"E4 농지법 시행규칙 제3조의4\",\"E5 농지법 시행규칙 제65조\",\"E6 농지법 제32조\",\"E7 농지법 시행령 제2조\",\"E8 농지법 시행규칙 제24조\",\"E9 농지법 제31조\",\"E10 농지법 제28조\",\"E11 농지법 시행령 제28조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 4건 → 수정 요청"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "4102398.webp 저장 (1280×853, 316KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"rural farm cabin\" → pixabay 4102398 (관련도 0.67)"
+        }
+      ],
+      "finishedAt": "2026-12-11T18:08:06.553Z"
+    },
+    "2026-12-14T00:00+09:00": {
+      "slotAt": "2026-12-13T15:00:00.000Z",
+      "status": "scheduled",
+      "attempts": 1,
+      "trigger": "schedule",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/48840860838",
+      "startedAt": "2026-12-11T18:08:06.580Z",
+      "topicKey": "farmland-rent-out",
+      "slug": "농지-임대차-허용-요건과-최소-임대-기간",
+      "file": "content/posts/농지-임대차-허용-요건과-최소-임대-기간.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EC%A7%80-%EC%9E%84%EB%8C%80%EC%B0%A8-%ED%97%88%EC%9A%A9-%EC%9A%94%EA%B1%B4%EA%B3%BC-%EC%B5%9C%EC%86%8C-%EC%9E%84%EB%8C%80-%EA%B8%B0%EA%B0%84",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
+      "notes": [
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-certificate\",\"post\":\"posts/주말농장용-농지-세대-합산-1천제곱미터-미만-기준\",\"score\":0.74,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-vs-nongmak\",\"post\":\"posts/5도2촌-준비-농막-농촌체류형-쉼터-농촌-주택-비교\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"temp-building-permit-vs-report\",\"post\":\"posts/밭-농기계-자재-창고-허가와-축조신고의-구분\",\"score\":0.64,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"minbak-income-tax\",\"post\":\"posts/농가-부업-민박소득-농어가부업소득-범위와-확인-기준\",\"score\":0.73,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"farmland-enforcement-fine\",\"post\":\"posts/농막에서-살면-불법일까-주거-사용과-원상회복-이행강제금\",\"score\":0.76,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"minbak-report-documents\",\"post\":\"posts/농어촌민박사업자-신고-순서와-신고확인증-발급\",\"score\":0.79,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"nongmak-promotion-zone\",\"post\":\"posts/농업진흥구역-농촌체류형-쉼터-설치-가능-여부와-요건\",\"score\":0.72,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"shelter-checklist\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "topic",
+          "detail": "{\"key\":\"farmland-rent-out\",\"question\":\"농지를 남에게 빌려줄 수 있나요? 농지 임대차 요건과 기간\",\"facet\":\"관계 법령\",\"evidence\":[\"E1 농지법 제24조의2\",\"E2 농지법 시행령 제24조의2\",\"E3 농지법 제24조\",\"E4 농지법 제24조의3\",\"E5 농지법 제23조\",\"E6 농지법 제27조\",\"E7 농지법 시행규칙 제20조의2\",\"E8 농지법 시행령 제24조\",\"E9 농지법 시행령 제24조의3\",\"E10 농지법 시행규칙 제21조의2\",\"E11 농지법 제25조\",\"E12 농지법 시행령 제77조\",\"E13 농지법 시행규칙 제7조\",\"E14 농지법 시행규칙 제21조\"]}"
+        },
+        {
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
+        },
+        {
+          "type": "review",
+          "detail": "사실 검토 지적 1건 → 수정 요청"
+        },
+        {
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
+        },
+        {
+          "type": "image",
+          "detail": "\"farmland lease agreement\"와 관련된 사진이 없어 넣지 않음"
+        },
+        {
+          "type": "image",
+          "detail": "6787615.webp 저장 (1280×762, 409KB)"
+        },
+        {
+          "type": "image",
+          "detail": "hero: \"farmland field aerial\" → pixabay 6787615 (관련도 1.00)"
+        }
+      ],
+      "finishedAt": "2026-12-11T18:40:17.316Z"
     }
   }
 }
