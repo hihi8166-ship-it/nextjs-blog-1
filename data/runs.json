@@ -1259,7 +1259,10 @@
           "detail": "hero: \"small cabin countryside\" → pixabay 8369444 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-09T14:50:58.971Z"
+      "finishedAt": "2026-12-09T14:50:58.971Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-11T07:39:59.953Z"
     },
     "2026-12-12T00:00+09:00": {
       "slotAt": "2026-12-11T15:00:00.000Z",
