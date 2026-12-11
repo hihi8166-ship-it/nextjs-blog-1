@@ -1385,7 +1385,10 @@
           "detail": "hero: \"temporary farm structure\" → pixabay 6517841 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-10T02:20:16.925Z"
+      "finishedAt": "2026-12-10T02:20:16.925Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-11T23:16:25.516Z"
     },
     "2026-12-12T16:00+09:00": {
       "slotAt": "2026-12-12T07:00:00.000Z",
