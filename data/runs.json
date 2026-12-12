@@ -1523,7 +1523,10 @@
           "detail": "hero: \"farmland field aerial\" → pixabay 1867212 (관련도 1.00)"
         }
       ],
-      "finishedAt": "2026-12-10T17:16:49.791Z"
+      "finishedAt": "2026-12-10T17:16:49.791Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-12T15:29:43.935Z"
     },
     "2026-12-13T08:00+09:00": {
       "slotAt": "2026-12-12T23:00:00.000Z",
