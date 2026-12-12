@@ -1608,7 +1608,10 @@
           "detail": "hero: \"rural guesthouse\" → pixabay 3633661 (관련도 0.50)"
         }
       ],
-      "finishedAt": "2026-12-11T02:14:42.077Z"
+      "finishedAt": "2026-12-11T02:14:42.077Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-12T23:16:27.162Z"
     },
     "2026-12-13T16:00+09:00": {
       "slotAt": "2026-12-13T07:00:00.000Z",
