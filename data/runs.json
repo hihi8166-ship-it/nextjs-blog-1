@@ -1665,7 +1665,10 @@
           "detail": "hero: \"rural farm cabin\" → pixabay 4102398 (관련도 0.67)"
         }
       ],
-      "finishedAt": "2026-12-11T18:08:06.553Z"
+      "finishedAt": "2026-12-11T18:08:06.553Z",
+      "publishStatus": "published",
+      "publishError": null,
+      "publishCheckedAt": "2026-12-13T07:43:34.044Z"
     },
     "2026-12-14T00:00+09:00": {
       "slotAt": "2026-12-13T15:00:00.000Z",
