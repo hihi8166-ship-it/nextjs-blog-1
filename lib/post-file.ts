@@ -36,7 +36,7 @@ export type PostMeta = {
   thumbnail: string | null;
   thumbnailAlt: string | null;
   images: PostImage[];
-  /** 초안을 쓴 AI 모델 (예: EXAONE, gpt-5-mini). 사람이 쓴 글은 null */
+  /** 초안을 쓴 AI 모델 (예: nvidia/nemotron-3-ultra-550b-a55b, gpt-5-mini). 사람이 쓴 글은 null */
   aiModel: string | null;
   topicKey: string | null;
   /** 법령 원문을 확인한 날짜 (YYYY-MM-DD) */

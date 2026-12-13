@@ -2,11 +2,9 @@
 // - 글 내용과 직접 관련된 사진만 쓴다: 검색어 단어가 이미지 태그에 실제로 들어 있어야 후보가 된다.
 // - 맞는 사진이 없으면 null을 돌려준다 (무관한 기본 사진으로 채우지 않는다).
 // - Pixabay API 약관상 이미지 URL을 영구적으로 직접 링크(hotlink)하면 안 되므로 내려받아
-//   가로 1600px 이하 WebP로 바꿔 public/images/pixabay/<id>.webp 에 저장한다 (저장소에 커밋되어 사이트와 함께 배포).
+//   가로 1600px 이하 WebP로 바꿔 Supabase Storage(choinseo-images/pixabay/<id>.webp)에 저장한다 (store.mjs).
 // - 라이선스: Pixabay Content License (https://pixabay.com/service/license-summary/) — 출처 표기는 의무가 아니지만 기록·표시한다.
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import sharp from "sharp";
 
 export const PIXABAY_LICENSE = { name: "Pixabay Content License", url: "https://pixabay.com/service/license-summary/" };
@@ -82,11 +80,8 @@ export async function toWebp(input) {
   return { buffer: data, width: info.width, height: info.height };
 }
 
-/** 사진을 내려받아 WebP로 저장. 반환: 사이트 경로(/images/pixabay/<id>.webp) */
-export async function saveImage(found, dir) {
+/** 사진을 내려받아 WebP로 변환. 반환: { buffer, width, height } */
+export async function fetchWebp(found) {
   const { buffer } = await downloadImage(found.imageURL);
-  const webp = await toWebp(buffer);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, `${found.id}.webp`), webp.buffer);
-  return { url: `/images/pixabay/${found.id}.webp`, width: webp.width, height: webp.height, bytes: webp.buffer.length };
+  return toWebp(buffer);
 }

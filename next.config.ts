@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { IMAGE_BASE_URL } from "./lib/db";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,13 +9,10 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   // 목록의 작은 사진은 60, 나머지는 기본 75 (Next 16은 여기 적힌 품질만 허용)
-  images: { qualities: [60, 75] },
+  // 글 사진은 이 블로그의 Supabase Storage 버킷에서만 가져온다
+  images: { qualities: [60, 75], remotePatterns: IMAGE_BASE_URL ? [new URL(`${IMAGE_BASE_URL}**`)] : [] },
   cacheComponents: true,
   partialPrefetching: true,
-  // 예약 공개: 실행 중(5분 캐시 갱신, sitemap·RSS 요청) content/posts의 글 파일을 읽으므로 배포 결과물에 포함한다
-  outputFileTracingIncludes: {
-    "/**": ["./content/posts/**/*"],
-  },
   turbopack: {
     rules: {
       "*.css": {

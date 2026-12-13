@@ -1,18 +1,18 @@
-// 글 생성: 다가오는 회차의 글을 미리 만들어 publishAt(회차 시각)과 함께 파일로 저장한다.
-//  - 검증·검토 통과 → content/posts/<slug>.md  (publishAt이 지나면 사이트에 자동 공개)
-//  - 미통과        → content/drafts/<slug>.md (reviewNotes에 사유. 운영자가 고쳐 content/posts로 옮겨야 공개)
-//  - 이미지는 public/images/pixabay/<id>.webp, 회차 기록은 data/runs.json. 커밋·푸시는 워크플로가 한다.
+// 글 생성: 다가오는 회차의 글을 미리 만들어 publishAt(회차 시각)과 함께 Supabase(blog_choinseo)에 저장한다.
+//  - 검증·검토 통과 → posts.status = scheduled (publishAt이 지나면 사이트에 자동 공개)
+//  - 미통과        → posts.status = held      (review_notes에 사유. 운영자가 고쳐 scheduled로 바꿔야 공개)
+//  - 이미지는 버킷 choinseo-images, 회차 기록은 runs 표.
 
 import { SITE_URL } from "../../lib/site.ts";
 import { slugify } from "../../lib/slug.ts";
-import { GITHUB_RUN, IMAGES_DIR, SourceError, createNotes, env, errorKind, kstYmd, redact, requireEnv, summary } from "./common.mjs";
+import { GITHUB_RUN, SourceError, createNotes, env, errorKind, kstYmd, redact, requireEnv, summary } from "./common.mjs";
 import { buildReferences, composeMarkdown, reviewText } from "./compose.mjs";
-import { createWriter, exaoneStatus, reviewDraft, takeModelsUsed } from "./exaone.mjs";
+import { createWriter, nvidiaModel, nvidiaStatus, reviewDraft, takeModelsUsed } from "./llm.mjs";
 import { fetchLaws, selectEvidence } from "./laws.mjs";
-import { PIXABAY_LICENSE, findImage, saveImage } from "./pixabay.mjs";
-import { claimSlot, finishSlot, loadRuns, saveRuns } from "./runs.mjs";
+import { PIXABAY_LICENSE, fetchWebp, findImage } from "./pixabay.mjs";
+import { claimSlot, finishSlot, loadRuns, saveRun } from "./runs.mjs";
 import { upcomingSlots } from "./slot.mjs";
-import { readAllFiles, uniqueSlug, writePost } from "./store.mjs";
+import { readAllPosts, uniqueSlug, uploadImage, writePost } from "./store.mjs";
 import { FACETS, findOverlap, rankTopics, similarity } from "./topics.mjs";
 import { CATEGORY_SLUGS, repairQuotes, validateDraft } from "./validate.mjs";
 
@@ -23,12 +23,12 @@ const RUN_BUDGET_MS = 280 * 60_000; // 워크플로 제한(300분) 전에 정리
 /** 생성 모드: 다가오는 회차 중 글이 없는 회차를 채운다 */
 export async function generateMode({ dryRun, trigger, topic: forcedTopic, now = new Date() }) {
   requireEnv(["PIXABAY_API_KEY"]);
-  if (!env.EXAONE_API_KEY && !env.OPENAI_API_KEY) throw new Error("환경변수가 없습니다: EXAONE_API_KEY 또는 OPENAI_API_KEY");
+  if (!env.NVIDIA_API_KEY && !env.OPENAI_API_KEY) throw new Error("환경변수가 없습니다: NVIDIA_API_KEY 또는 OPENAI_API_KEY");
   const started = Date.now();
   const slots = upcomingSlots(now);
   console.log(`▶ 글 생성 ${dryRun ? "(dry-run) " : ""}— 대상 회차 ${slots.map((s) => s.key).join(", ") || "없음"}`);
-  const lines = [`## 글 생성${dryRun ? " (dry-run: 파일을 쓰지 않음)" : ""}`, ""];
-  const data = loadRuns();
+  const lines = [`## 글 생성${dryRun ? " (dry-run: 저장하지 않음)" : ""}`, ""];
+  const data = await loadRuns(now);
   let processed = 0;
   let failed = 0;
 
@@ -39,11 +39,11 @@ export async function generateMode({ dryRun, trigger, topic: forcedTopic, now = 
     }
     if (!dryRun) {
       // 이전 실행이 글을 저장한 뒤 기록만 못 남겼다면 그 글을 결과로 확정한다
-      const prior = readAllFiles().find((f) => f.runKey === slot.key);
+      const prior = (await readAllPosts()).find((f) => f.runKey === slot.key);
       if (prior && !["scheduled", "held"].includes(data.runs[slot.key]?.status)) {
-        finishSlot(data, slot.key, { slotAt: slot.at.toISOString(), status: prior.folder === "posts" ? "scheduled" : "held", slug: prior.slug, topicKey: prior.topicKey, attempts: data.runs[slot.key]?.attempts ?? 1 });
-        saveRuns(data);
-        lines.push(`- ${slot.key}: 이미 저장된 글로 확정 (${prior.folder}/${prior.slug}.md)`);
+        finishSlot(data, slot.key, { slotAt: slot.at.toISOString(), status: prior.status, slug: prior.slug, topicKey: prior.topicKey, attempts: data.runs[slot.key]?.attempts ?? 1 });
+        await saveRun(data, slot.key);
+        lines.push(`- ${slot.key}: 이미 저장된 글로 확정 (${prior.status}: ${prior.slug})`);
         continue;
       }
       const claim = claimSlot(data, slot, { trigger, githubRun: GITHUB_RUN });
@@ -70,12 +70,12 @@ export async function generateMode({ dryRun, trigger, topic: forcedTopic, now = 
       if (!dryRun) finishSlot(data, slot.key, { status: "failed", errorKind: kind, error: message, notes: list });
       lines.push(`- ✖ ${slot.key} 실패 [${kind}] ${message} — 다음 생성 실행에서 재시도`);
     }
-    if (!dryRun) saveRuns(data); // 회차마다 저장 (중간에 끊겨도 앞 회차 기록은 남는다)
+    if (!dryRun) await saveRun(data, slot.key); // 회차마다 저장 (중간에 끊겨도 앞 회차 기록은 남는다)
     if (dryRun) break; // dry-run은 한 회차만
   }
   if (processed === 0) lines.push("- 새로 만들 회차가 없습니다 (모두 글이 있음)");
-  const blocked = exaoneStatus();
-  if (blocked) lines.push("", `> ⚠ EXAONE 사용 불가: ${blocked}${env.OPENAI_API_KEY ? " — GPT-5 mini로 대체" : ""}`);
+  const blocked = nvidiaStatus();
+  if (blocked) lines.push("", `> ⚠ NVIDIA 사용 불가: ${blocked}${env.OPENAI_API_KEY ? " — GPT-5 mini로 대체" : ""}`);
   summary(lines);
   if (failed) process.exitCode = 1;
 }
@@ -125,7 +125,7 @@ export const HERO_FALLBACK = {
   ],
 };
 
-/** 글들의 대표·본문 이미지에서 Pixabay 사진 id (/images/pixabay/<id>.webp 또는 Pixabay 원본 주소) */
+/** 글들의 대표·본문 이미지에서 Pixabay 사진 id (…/pixabay/<id>.webp 또는 Pixabay 원본 주소) */
 export function usedPixabayIds(posts) {
   const ids = new Set();
   for (const p of posts) {
@@ -143,9 +143,9 @@ export const publishAtOf = (slot) => `${slot.date}T${slot.time}:00+09:00`;
 /** 회차 하나: 주제 → 근거 → 원고·검증·검토 → 이미지 → 저장 */
 export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }) {
   takeModelsUsed(); // 이전 회차에서 남은 기록 비우기
-  const files = readAllFiles();
+  const files = await readAllPosts();
   const now = Date.now();
-  const livePosts = files.filter((p) => p.folder === "posts" && new Date(p.publishAt).getTime() <= now);
+  const livePosts = files.filter((p) => p.status === "scheduled" && new Date(p.publishAt).getTime() <= now);
 
   // 1. 주제 선정 + 근거 확보
   let ranked = rankTopics(files);
@@ -162,7 +162,7 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
   for (const t of ranked) {
     const overlap = findOverlap(t, files);
     if (overlap) {
-      note("overlap", { topic: t.key, post: `${overlap.post.folder}/${overlap.post.slug}`, score: Number(overlap.score.toFixed(2)), reason: overlap.reason });
+      note("overlap", { topic: t.key, post: `${overlap.post.status}/${overlap.post.slug}`, score: Number(overlap.score.toFixed(2)), reason: overlap.reason });
       continue;
     }
     const fetched = await fetchLaws(t.laws.filter((k) => !lawCache.has(k)));
@@ -233,7 +233,7 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
 
   const models = takeModelsUsed();
   const aiModel = models.length ? models.join(", ") : null;
-  if (models.some((m) => m !== "EXAONE")) note("model", `대체 모델 사용: ${aiModel}${exaoneStatus() ? ` (EXAONE: ${exaoneStatus()})` : ""}`);
+  if (models.some((m) => m !== nvidiaModel(env))) note("model", `대체 모델 사용: ${aiModel}${nvidiaStatus() ? ` (NVIDIA: ${nvidiaStatus()})` : ""}`);
 
   // 4. 이미지 (관련 있는 사진만, 대표 1 + 본문 최대 2). 다른 글이 쓴 사진은 다시 쓰지 않는다
   const usedImageIds = usedPixabayIds(files);
@@ -251,12 +251,12 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
       note("image", `"${spec.query}"와 관련된 사진이 없어 넣지 않음`);
       return null;
     }
-    let url = found.imageURL; // dry-run은 파일을 쓰지 않으므로 원본 주소로 미리보기만
+    let url = found.imageURL; // dry-run은 저장하지 않으므로 원본 주소로 미리보기만
     if (!dryRun) {
       try {
-        const saved = await saveImage(found, IMAGES_DIR);
-        url = saved.url;
-        note("image", `${found.id}.webp 저장 (${saved.width}×${saved.height}, ${Math.round(saved.bytes / 1024)}KB)`);
+        const webp = await fetchWebp(found);
+        url = await uploadImage(found.id, webp.buffer);
+        note("image", `${found.id}.webp 저장 (${webp.width}×${webp.height}, ${Math.round(webp.buffer.length / 1024)}KB)`);
       } catch (e) {
         note("image", `이미지 저장 실패(${found.id}): ${e.message} — 이미지 없이 진행`);
         return null;
@@ -317,20 +317,19 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
   }
 
   // 7. 저장
-  const file = writePost(post, held ? "drafts" : "posts");
-  console.log(`${held ? "⏸ 보류 초안 저장" : "✔ 예약 저장"}: ${post.title} → ${file} (공개 ${publishAt})`);
+  await writePost(post, held ? "held" : "scheduled");
+  console.log(`${held ? "⏸ 보류 초안 저장" : "✔ 예약 저장"}: ${post.title} (공개 ${publishAt})`);
   return {
     record: {
       status: held ? "held" : "scheduled",
       topicKey: topic.key,
       slug,
-      file,
       url: held ? null : url,
       aiModel,
       ...(held ? { errorKind: "validation", error: problems.map((p) => `[${p.kind}] ${p.detail}`).join(" / ").slice(0, 1000) } : { errorKind: null, error: null }),
     },
     summary: [
-      held ? `- ⏸ 보류 ${slot.key}: ${post.title} → \`${file}\` (아래 사유 확인 후 고쳐서 content/posts로 옮기면 공개)` : `- ✔ 예약 ${slot.key}: [${post.title}](${url}) → \`${file}\``,
+      held ? `- ⏸ 보류 ${slot.key}: ${post.title} (slug \`${slug}\`, 아래 사유 확인 후 Supabase blog_choinseo.posts에서 고치고 status를 scheduled로 바꾸면 공개)` : `- ✔ 예약 ${slot.key}: [${post.title}](${url})`,
       ...(held ? problems.map((p) => `  - [${p.kind}] ${p.detail}`) : []),
     ],
   };

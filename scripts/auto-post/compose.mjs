@@ -45,7 +45,7 @@ export function composeMarkdown(draft, { references, checkedDate, allowedPaths, 
   return { content: markdown, removedLinks: removed };
 }
 
-/** 검토(EXAONE)에 보낼 본문 텍스트 (관할 기관 확인·근거 자료 목록 제외) */
+/** 검토(AI)에 보낼 본문 텍스트 (관할 기관 확인·근거 자료 목록 제외) */
 export function reviewText(draft) {
   return [draft.intro, ...draft.sections.map((s) => `## ${s.heading}\n\n${s.body}`), `## ${draft.conclusion.heading}\n\n${draft.conclusion.body}`].join("\n\n");
 }

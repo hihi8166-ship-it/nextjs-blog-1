@@ -1,23 +1,21 @@
 // 자동 발행 스크립트 단위 테스트: npm test (node --test)
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { test } from "node:test";
 import sharp from "sharp";
 import { isPublic, parsePostFile, serializePostFile } from "../../lib/post-file.ts";
 import { CATEGORIES } from "../../lib/site.ts";
 import { redact } from "./common.mjs";
 import { buildReferences, composeMarkdown } from "./compose.mjs";
-import { normalizeDraft } from "./exaone.mjs";
+import { normalizeDraft } from "./llm.mjs";
 import { publishAtOf, usedPixabayIds } from "./generate.mjs";
 import { keyExpiry } from "./health.mjs";
 import { LAWS, norm, parseArticles, parseHistory, pickCurrentVersion, selectEvidence } from "./laws.mjs";
 import { relevance, toWebp } from "./pixabay.mjs";
 import { dueRuns, notPublishedReason } from "./publish.mjs";
-import { MAX_ATTEMPTS, claimSlot, finishSlot, loadRuns, saveRuns } from "./runs.mjs";
+import { MAX_ATTEMPTS, claimSlot, finishSlot, rowToRun, runToRow } from "./runs.mjs";
 import { currentSlot, upcomingSlots } from "./slot.mjs";
-import { readAllFiles, uniqueSlug, writePost } from "./store.mjs";
+import { postToRow, rowToPost } from "../../lib/db.ts";
+import { uniqueSlug } from "./store.mjs";
 import { TOPICS, findOverlap, rankTopics, similarity } from "./topics.mjs";
 import { checkClaims, checkTitle, repairQuotes, sanitizeLinks, unsupportedLegalRefs, unsupportedNumbers, validateDraft } from "./validate.mjs";
 import { checkPage, inspectHtml } from "./verify.mjs";
@@ -46,7 +44,7 @@ test("publishAt은 한국 시간 오프셋을 붙인 회차 시각이다", () =>
   assert.equal(new Date(publishAtOf(slot)).toISOString(), slot.at.toISOString());
 });
 
-// ── 회차 기록 (data/runs.json) ───────────────────────
+// ── 회차 기록 (runs 표) ───────────────────────
 test("끝난 회차는 건너뛰고, 실패 회차는 재시도하되 한도를 넘으면 멈춘다", () => {
   const slot = upcomingSlots(new Date("2026-12-03T01:30:00Z"))[0];
   const data = { runs: {} };
@@ -60,16 +58,13 @@ test("끝난 회차는 건너뛰고, 실패 회차는 재시도하되 한도를 
   assert.match(claimSlot(failed, slot, { trigger: "test" }).reason, /재시도 한도/);
 });
 
-test("runs.json 저장·읽기, 오래된 기록 정리", () => {
-  const dir = mkdtempSync(join(tmpdir(), "runs-"));
-  try {
-    const file = join(dir, "data", "runs.json");
-    assert.deepEqual(loadRuns(file), { runs: {} });
-    saveRuns({ runs: { new: { slotAt: "2026-12-03T07:00:00Z", status: "scheduled" }, old: { slotAt: "2026-01-01T00:00:00Z", status: "scheduled" } } }, file, new Date("2026-12-03T08:00:00Z"));
-    assert.deepEqual(Object.keys(loadRuns(file).runs), ["new"]);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+test("회차 기록을 DB 행으로 바꿨다 되돌려도 값이 그대로다", () => {
+  const run = { slotAt: "2026-12-03T07:00:00Z", status: "scheduled", attempts: 2, slug: "a", notes: [{ type: "pass", detail: "통과" }], publishStatus: "published" };
+  const row = runToRow("2026-12-03T16:00+09:00", run);
+  assert.equal(row.run_key, "2026-12-03T16:00+09:00");
+  assert.equal(row.slot_at, run.slotAt);
+  const back = rowToRun(row);
+  for (const [k, v] of Object.entries(run)) assert.deepEqual(back[k], v);
 });
 
 // ── 글 파일 ─────────────────────────────────────────
@@ -84,7 +79,7 @@ const samplePost = (over = {}) => ({
   thumbnail: "/images/pixabay/123.webp",
   thumbnailAlt: "시골 마을의 단독주택",
   images: [{ role: "hero", url: "/images/pixabay/123.webp", alt: "시골 마을의 단독주택", source: "Pixabay", pageURL: "https://pixabay.com/photos/house-123/" }],
-  aiModel: "EXAONE",
+  aiModel: "nvidia/nemotron-3-ultra-550b-a55b",
   topicKey: "minbak-who-can-report",
   checkedDate: "2026-12-03",
   scope: "전국 공통 법령 기준",
@@ -111,21 +106,16 @@ test("publishAt 전에는 공개되지 않는다", () => {
   assert.equal(isPublic(post, new Date("2026-12-03T23:00:00Z").getTime()), true);
 });
 
-test("글·초안 폴더를 함께 읽고 slug가 겹치지 않게 한다", () => {
-  const dir = mkdtempSync(join(tmpdir(), "posts-"));
-  try {
-    const dirs = { postsDir: join(dir, "posts"), draftsDir: join(dir, "drafts") };
-    writePost(samplePost(), "posts", dirs);
-    writePost(samplePost({ slug: "보류-글", reviewNotes: [{ kind: "unsupported", detail: "근거 없음" }] }), "drafts", dirs);
-    const files = readAllFiles(dirs);
-    assert.deepEqual(files.map((f) => `${f.folder}/${f.slug}`).sort(), ["drafts/보류-글", "posts/농어촌민박-신고-요건"]);
-    assert.equal(files.find((f) => f.folder === "drafts").reviewNotes[0].kind, "unsupported");
-    assert.equal(uniqueSlug("보류-글", files), "보류-글-2");
-    assert.equal(uniqueSlug("새-글", files), "새-글");
-    assert.match(readFileSync(join(dirs.draftsDir, "보류-글.md"), "utf8"), /reviewNotes:/);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+test("글을 DB 행으로 바꿨다 되돌려도 값이 그대로고, UTC 시각은 한국 시각으로 읽는다", () => {
+  const post = samplePost();
+  const row = postToRow(post, "held");
+  assert.deepEqual(rowToPost({ ...row, publish_at: "2026-12-03T23:00:00+00:00" }), { ...post, status: "held" });
+});
+
+test("slug가 겹치지 않게 한다", () => {
+  const posts = [samplePost({ slug: "보류-글" })];
+  assert.equal(uniqueSlug("보류-글", posts), "보류-글-2");
+  assert.equal(uniqueSlug("새-글", posts), "새-글");
 });
 
 // ── 주제 카탈로그 ───────────────────────────────────
@@ -320,8 +310,8 @@ test("공개 확인 대상과 공개되지 않은 사유를 구분한다", () =>
     d: { slotAt: "2026-11-01T00:00:00Z", status: "scheduled" },
   };
   assert.deepEqual(dueRuns(runs, now).map((r) => r.key), ["a"]);
-  assert.equal(notPublishedReason({ status: "scheduled" }, { folder: "posts" }), null);
-  assert.match(notPublishedReason({ status: "held" }, { folder: "drafts" }), /보류/);
+  assert.equal(notPublishedReason({ status: "scheduled" }, { status: "scheduled" }), null);
+  assert.match(notPublishedReason({ status: "held" }, { status: "held" }), /보류/);
   assert.match(notPublishedReason({ status: "failed", errorKind: "api" }, undefined), /생성 실패/);
 });
 
@@ -335,7 +325,7 @@ test("공개 페이지의 title·description·canonical·H1·구조화 데이터
 });
 
 // ── 기타 ───────────────────────────────────────────
-test("EXAONE 키 만료일까지 남은 날을 한국 날짜로 센다", () => {
+test("API 키 만료일까지 남은 날을 한국 날짜로 센다", () => {
   assert.deepEqual(keyExpiry("2026-12-30", new Date("2026-12-03T15:30:00Z")), { date: "2026-12-30", daysLeft: 26 }); // KST 12-04 00:30
   assert.equal(keyExpiry("12/30"), null);
 });

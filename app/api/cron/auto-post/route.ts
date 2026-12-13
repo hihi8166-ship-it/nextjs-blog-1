@@ -4,9 +4,9 @@ import { timingSafeEqual } from "node:crypto";
  * Vercel Cron → GitHub Actions 자동 발행 워크플로 실행 (workflow_dispatch)
  *
  * GitHub 자체 예약 실행(schedule)은 1시간 이상 늦는 일이 있어 Vercel Cron을 주 실행 수단으로 쓴다 (schedule은 예비).
- *  - mode=generate: 다가오는 회차 초안 생성 → 글·이미지·runs.json 커밋·푸시 → Vercel 자동 배포
+ *  - mode=generate: 다가오는 회차 초안 생성 → Supabase(blog_choinseo)에 저장
  *  - mode=publish : 발행 시각 직후 공개 페이지·sitemap·RSS 점검 (공개 자체는 사이트가 publishAt으로 처리)
- * Hobby 플랜은 지정한 시간대 안의 임의 시각에 실행된다. 같은 작업이 두 번 돌아도 runs.json과 concurrency가 중복을 막는다.
+ * Hobby 플랜은 지정한 시간대 안의 임의 시각에 실행된다. 같은 작업이 두 번 돌아도 runs 표와 concurrency가 중복을 막는다.
  *
  * GET /api/cron/auto-post?mode=publish|generate  헤더: Authorization: Bearer <CRON_SECRET>  (Vercel Cron이 자동으로 붙임)
  * 환경변수: CRON_SECRET, GITHUB_DISPATCH_TOKEN (이 저장소 Actions: Read and write 권한의 fine-grained PAT)

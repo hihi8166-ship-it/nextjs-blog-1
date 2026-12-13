@@ -47,8 +47,9 @@ export function getCategory(slug: string): Category | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
 }
 
-/** 한글 slug를 포함한 경로를 절대 URL로 만든다 (sitemap, RSS, canonical 용). */
+/** 한글 slug를 포함한 경로를 절대 URL로 만든다 (sitemap, RSS, canonical 용). 이미 절대 주소면(Storage 이미지) 그대로 돌려준다. */
 export function absoluteUrl(path: string): string {
+  if (/^https?:\/\//.test(path)) return path;
   const encoded = path
     .split("/")
     .map((seg) => encodeURIComponent(seg))

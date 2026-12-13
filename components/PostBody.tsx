@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { IMAGE_BASE_URL } from "@/lib/db";
 
-/** 사이트 안의 이미지(/images/...)만 next/image로 최적화한다. 외부 주소는 원본 그대로 */
-const isLocal = (src: string) => src.startsWith("/");
+/** 사이트 안의 이미지(/...)와 이 블로그의 Storage 이미지만 next/image로 최적화한다. 외부 주소는 원본 그대로 */
+const isOwn = (src: string) => src.startsWith("/") || (IMAGE_BASE_URL !== "" && src.startsWith(IMAGE_BASE_URL));
 
 /**
  * Markdown 본문 렌더러.
@@ -38,7 +39,7 @@ export default function PostBody({ content, fallbackAlt }: { content: string; fa
           width={1200}
           height={675}
           sizes="(max-width: 768px) 100vw, 768px"
-          unoptimized={!isLocal(src)}
+          unoptimized={!isOwn(src)}
           className="h-auto w-full rounded-sm"
         />
       );

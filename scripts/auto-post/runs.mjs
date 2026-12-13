@@ -1,43 +1,59 @@
-// 회차(slot)별 실행 기록: data/runs.json
+// 회차(slot)별 실행 기록: Supabase blog_choinseo.runs
 //
-// 데이터베이스 없이 저장소 파일로 기록한다. 워크플로가 실행 후 이 파일을 글과 함께 커밋한다.
-// 워크플로 concurrency로 실행은 한 번에 하나씩이라 파일을 동시에 고치는 일은 없다.
+// 워크플로 concurrency로 실행은 한 번에 하나씩이라 같은 회차를 동시에 고치는 일은 없다.
+// 스크립트는 최근 기록을 한 번 읽어 메모리({ runs: { [회차 키]: 기록 } })에서 판단하고, 바뀐 회차만 저장한다.
 //
 // 회차 상태(status)
-//   scheduled : 글을 content/posts에 저장 (publishAt에 자동 공개)
-//   held      : 검증 미통과 → content/drafts에 보류 (운영자가 확인 후 content/posts로 옮겨야 공개)
+//   scheduled : 글을 예약 상태로 저장 (publish_at에 자동 공개)
+//   held      : 검증 미통과 → 보류 상태로 저장 (운영자가 확인 후 posts.status를 scheduled로 바꿔야 공개)
 //   skipped   : 쓸 주제가 없음
 //   failed    : 오류 → 다음 생성 실행에서 재시도 (최대 MAX_ATTEMPTS번)
 // 공개 확인(publishStatus): published | failed(다음 확인에서 재점검) | not_published(보류·실패로 공개할 글 없음)
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
-import { RUNS_FILE } from "./common.mjs";
+import { db, unwrap } from "./store.mjs";
 
 export const MAX_ATTEMPTS = 3;
-/** 이보다 오래된 회차 기록은 지운다 */
-export const KEEP_DAYS = 120;
+const LOAD_DAYS = 14; // 판단에 쓰는 것은 최근 3일과 다가오는 2일치뿐이다
 const DONE = new Set(["scheduled", "held", "skipped"]);
 
-export function loadRuns(file = RUNS_FILE) {
-  try {
-    const json = JSON.parse(readFileSync(file, "utf8"));
-    return { runs: json.runs && typeof json.runs === "object" ? json.runs : {} };
-  } catch (e) {
-    if (e.code === "ENOENT") return { runs: {} };
-    throw new Error(`${file}을 읽지 못했습니다: ${e.message}`);
-  }
+const COLUMNS = {
+  slotAt: "slot_at",
+  status: "status",
+  attempts: "attempts",
+  trigger: "trigger",
+  githubRun: "github_run",
+  startedAt: "started_at",
+  finishedAt: "finished_at",
+  topicKey: "topic_key",
+  slug: "slug",
+  url: "url",
+  aiModel: "ai_model",
+  errorKind: "error_kind",
+  error: "error",
+  notes: "notes",
+  publishStatus: "publish_status",
+  publishError: "publish_error",
+  publishCheckedAt: "publish_checked_at",
+};
+
+export function runToRow(key, run) {
+  const row = { run_key: key };
+  for (const [field, column] of Object.entries(COLUMNS)) row[column] = run[field] ?? null;
+  return { ...row, attempts: run.attempts ?? 0, notes: run.notes ?? [] };
 }
 
-export function saveRuns(data, file = RUNS_FILE, now = new Date()) {
-  const cutoff = now.getTime() - KEEP_DAYS * 86_400_000;
-  const runs = Object.fromEntries(
-    Object.entries(data.runs)
-      .filter(([, r]) => !r.slotAt || new Date(r.slotAt).getTime() >= cutoff)
-      .sort(([a], [b]) => a.localeCompare(b)),
-  );
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, `${JSON.stringify({ runs }, null, 2)}\n`);
+export function rowToRun(row) {
+  return Object.fromEntries(Object.entries(COLUMNS).map(([field, column]) => [field, row[column] ?? null]));
+}
+
+export async function loadRuns(now = new Date()) {
+  const since = new Date(now.getTime() - LOAD_DAYS * 86_400_000).toISOString();
+  const rows = unwrap(await db().from("runs").select("*").gte("slot_at", since).order("slot_at"), "회차 기록 조회");
+  return { runs: Object.fromEntries(rows.map((r) => [r.run_key, rowToRun(r)])) };
+}
+
+export async function saveRun(data, key) {
+  unwrap(await db().from("runs").upsert(runToRow(key, data.runs[key])), "회차 기록 저장");
 }
 
 /**
