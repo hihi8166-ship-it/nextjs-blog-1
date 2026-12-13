@@ -2033,13 +2033,18 @@
     },
     "2026-12-15T08:00+09:00": {
       "slotAt": "2026-12-14T23:00:00.000Z",
-      "status": "failed",
-      "attempts": 1,
+      "status": "scheduled",
+      "attempts": 2,
       "trigger": "vercel-cron",
-      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/49053783235",
-      "startedAt": "2026-12-13T01:57:36.074Z",
-      "errorKind": "source",
-      "error": "법령 원문을 확보하지 못했습니다: 농지법, 농지법 시행령, 농지법 시행규칙, 농어촌정비법, 농어촌정비법 시행규칙, 건축법, 건축법 시행령",
+      "githubRun": "https://github.com/hihi8166-ship-it/nextjs-blog-1/actions/runs/49072449877",
+      "startedAt": "2026-12-13T05:36:39.010Z",
+      "topicKey": "nongmak-deck-parking-area",
+      "slug": "농막-데크-주차공간은-별도-면적-기준-정화조는-확인-사항",
+      "file": "content/posts/농막-데크-주차공간은-별도-면적-기준-정화조는-확인-사항.md",
+      "url": "https://choinseo.site/blog/%EB%86%8D%EB%A7%89-%EB%8D%B0%ED%81%AC-%EC%A3%BC%EC%B0%A8%EA%B3%B5%EA%B0%84%EC%9D%80-%EB%B3%84%EB%8F%84-%EB%A9%B4%EC%A0%81-%EA%B8%B0%EC%A4%80-%EC%A0%95%ED%99%94%EC%A1%B0%EB%8A%94-%ED%99%95%EC%9D%B8-%EC%82%AC%ED%95%AD",
+      "aiModel": "EXAONE",
+      "errorKind": null,
+      "error": null,
       "notes": [
         {
           "type": "overlap",
@@ -2051,11 +2056,7 @@
         },
         {
           "type": "overlap",
-          "detail": "{\"topic\":\"shelter-checklist\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"nongmak-build-report\",\"post\":\"posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+          "detail": "{\"topic\":\"shelter-procedure\",\"post\":\"posts/농촌체류형-쉼터-존치기간과-연장-절차\",\"score\":0.6,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
         },
         {
           "type": "overlap",
@@ -2063,11 +2064,7 @@
         },
         {
           "type": "overlap",
-          "detail": "{\"topic\":\"temp-building-report\",\"post\":\"posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준\",\"score\":0.72,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"shelter-procedure\",\"post\":\"posts/농촌체류형-쉼터-존치기간과-연장-절차\",\"score\":0.6,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+          "detail": "{\"topic\":\"nongmak-build-report\",\"post\":\"posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
         },
         {
           "type": "overlap",
@@ -2075,162 +2072,54 @@
         },
         {
           "type": "overlap",
-          "detail": "{\"topic\":\"minbak-report-documents\",\"post\":\"posts/농어촌민박사업자-신고-순서와-신고확인증-발급\",\"score\":0.79,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+          "detail": "{\"topic\":\"shelter-checklist\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+        },
+        {
+          "type": "overlap",
+          "detail": "{\"topic\":\"temp-building-report\",\"post\":\"posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준\",\"score\":0.72,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
         },
         {
           "type": "overlap",
           "detail": "{\"topic\":\"nongmak-standard\",\"post\":\"posts/농촌체류형-쉼터-설치-요건-연면적-용도-가설건축물-신고\",\"score\":0.68,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
         },
         {
-          "type": "source",
-          "detail": "농지법 원문 조회 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "type": "source",
-          "detail": "농지법 시행령 원문 조회 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "type": "source",
-          "detail": "농지법 시행규칙 원문 조회 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "type": "source",
-          "detail": "nongmak-deck-parking-area: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "농어촌정비법 원문 조회 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "type": "source",
-          "detail": "농어촌정비법 시행규칙 원문 조회 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-education: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-sanctions: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-laws-overview: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-inquiry-prep: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-report-period: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "farmland-farmer-criteria: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-safety-inspection: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
           "type": "overlap",
-          "detail": "{\"topic\":\"nongmak-toilet-parking\",\"post\":\"posts/농지에-둘-수-있는-시설-농막-농촌체류형-쉼터-화장실-주차장\",\"score\":0.9,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"minbak-sign\",\"post\":\"posts/농어촌민박사업자-신고-순서와-신고확인증-발급\",\"score\":0.6,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-closure: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-obligations: 관련 조문 0개 — 근거 부족으로 다음 주제"
+          "detail": "{\"topic\":\"minbak-report-documents\",\"post\":\"posts/농어촌민박사업자-신고-순서와-신고확인증-발급\",\"score\":0.79,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
         },
         {
           "type": "overlap",
           "detail": "{\"topic\":\"temp-building-permit-vs-report\",\"post\":\"posts/밭-농기계-자재-창고-허가와-축조신고의-구분\",\"score\":0.64,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
         },
         {
-          "type": "source",
-          "detail": "minbak-camera: 관련 조문 0개 — 근거 부족으로 다음 주제"
+          "type": "topic",
+          "detail": "{\"key\":\"nongmak-deck-parking-area\",\"question\":\"농막 데크·주차공간·정화조는 연면적에 포함되나요?\",\"facet\":\"입지·대상 요건\",\"evidence\":[\"E1 농지법 시행규칙 제3조의4\",\"E2 농지법 시행규칙 제3조의2\",\"E3 농지법 시행령 제29조\",\"E4 농지법 시행규칙 제65조\",\"E5 농지법 시행령 제2조\"]}"
         },
         {
-          "type": "overlap",
-          "detail": "{\"topic\":\"minbak-local-checklist\",\"post\":\"posts/주말농원사업과-농어촌민박-신고-요건과-처분-기준-비교\",\"score\":0.63,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+          "type": "validation",
+          "detail": "원고 1차 검증: 문제 1건 → 수정 요청"
         },
         {
-          "type": "overlap",
-          "detail": "{\"topic\":\"nongmak-farmland-register\",\"post\":\"posts/농지대장-열람-발급과-농막-등재-요건\",\"score\":0.63,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+          "type": "validation",
+          "detail": "코드 검증 통과 (인용구·수치·조문 대조)"
         },
         {
-          "type": "source",
-          "detail": "minbak-breakfast-water: 관련 조문 0개 — 근거 부족으로 다음 주제"
+          "type": "pass",
+          "detail": "검증·검토 통과 → 예약"
         },
         {
-          "type": "source",
-          "detail": "minbak-inspection: 관련 조문 0개 — 근거 부족으로 다음 주제"
+          "type": "image",
+          "detail": "931508.webp 저장 (1280×1024, 380KB)"
         },
         {
-          "type": "overlap",
-          "detail": "{\"topic\":\"minbak-change-report\",\"post\":\"posts/농어촌민박-무신고-운영-적용될-수-있는-벌칙과-과태료\",\"score\":0.65,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+          "type": "image",
+          "detail": "hero: \"farm shed wooden deck\" → pixabay 931508 (관련도 0.50)"
         },
         {
-          "type": "overlap",
-          "detail": "{\"topic\":\"shelter-with-nongmak\",\"post\":\"posts/농지에-둘-수-있는-시설-농막-농촌체류형-쉼터-화장실-주차장\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "source",
-          "detail": "shelter-location: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"nongmak-promotion-zone\",\"post\":\"posts/농업진흥구역-창고-온실-축사-허용되는-농업용-시설-기준\",\"score\":0.72,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"temp-building-duration\",\"post\":\"posts/농촌체류형-쉼터-존치기간과-연장-절차\",\"score\":0.62,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"minbak-rented-house\",\"post\":\"posts/농어촌민박-신고-거주-6개월과-주택-소유-요건\",\"score\":0.63,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-succession: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-safety-standard: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"shelter-fire-safety\",\"post\":\"posts/농지에-둘-수-있는-시설-농막-농촌체류형-쉼터-화장실-주차장\",\"score\":0.63,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
-        },
-        {
-          "type": "source",
-          "detail": "건축법 원문 조회 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "type": "source",
-          "detail": "건축법 시행령 원문 조회 실패: fetch failed (UND_ERR_CONNECT_TIMEOUT)"
-        },
-        {
-          "type": "source",
-          "detail": "minbak-house-size: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "source",
-          "detail": "nongmak-storage-facilities: 관련 조문 0개 — 근거 부족으로 다음 주제"
-        },
-        {
-          "type": "overlap",
-          "detail": "{\"topic\":\"shelter-land-area\",\"post\":\"posts/컨테이너로-두는-농촌체류형-쉼터-입지와-면적-기준\",\"score\":0.64,\"reason\":\"제목·요약의 검색 의도가 비슷함\"}"
+          "type": "image",
+          "detail": "\"farm shed deck parking area\"와 관련된 사진이 없어 넣지 않음"
         }
       ],
-      "finishedAt": "2026-12-13T02:02:19.589Z"
+      "finishedAt": "2026-12-13T05:56:27.638Z"
     }
   }
 }
