@@ -191,6 +191,20 @@ export function sanitizeLinks(markdown, allowedPaths) {
   return { markdown: out, removed };
 }
 
+/** 구성 오류: 소제목 번호가 1부터 이어지는지, 본문이 없는 섹션을 가리키지 않는지, 자주 틀리는 맞춤법. 반환: 문제 설명 목록 */
+export function checkStructure(sections) {
+  const problems = [];
+  const numbers = sections.map((s) => s.heading.match(/^(\d{1,2})\s*[.)]/)?.[1]).filter(Boolean).map(Number);
+  if (numbers.some((n, i) => n !== i + 1)) problems.push(`소제목 번호가 1번부터 차례로 이어지지 않습니다 (현재 ${numbers.join(", ")}). 빠진 소주제를 채우거나 번호를 고치세요`);
+  sections.forEach((s, i) => {
+    for (const m of s.body.matchAll(/(?:위|앞)(?:의|에서 본|에서 설명한)?\s*(\d{1,2})개\s*(?:섹션|소주제|소제목)/g)) {
+      if (Number(m[1]) > i) problems.push(`"${m[0]}"이라고 썼지만 이 소주제 앞에는 ${i}개뿐입니다. 없는 내용을 가리키지 마세요`);
+    }
+    if (/몇 일/.test(s.body)) problems.push('"몇 일"은 "며칠"로 고치세요');
+  });
+  return problems;
+}
+
 /** 원고 전체 검증. 반환: [{ kind, detail }] */
 export function validateDraft(d, { evidence, laws }) {
   const problems = [];
@@ -205,6 +219,7 @@ export function validateDraft(d, { evidence, laws }) {
     if (len(s.heading) < 4) f(`sections[${i}].heading이 비어 있습니다`);
     if (len(s.body) < 80) f(`sections[${i}].body가 너무 짧습니다`);
   });
+  checkStructure(d.sections).forEach(f);
   if (len(d.conclusion.heading) < 2 || len(d.conclusion.body) < 60) f("결론(conclusion)에 핵심 요약과 다음에 확인할 사항을 쓰세요");
   if (!Array.isArray(d.to_confirm) || d.to_confirm.length < 1) f("to_confirm(관할 기관에 확인할 항목)을 1개 이상 쓰세요");
 

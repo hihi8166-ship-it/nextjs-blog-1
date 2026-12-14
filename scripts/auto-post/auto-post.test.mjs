@@ -17,7 +17,7 @@ import { currentSlot, upcomingSlots } from "./slot.mjs";
 import { postToRow, rowToPost } from "../../lib/db.ts";
 import { uniqueSlug } from "./store.mjs";
 import { TOPICS, findOverlap, rankTopics, similarity } from "./topics.mjs";
-import { checkClaims, checkTitle, repairQuotes, sanitizeLinks, unsupportedLegalRefs, unsupportedNumbers, validateDraft } from "./validate.mjs";
+import { checkClaims, checkStructure, checkTitle, repairQuotes, sanitizeLinks, unsupportedLegalRefs, unsupportedNumbers, validateDraft } from "./validate.mjs";
 import { checkPage, inspectHtml } from "./verify.mjs";
 
 // ── 회차 ─────────────────────────────────────────────
@@ -322,6 +322,14 @@ test("공개 페이지의 title·description·canonical·H1·구조화 데이터
 <h1>농막 기준</h1><script type="application/ld+json">${JSON.stringify({ "@type": "BlogPosting", headline: "농막 기준", description: "요약 문장", url })}</script>`;
   assert.deepEqual(checkPage(inspectHtml(html), post, url), []);
   assert.ok(checkPage(inspectHtml(html.replace("<h1>농막 기준</h1>", "")), post, url).length > 0);
+});
+
+test("소제목 번호가 빠지거나 없는 섹션을 가리키면 잡는다", () => {
+  const sec = (heading, body = "본문") => ({ heading, body });
+  assert.deepEqual(checkStructure([sec("1. 대상"), sec("2. 절차", "위 1개 섹션 참고"), sec("자주 묻는 질문")]), []);
+  assert.deepEqual(checkStructure([sec("대상"), sec("절차")]), []);
+  const bad = checkStructure([sec("자주 묻는 질문", "몇 일 걸리나요"), sec("5. 준비물", "위 4개 섹션의 질문")]);
+  assert.equal(bad.length, 3);
 });
 
 // ── 기타 ───────────────────────────────────────────
