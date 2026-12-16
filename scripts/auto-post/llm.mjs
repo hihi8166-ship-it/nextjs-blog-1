@@ -107,7 +107,7 @@ where에는 원고의 해당 문장을 그대로 복사하고, detail에는 근�
 
 {"issues": [{"type": "conflict | unsupported | overstatement", "where": "원고의 해당 문장", "detail": "무엇이 왜 문제인지, 근거 id"}]}`;
 
-// ── 모델 호출 순서: 주 모델(AI_PRIMARY: exaone | nvidia, 기본 exaone) → 다른 쪽 → GPT-5 mini ──
+// ── 모델 호출 순서: 주 모델(AI_PRIMARY: exaone | nvidia | gpt, 기본 exaone) → 나머지 (EXAONE → NVIDIA → GPT 순) ──
 // 키가 없는 모델은 건너뛴다. GitHub에서는 변수 AI_PRIMARY로 코드 수정 없이 주 모델을 바꾼다.
 const FALLBACK_TIMEOUT_MS = 600_000;
 /** 이번 실행에서 더 부르지 않는 모델과 그 이유 (키 만료·인증 실패, 하루 호출 한도 소진) */
@@ -115,6 +115,8 @@ const blocked = new Map();
 
 export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 export const nvidiaModel = (env) => env.NVIDIA_MODEL || "nvidia/nemotron-3-ultra-550b-a55b";
+/** GPT 모델 id (OPENAI_MODEL, 예전 이름 FALLBACK_MODEL도 읽는다) */
+export const gptModel = (env) => env.OPENAI_MODEL || env.FALLBACK_MODEL || "gpt-5-mini";
 /** 이번 글을 쓰는 데 실제로 쓴 모델 (generate.mjs가 회차마다 takeModelsUsed()로 꺼낸다) */
 let modelsUsed = new Set();
 
@@ -124,8 +126,12 @@ export function takeModelsUsed() {
   return list;
 }
 
-/** 주 모델의 이름 (기록에 남는 값: EXAONE 또는 NVIDIA 모델 id) */
-export const primaryModel = (env) => (env.AI_PRIMARY === "nvidia" || !env.EXAONE_API_KEY ? nvidiaModel(env) : "EXAONE");
+/** 주 모델의 이름 (기록에 남는 값: EXAONE, NVIDIA 모델 id 또는 GPT 모델 id) */
+export function primaryModel(env) {
+  if (env.AI_PRIMARY === "gpt" && env.OPENAI_API_KEY) return gptModel(env);
+  if (env.AI_PRIMARY === "nvidia" || !env.EXAONE_API_KEY) return env.NVIDIA_API_KEY ? nvidiaModel(env) : gptModel(env);
+  return "EXAONE";
+}
 
 function providers(env) {
   const list = [];
@@ -136,7 +142,7 @@ function providers(env) {
     list[env.AI_PRIMARY === "nvidia" ? "unshift" : "push"]({ name: "NVIDIA", baseUrl: NVIDIA_BASE_URL, apiKey: env.NVIDIA_API_KEY, model: nvidiaModel(env), maxTokens: Number(env.NVIDIA_MAX_TOKENS) || 32_000, timeoutMs: REQUEST_TIMEOUT_MS, stream: true });
   }
   if (env.OPENAI_API_KEY) {
-    list.push({ name: "GPT", baseUrl: "https://api.openai.com/v1", apiKey: env.OPENAI_API_KEY, model: env.FALLBACK_MODEL || "gpt-5-mini", maxTokens: 100_000, timeoutMs: FALLBACK_TIMEOUT_MS, stream: true });
+    list[env.AI_PRIMARY === "gpt" ? "unshift" : "push"]({ name: "GPT", baseUrl: "https://api.openai.com/v1", apiKey: env.OPENAI_API_KEY, model: gptModel(env), maxTokens: 100_000, timeoutMs: FALLBACK_TIMEOUT_MS, stream: true });
   }
   return list.filter((p) => !blocked.has(p.name));
 }
