@@ -171,8 +171,8 @@ async function readStream(res) {
 }
 
 async function callProvider(p, messages, { temperature, label, attempts }) {
-  // OpenAI 추론 모델(gpt-5*, o*)은 temperature를 받지 않고 max_completion_tokens를 쓴다
-  const reasoningModel = /^(gpt-5|o\d)/.test(p.model);
+  // OpenAI 추론 모델(gpt-5 이후 전부, o*)은 temperature를 받지 않고 max_completion_tokens를 쓴다
+  const reasoningModel = /^(gpt-([5-9]|\d{2,})|o\d)/.test(p.model);
   const body = {
     model: p.model,
     messages,
