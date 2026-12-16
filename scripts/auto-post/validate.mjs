@@ -205,6 +205,18 @@ export function checkStructure(sections) {
   return problems;
 }
 
+/** 시스템이 글 끝에 자동으로 붙이는 섹션. 본문에 같은 이름의 소제목을 쓰면 섹션이 두 번 나온다 */
+const RESERVED_HEADINGS = ["신청 전에 관청에 물어볼 것", "참고한 법령"];
+
+/** 본문(서론·소주제·결론)에서 자동 섹션 이름을 소제목으로 쓴 곳 */
+export function reservedHeadings(headings, text) {
+  const norm = (t) => t.replace(/[#*\s:：]/g, "");
+  const lines = [...headings, ...text.split("\n").filter((l) => /^\s*(#{2,6}\s|\*\*[^*]+\*\*\s*$)/.test(l))];
+  return RESERVED_HEADINGS.filter((name) => lines.some((l) => norm(l) === norm(name))).map(
+    (name) => `본문에 "${name}" 소제목을 쓰지 마세요. 이 섹션은 글 끝에 자동으로 붙습니다. 확인할 항목은 to_confirm에만 쓰세요`,
+  );
+}
+
 /** 원고 전체 검증. 반환: [{ kind, detail }] */
 export function validateDraft(d, { evidence, laws }) {
   const problems = [];
@@ -224,6 +236,7 @@ export function validateDraft(d, { evidence, laws }) {
   if (!Array.isArray(d.to_confirm) || d.to_confirm.length < 1) f("to_confirm(관할 기관에 확인할 항목)을 1개 이상 쓰세요");
 
   const text = bodyText(d);
+  reservedHeadings([...d.sections.map((s) => s.heading), d.conclusion.heading], text).forEach(f);
   if (PERSONA.test(text)) f(`작성자 이력처럼 보이는 표현(${text.match(PERSONA)[0]})을 쓰지 마세요`);
   if (/^#\s/m.test(text)) f("본문에 # (h1)을 쓰지 마세요. 소제목은 ### 를 쓰세요");
   const field = text.match(/\b(to_confirm|claims|evidence|after_section)\b/);

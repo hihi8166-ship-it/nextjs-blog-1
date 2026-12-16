@@ -17,7 +17,7 @@ import { currentSlot, upcomingSlots } from "./slot.mjs";
 import { postToRow, rowToPost } from "../../lib/db.ts";
 import { uniqueSlug } from "./store.mjs";
 import { TOPICS, findOverlap, rankTopics, similarity } from "./topics.mjs";
-import { checkClaims, checkStructure, checkTitle, repairQuotes, sanitizeLinks, unsupportedLegalRefs, unsupportedNumbers, validateDraft } from "./validate.mjs";
+import { checkClaims, checkStructure, checkTitle, reservedHeadings, repairQuotes, sanitizeLinks, unsupportedLegalRefs, unsupportedNumbers, validateDraft } from "./validate.mjs";
 import { checkPage, inspectHtml } from "./verify.mjs";
 
 // ── 회차 ─────────────────────────────────────────────
@@ -330,6 +330,13 @@ test("소제목 번호가 빠지거나 없는 섹션을 가리키면 잡는다",
   assert.deepEqual(checkStructure([sec("대상"), sec("절차")]), []);
   const bad = checkStructure([sec("자주 묻는 질문", "몇 일 걸리나요"), sec("5. 준비물", "위 4개 섹션의 질문")]);
   assert.equal(bad.length, 3);
+});
+
+test("본문에 자동 섹션 이름(관청 확인·참고 법령)을 소제목으로 쓰면 걸러낸다", () => {
+  assert.equal(reservedHeadings(["도로 확인"], "본문\n\n### 신청 전에 관청에 물어볼 것\n\n- [ ] 항목").length, 1);
+  assert.equal(reservedHeadings(["참고한 법령"], "").length, 1);
+  assert.equal(reservedHeadings(["도로 확인"], "**신청 전에 관청에 물어볼 것**").length, 1);
+  assert.deepEqual(reservedHeadings(["도로 확인"], "아래 신청 전에 관청에 물어볼 것 목록을 참고하세요"), []);
 });
 
 // ── 기타 ───────────────────────────────────────────
