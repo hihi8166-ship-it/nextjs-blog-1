@@ -13,7 +13,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const GITHUB_RUN = env.GITHUB_RUN_ID ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}` : "";
 
 // ── 비밀 값이 로그·요약에 남지 않도록 가린다 (공개 저장소) ───────────────────
-const SECRET_KEYS = ["NVIDIA_API_KEY", "SUPABASE_SERVICE_ROLE_KEY", "PIXABAY_API_KEY", "OPENAI_API_KEY", "RESEND_API_KEY", "CRON_SECRET", "GITHUB_DISPATCH_TOKEN", "GITHUB_TOKEN"];
+const SECRET_KEYS = ["EXAONE_API_KEY", "NVIDIA_API_KEY", "SUPABASE_SERVICE_ROLE_KEY", "PIXABAY_API_KEY", "OPENAI_API_KEY", "RESEND_API_KEY", "CRON_SECRET", "GITHUB_DISPATCH_TOKEN", "GITHUB_TOKEN"];
 export function redact(s, source = env) {
   let out = String(s);
   for (const v of SECRET_KEYS.map((k) => source[k]).filter((v) => v && v.length >= 8)) out = out.split(v).join("***");

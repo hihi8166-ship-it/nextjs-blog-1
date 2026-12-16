@@ -3,7 +3,7 @@
 import { fetch as undiciFetch } from "undici";
 import { env, redact, summary } from "./common.mjs";
 import { db } from "./store.mjs";
-import { NVIDIA_BASE_URL, nvidiaModel } from "./llm.mjs";
+import { NVIDIA_BASE_URL, nvidiaModel, primaryModel } from "./llm.mjs";
 import { LAWS, fetchLaw, fetchLaws } from "./laws.mjs";
 
 /** --check-sources: 법령 원문 전체 접근 점검 */
@@ -60,6 +60,23 @@ export async function healthMode() {
     }
   }
 
+  // EXAONE: 모델 목록 조회(호출 한도 차감 없음) + 키 만료일 알림 (GitHub 변수 EXAONE_KEY_EXPIRES_AT)
+  const primary = primaryModel(env) === "EXAONE" ? "EXAONE" : "NVIDIA";
+  if (!env.EXAONE_API_KEY || !env.EXAONE_BASE_URL) record("EXAONE", "not_configured", "EXAONE_API_KEY / EXAONE_BASE_URL 없음");
+  else {
+    const exp = keyExpiry(env.EXAONE_KEY_EXPIRES_AT);
+    try {
+      const res = await undiciFetch(`${env.EXAONE_BASE_URL.replace(/\/+$/, "")}/models`, { headers: { Authorization: `Bearer ${env.EXAONE_API_KEY}` }, signal: AbortSignal.timeout(20_000) });
+      const role = primary === "EXAONE" ? "주 모델" : "대체 모델";
+      if (res.status === 401 || res.status === 403) record("EXAONE", "error", `API 키 인증 실패(HTTP ${res.status}) — GitHub Secrets의 EXAONE_API_KEY를 새 키로 바꿔 주세요`);
+      else if (exp && exp.daysLeft <= 7) record("EXAONE", "error", `API 키 ${exp.daysLeft < 0 ? `만료됨(${exp.date})` : `${exp.daysLeft}일 후 만료(${exp.date})`} — 새 키로 바꾸거나 변수 AI_PRIMARY=nvidia로 주 모델을 바꿔 주세요`);
+      else if (res.ok) record("EXAONE", "ok", `${role} · API 인증·응답 정상${exp ? ` · 키 만료 ${exp.date} (${exp.daysLeft}일 남음)` : ""}`);
+      else record("EXAONE", "error", `모델 목록 HTTP ${res.status}`);
+    } catch (e) {
+      record("EXAONE", "error", e.message);
+    }
+  }
+
   // NVIDIA: 1토큰짜리 호출(모델 목록은 키 없이도 열려 인증 확인이 안 된다) + API 키 만료일 알림 (GitHub 변수 NVIDIA_KEY_EXPIRES_AT, 7일 전부터 경고)
   const expiry = keyExpiry(env.NVIDIA_KEY_EXPIRES_AT);
   const fallback = env.OPENAI_API_KEY ? " 그동안 GPT-5 mini로 대체해 생성합니다." : "";
@@ -75,21 +92,21 @@ export async function healthMode() {
       if (res.status === 401 || res.status === 403) record("NVIDIA", "error", `API 키 인증 실패(HTTP ${res.status}) — 새 키를 발급해 GitHub Secrets의 NVIDIA_API_KEY를 바꿔 주세요.${fallback}`);
       else if (expiry && expiry.daysLeft <= 7)
         record("NVIDIA", "error", `API 키 ${expiry.daysLeft < 0 ? `만료됨(${expiry.date})` : `${expiry.daysLeft}일 후 만료(${expiry.date})`} — 새 키로 NVIDIA_API_KEY와 변수 NVIDIA_KEY_EXPIRES_AT를 바꿔 주세요.${fallback}`);
-      else if (res.ok) record("NVIDIA", "ok", `API 인증·응답 정상${expiry ? ` · 키 만료 ${expiry.date} (${expiry.daysLeft}일 남음)` : " · 키 만료일 미입력(NVIDIA_KEY_EXPIRES_AT)"}`);
+      else if (res.ok) record("NVIDIA", "ok", `${primary === "NVIDIA" ? "주 모델" : "대체 모델"} · API 인증·응답 정상${expiry ? ` · 키 만료 ${expiry.date} (${expiry.daysLeft}일 남음)` : " · 키 만료일 미입력(NVIDIA_KEY_EXPIRES_AT)"}`);
       else record("NVIDIA", "error", `모델 ${nvidiaModel(env)} 호출 HTTP ${res.status}`);
     } catch (e) {
       record("NVIDIA", "error", e.message);
     }
   }
 
-  if (!env.OPENAI_API_KEY) record("OpenAI(대체)", "not_configured", "OPENAI_API_KEY 없음 — NVIDIA가 실패하면 그 회차는 생성되지 않습니다");
+  if (!env.OPENAI_API_KEY) record("OpenAI(대체)", "not_configured", "OPENAI_API_KEY 없음 — EXAONE·NVIDIA가 모두 실패하면 그 회차는 생성되지 않습니다");
   else {
     try {
       const res = await undiciFetch(`https://api.openai.com/v1/models/${env.FALLBACK_MODEL || "gpt-5-mini"}`, {
         headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
         signal: AbortSignal.timeout(20_000),
       });
-      record("OpenAI(대체)", res.ok ? "ok" : "error", res.ok ? "대체 모델 준비됨 (NVIDIA 실패 시에만 사용)" : `HTTP ${res.status} — OpenAI 키·결제 상태 확인 필요`);
+      record("OpenAI(대체)", res.ok ? "ok" : "error", res.ok ? "마지막 대체 모델 준비됨 (EXAONE·NVIDIA 실패 시에만 사용)" : `HTTP ${res.status} — OpenAI 키·결제 상태 확인 필요`);
     } catch (e) {
       record("OpenAI(대체)", "error", e.message);
     }

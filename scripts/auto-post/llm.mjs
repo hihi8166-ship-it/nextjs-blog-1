@@ -1,4 +1,4 @@
-// NVIDIA API(OpenAI 호환): 초안 작성 · 수정 · 검토
+// AI 모델(OpenAI 호환 API: EXAONE · NVIDIA · GPT): 초안 작성 · 수정 · 검토
 // 모델은 글을 쓰는 도구일 뿐 근거가 아니다. 사실관계는 validate.mjs가 법령 원문과 직접 대조한다.
 
 import { Agent, fetch } from "undici";
@@ -105,10 +105,11 @@ const REVIEW_PROMPT = `당신은 법령 정보 블로그 원고의 사실 검토
 
 {"issues": [{"type": "conflict | unsupported | overstatement", "where": "원고의 해당 문장", "detail": "무엇이 왜 문제인지, 근거 id"}]}`;
 
-// ── 모델 호출: NVIDIA API를 먼저 쓰고, 실패하면 GPT-5 mini(OPENAI_API_KEY가 있을 때)로 대체한다 ──
+// ── 모델 호출 순서: 주 모델(AI_PRIMARY: exaone | nvidia, 기본 exaone) → 다른 쪽 → GPT-5 mini ──
+// 키가 없는 모델은 건너뛴다. GitHub에서는 변수 AI_PRIMARY로 코드 수정 없이 주 모델을 바꾼다.
 const FALLBACK_TIMEOUT_MS = 600_000;
-/** 이번 실행에서 NVIDIA를 더 부르지 않는 이유 (키 만료·인증 실패) */
-let nvidiaBlocked = null;
+/** 이번 실행에서 더 부르지 않는 모델과 그 이유 (키 만료·인증 실패, 하루 호출 한도 소진) */
+const blocked = new Map();
 
 export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 export const nvidiaModel = (env) => env.NVIDIA_MODEL || "nvidia/nemotron-3-ultra-550b-a55b";
@@ -121,15 +122,21 @@ export function takeModelsUsed() {
   return list;
 }
 
+/** 주 모델의 이름 (기록에 남는 값: EXAONE 또는 NVIDIA 모델 id) */
+export const primaryModel = (env) => (env.AI_PRIMARY === "nvidia" || !env.EXAONE_API_KEY ? nvidiaModel(env) : "EXAONE");
+
 function providers(env) {
   const list = [];
-  if (env.NVIDIA_API_KEY && !nvidiaBlocked) {
-    list.push({ name: "NVIDIA", baseUrl: NVIDIA_BASE_URL, apiKey: env.NVIDIA_API_KEY, model: nvidiaModel(env), maxTokens: Number(env.NVIDIA_MAX_TOKENS) || 32_000, timeoutMs: REQUEST_TIMEOUT_MS, stream: true });
+  if (env.EXAONE_API_KEY && env.EXAONE_BASE_URL && env.EXAONE_MODEL) {
+    list.push({ name: "EXAONE", label: "EXAONE", baseUrl: env.EXAONE_BASE_URL, apiKey: env.EXAONE_API_KEY, model: env.EXAONE_MODEL, maxTokens: Number(env.EXAONE_MAX_TOKENS) || 16000, timeoutMs: REQUEST_TIMEOUT_MS });
+  }
+  if (env.NVIDIA_API_KEY) {
+    list[env.AI_PRIMARY === "nvidia" ? "unshift" : "push"]({ name: "NVIDIA", baseUrl: NVIDIA_BASE_URL, apiKey: env.NVIDIA_API_KEY, model: nvidiaModel(env), maxTokens: Number(env.NVIDIA_MAX_TOKENS) || 32_000, timeoutMs: REQUEST_TIMEOUT_MS, stream: true });
   }
   if (env.OPENAI_API_KEY) {
     list.push({ name: "GPT", baseUrl: "https://api.openai.com/v1", apiKey: env.OPENAI_API_KEY, model: env.FALLBACK_MODEL || "gpt-5-mini", maxTokens: 100_000, timeoutMs: FALLBACK_TIMEOUT_MS, stream: true });
   }
-  return list;
+  return list.filter((p) => !blocked.has(p.name));
 }
 
 /** SSE 스트림 응답을 모은다 (응답이 오래 없으면 게이트웨이 504가 날 수 있어 스트리밍으로 받는다) */
@@ -180,6 +187,7 @@ async function callProvider(p, messages, { temperature, label, attempts }) {
         const text = await res.text();
         const err = new Error(`${p.name} HTTP ${res.status}: ${text.slice(0, 200)}`);
         err.status = res.status;
+        err.dayRemaining = res.headers.get("x-day-rate-limit-remaining");
         throw err;
       }
       let content, finish, usage;
@@ -190,16 +198,19 @@ async function callProvider(p, messages, { temperature, label, attempts }) {
         finish = json.choices?.[0]?.finish_reason;
         usage = json.usage;
       }
+      const day = res.headers.get("x-day-rate-limit");
       console.log(
-        `  ${p.name} ${label} 응답 ${((Date.now() - started) / 1000).toFixed(0)}초, 토큰 ${usage?.completion_tokens ?? "?"} (입력 ${usage?.prompt_tokens ?? "?"}), 종료 ${finish}`,
+        `  ${p.name} ${label} 응답 ${((Date.now() - started) / 1000).toFixed(0)}초, 토큰 ${usage?.completion_tokens ?? "?"} (입력 ${usage?.prompt_tokens ?? "?"}), 종료 ${finish}` +
+          (day ? `, 오늘 남은 호출 ${res.headers.get("x-day-rate-limit-remaining")}/${day}` : ""),
       );
-      modelsUsed.add(p.model);
+      modelsUsed.add(p.label ?? p.model);
       return content;
     } catch (e) {
       lastError = e;
       const cause = e.cause?.code || e.cause?.message;
       console.warn(`  ${p.name} ${label} 호출 실패 (${attempt}/${attempts}, ${((Date.now() - started) / 1000).toFixed(0)}초): ${e.message}${cause ? ` (${cause})` : ""}`);
       if (e.status === 401 || e.status === 403) break; // 키 만료·인증 실패: 재시도해도 같다
+      if (e.status === 429 && e.dayRemaining === "0") break; // 하루 한도 소진
       if (e.status && e.status >= 400 && e.status < 500 && e.status !== 429) break;
       if (attempt < attempts) await new Promise((r) => setTimeout(r, e.status === 429 ? 30_000 * attempt : 5_000 * attempt));
     }
@@ -209,25 +220,26 @@ async function callProvider(p, messages, { temperature, label, attempts }) {
 
 async function chat(env, messages, { temperature = 0.6, label = "" } = {}) {
   const list = providers(env);
-  if (list.length === 0) throw new ApiError(`${label} 호출 불가: 사용할 수 있는 모델이 없습니다${nvidiaBlocked ? ` (NVIDIA: ${nvidiaBlocked})` : ""}`);
+  if (list.length === 0) throw new ApiError(`${label} 호출 불가: 사용할 수 있는 모델이 없습니다${blocked.size ? ` (${blockedReasons()})` : ""}`);
   const errors = [];
   for (const [i, p] of list.entries()) {
     const hasFallback = i < list.length - 1;
     try {
-      // 대체 모델이 있으면 NVIDIA는 1번만 시도한다 (시간 초과 재시도에 최대 15분이 더 걸리므로)
-      return await callProvider(p, messages, { temperature, label, attempts: p.name === "NVIDIA" && hasFallback ? 1 : 2 });
+      // 대체 모델이 있으면 1번만 시도한다 (시간 초과 재시도에 최대 15분이 더 걸리므로)
+      return await callProvider(p, messages, { temperature, label, attempts: hasFallback ? 1 : 2 });
     } catch (e) {
       errors.push(`${p.name}: ${e.message}`);
-      if (p.name === "NVIDIA" && (e.status === 401 || e.status === 403)) nvidiaBlocked = `인증 실패 HTTP ${e.status} (API 키 만료 가능성)`;
+      if (p.name !== "GPT" && (e.status === 401 || e.status === 403)) blocked.set(p.name, `인증 실패 HTTP ${e.status} (API 키 만료 가능성)`);
+      if (e.status === 429 && e.dayRemaining === "0") blocked.set(p.name, "오늘 호출 한도 소진");
       if (hasFallback) console.warn(`  → ${list[i + 1].name}(${list[i + 1].model})로 대체`);
     }
   }
   throw new ApiError(`${label} 호출 실패: ${errors.join(" / ")}`);
 }
 
-/** 이번 실행에서 NVIDIA를 쓰지 못하게 된 이유 (없으면 null) */
-export function nvidiaStatus() {
-  return nvidiaBlocked;
+/** 이번 실행에서 쓰지 못하게 된 모델과 이유 (없으면 빈 문자열) */
+export function blockedReasons() {
+  return [...blocked].map(([name, why]) => `${name}: ${why}`).join(", ");
 }
 
 export function parseJson(content) {

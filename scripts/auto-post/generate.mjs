@@ -7,7 +7,7 @@ import { SITE_URL } from "../../lib/site.ts";
 import { slugify } from "../../lib/slug.ts";
 import { GITHUB_RUN, SourceError, createNotes, env, errorKind, kstYmd, redact, requireEnv, summary } from "./common.mjs";
 import { buildReferences, composeMarkdown, reviewText } from "./compose.mjs";
-import { createWriter, nvidiaModel, nvidiaStatus, reviewDraft, takeModelsUsed } from "./llm.mjs";
+import { blockedReasons, createWriter, primaryModel, reviewDraft, takeModelsUsed } from "./llm.mjs";
 import { fetchLaws, selectEvidence } from "./laws.mjs";
 import { PIXABAY_LICENSE, fetchWebp, findImage } from "./pixabay.mjs";
 import { claimSlot, finishSlot, loadRuns, saveRun } from "./runs.mjs";
@@ -23,7 +23,7 @@ const RUN_BUDGET_MS = 280 * 60_000; // 워크플로 제한(300분) 전에 정리
 /** 생성 모드: 다가오는 회차 중 글이 없는 회차를 채운다 */
 export async function generateMode({ dryRun, trigger, topic: forcedTopic, now = new Date() }) {
   requireEnv(["PIXABAY_API_KEY"]);
-  if (!env.NVIDIA_API_KEY && !env.OPENAI_API_KEY) throw new Error("환경변수가 없습니다: NVIDIA_API_KEY 또는 OPENAI_API_KEY");
+  if (!env.EXAONE_API_KEY && !env.NVIDIA_API_KEY && !env.OPENAI_API_KEY) throw new Error("환경변수가 없습니다: EXAONE_API_KEY, NVIDIA_API_KEY, OPENAI_API_KEY 중 하나");
   const started = Date.now();
   const slots = upcomingSlots(now);
   console.log(`▶ 글 생성 ${dryRun ? "(dry-run) " : ""}— 대상 회차 ${slots.map((s) => s.key).join(", ") || "없음"}`);
@@ -74,8 +74,8 @@ export async function generateMode({ dryRun, trigger, topic: forcedTopic, now = 
     if (dryRun) break; // dry-run은 한 회차만
   }
   if (processed === 0) lines.push("- 새로 만들 회차가 없습니다 (모두 글이 있음)");
-  const blocked = nvidiaStatus();
-  if (blocked) lines.push("", `> ⚠ NVIDIA 사용 불가: ${blocked}${env.OPENAI_API_KEY ? " — GPT-5 mini로 대체" : ""}`);
+  const blocked = blockedReasons();
+  if (blocked) lines.push("", `> ⚠ 사용 불가 모델: ${blocked} — 다음 순서 모델로 대체`);
   summary(lines);
   if (failed) process.exitCode = 1;
 }
@@ -233,7 +233,7 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
 
   const models = takeModelsUsed();
   const aiModel = models.length ? models.join(", ") : null;
-  if (models.some((m) => m !== nvidiaModel(env))) note("model", `대체 모델 사용: ${aiModel}${nvidiaStatus() ? ` (NVIDIA: ${nvidiaStatus()})` : ""}`);
+  if (models.some((m) => m !== primaryModel(env))) note("model", `대체 모델 사용: ${aiModel}${blockedReasons() ? ` (${blockedReasons()})` : ""}`);
 
   // 4. 이미지 (관련 있는 사진만, 대표 1 + 본문 최대 2). 다른 글이 쓴 사진은 다시 쓰지 않는다
   const usedImageIds = usedPixabayIds(files);

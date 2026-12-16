@@ -45,6 +45,13 @@ jobs:
     timeout-minutes: 300
     env:
       NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://choinseo.site' }}
+      # 주 모델: 변수 AI_PRIMARY (exaone | nvidia, 비우면 exaone). 실패하면 다른 쪽 → GPT-5 mini 순서로 대체
+      AI_PRIMARY: ${{ vars.AI_PRIMARY }}
+      EXAONE_API_KEY: ${{ secrets.EXAONE_API_KEY }}
+      EXAONE_BASE_URL: ${{ secrets.EXAONE_BASE_URL }}
+      EXAONE_MODEL: ${{ secrets.EXAONE_MODEL }}
+      EXAONE_MAX_TOKENS: ${{ secrets.EXAONE_MAX_TOKENS }}
+      EXAONE_KEY_EXPIRES_AT: ${{ vars.EXAONE_KEY_EXPIRES_AT }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
       NVIDIA_MAX_TOKENS: ${{ vars.NVIDIA_MAX_TOKENS }}
