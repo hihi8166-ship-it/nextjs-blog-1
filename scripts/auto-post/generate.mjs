@@ -17,6 +17,8 @@ import { FACETS, findOverlap, rankTopics, similarity } from "./topics.mjs";
 import { CATEGORY_SLUGS, repairQuotes, validateDraft } from "./validate.mjs";
 
 const MAX_REVISIONS = 2;
+/** 사실 검토 → 수정을 되풀이하는 최대 횟수. 마지막 회차는 남은 지적 문장을 빼거나 원문대로 바꾸게 한다 */
+const MAX_REVIEW_ROUNDS = 3;
 const SLOT_BUDGET_MS = 60 * 60_000; // 회차 하나에 쓰는 최대 시간
 const RUN_BUDGET_MS = 280 * 60_000; // 워크플로 제한(300분) 전에 정리하고 커밋 단계로 넘긴다
 
@@ -160,7 +162,7 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
   let laws = [];
   const sourceFailures = [];
   for (const t of ranked) {
-    const overlap = findOverlap(t, files);
+    const overlap = forcedTopic ? null : findOverlap(t, files); // 시험 생성(--topic)은 겹침 판단 없이 그 주제로 쓴다
     if (overlap) {
       note("overlap", { topic: t.key, post: `${overlap.post.status}/${overlap.post.slug}`, score: Number(overlap.score.toFixed(2)), reason: overlap.reason });
       continue;
@@ -219,11 +221,23 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
     if (Date.now() > deadline) problems.push({ kind: "review", detail: "시간 제한으로 사실 검토를 하지 못함" });
     else {
       let issues = await reviewDraft(env, { draft, evidence, composedText: reviewText(draft) });
-      if (issues.length && Date.now() < deadline) {
-        note("review", `사실 검토 지적 ${issues.length}건 → 수정 요청`);
-        draft = await writer.revise(issues.map((i) => ({ kind: i.type, detail: `${i.where} — ${i.detail}` })), "검토");
-        problems = check(draft);
-        if (!problems.length) issues = await reviewDraft(env, { draft, evidence, composedText: reviewText(draft) });
+      // 지적이 남으면 고쳐서 다시 검토한다. 고친 원고가 코드 검증에서 막히면 이전 원고와 지적으로 되돌아간다
+      for (let round = 1; issues.length && round <= MAX_REVIEW_ROUNDS && Date.now() < deadline; round++) {
+        const strict = round === MAX_REVIEW_ROUNDS;
+        note("review", `사실 검토 지적 ${issues.length}건 → ${strict ? "지적 문장 삭제·원문 대체" : "수정"} 요청 (${round}차)`);
+        let revised = await writer.revise(issues.map((i) => ({ kind: i.type, detail: `${i.where} — ${i.detail}` })), `검토${round}`, { strict });
+        let revisedProblems = check(revised);
+        if (revisedProblems.length && Date.now() < deadline) {
+          note("validation", `검토 ${round}차 수정본 코드 검증 문제 ${revisedProblems.length}건 → 수정 요청`);
+          revised = await writer.revise(revisedProblems, `검토${round}-검증`);
+          revisedProblems = check(revised);
+        }
+        if (revisedProblems.length) {
+          note("validation", `검토 ${round}차 수정본이 코드 검증 미통과 ${revisedProblems.length}건 — 이전 원고와 남은 지적으로 판정`);
+          break;
+        }
+        draft = revised;
+        issues = await reviewDraft(env, { draft, evidence, composedText: reviewText(draft) });
       }
       problems.push(...issues.map((i) => ({ kind: i.type, detail: `${i.where} — ${i.detail}` })));
     }

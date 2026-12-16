@@ -196,7 +196,10 @@ export async function fetchLaws(keys) {
  * 주제와 관련된 조문을 골라 근거 자료(evidence)로 만든다.
  * 각 조문에 E1, E2 … 식별자를 붙여 원고의 claims가 이를 가리키게 한다.
  */
-export function selectEvidence(laws, { must = [], boost = [] }, maxArticles = 14, maxChars = 14_000) {
+/** 근거 조문 한 개에 넣는 최대 글자 수. 짧으면 긴 조문의 뒤쪽 호·목이 잘려 사실 검토가 맞는 내용을 근거 없음으로 지적한다 */
+export const ARTICLE_MAX_CHARS = 6000;
+
+export function selectEvidence(laws, { must = [], boost = [] }, maxArticles = 14, maxChars = 20_000) {
   const scored = [];
   for (const law of laws) {
     for (const a of law.articles) {
@@ -213,7 +216,7 @@ export function selectEvidence(laws, { must = [], boost = [] }, maxArticles = 14
   let total = 0;
   for (const s of scored) {
     if (picked.length >= maxArticles) break;
-    const text = s.a.text.length > 2500 ? `${s.a.text.slice(0, 2500)}…` : s.a.text;
+    const text = s.a.text.length > ARTICLE_MAX_CHARS ? `${s.a.text.slice(0, ARTICLE_MAX_CHARS)}…` : s.a.text;
     if (total + text.length > maxChars && picked.length >= 4) continue;
     total += text.length;
     picked.push({
