@@ -17,7 +17,7 @@ import { currentSlot, upcomingSlots } from "./slot.mjs";
 import { postToRow, rowToPost } from "../../lib/db.ts";
 import { uniqueSlug } from "./store.mjs";
 import { TOPICS, findOverlap, rankTopics, similarity } from "./topics.mjs";
-import { checkClaims, checkStructure, checkTitle, reservedHeadings, repairQuotes, sanitizeLinks, unsupportedLegalRefs, unsupportedNumbers, validateDraft } from "./validate.mjs";
+import { checkClaims, checkStructure, checkTitle, emptyTableAnswers, reservedHeadings, repairQuotes, sanitizeLinks, unsupportedLegalRefs, unsupportedNumbers, validateDraft } from "./validate.mjs";
 import { checkPage, inspectHtml } from "./verify.mjs";
 
 // ── 회차 ─────────────────────────────────────────────
@@ -330,6 +330,14 @@ test("소제목 번호가 빠지거나 없는 섹션을 가리키면 잡는다",
   assert.deepEqual(checkStructure([sec("대상"), sec("절차")]), []);
   const bad = checkStructure([sec("자주 묻는 질문", "몇 일 걸리나요"), sec("5. 준비물", "위 4개 섹션의 질문")]);
   assert.equal(bad.length, 3);
+});
+
+test("요약표에서 답 없이 \"관할 기관 확인\"만 쓴 칸을 걸러낸다", () => {
+  const table = (a) => `| 궁금한 점 | 짧은 답 |\n| --- | --- |\n| 1만㎡면 되나요? | 미만이어야 합니다. |\n| 다른 구역은요? | ${a} |`;
+  assert.equal(emptyTableAnswers(table("관할 기관 확인")).length, 1);
+  assert.equal(emptyTableAnswers(table("관할 시·군에 확인 필요")).length, 1);
+  assert.deepEqual(emptyTableAnswers(table("법령에 정함이 없어 시·군에 확인합니다")), []);
+  assert.deepEqual(emptyTableAnswers(table("허용 시설입니다. 다른 인허가는 관할 기관 확인")), []);
 });
 
 test("본문에 자동 섹션 이름(관청 확인·참고 법령)을 소제목으로 쓰면 걸러낸다", () => {

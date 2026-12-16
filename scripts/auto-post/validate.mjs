@@ -217,6 +217,15 @@ export function reservedHeadings(headings, text) {
   );
 }
 
+/** "한눈에 보기" 표에서 답 없이 확인만 미룬 칸 (예: "| 질문 | 관할 기관 확인 |") */
+export function emptyTableAnswers(text) {
+  const rows = text.split("\n").filter((l) => /^\s*\|/.test(l) && !/^\s*\|[\s:|-]+\|\s*$/.test(l));
+  return rows
+    .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()))
+    .filter((cells) => cells.length >= 2 && /^(?:관할\s*(?:기관|관청|시·?군(?:·?구)?)(?:에|에서)?\s*확인(?:\s*필요)?|확인\s*필요|기관\s*확인)\.?$/.test(cells.at(-1)))
+    .map((cells) => `표의 "${cells[0]}" 답이 "${cells.at(-1)}"뿐입니다. 근거 조문으로 답할 수 있는 만큼 쓰거나, 답할 수 없으면 그 행을 빼고 to_confirm으로 옮기세요`);
+}
+
 /** 원고 전체 검증. 반환: [{ kind, detail }] */
 export function validateDraft(d, { evidence, laws }) {
   const problems = [];
@@ -236,6 +245,7 @@ export function validateDraft(d, { evidence, laws }) {
   if (!Array.isArray(d.to_confirm) || d.to_confirm.length < 1) f("to_confirm(관할 기관에 확인할 항목)을 1개 이상 쓰세요");
 
   const text = bodyText(d);
+  emptyTableAnswers(text).forEach(f);
   reservedHeadings([...d.sections.map((s) => s.heading), d.conclusion.heading], text).forEach(f);
   if (PERSONA.test(text)) f(`작성자 이력처럼 보이는 표현(${text.match(PERSONA)[0]})을 쓰지 마세요`);
   if (/^#\s/m.test(text)) f("본문에 # (h1)을 쓰지 마세요. 소제목은 ### 를 쓰세요");
