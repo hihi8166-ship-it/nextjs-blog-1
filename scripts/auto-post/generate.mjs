@@ -13,7 +13,7 @@ import { PIXABAY_LICENSE, fetchWebp, findImage } from "./pixabay.mjs";
 import { claimSlot, finishSlot, loadRuns, saveRun } from "./runs.mjs";
 import { upcomingSlots } from "./slot.mjs";
 import { readAllPosts, uniqueSlug, uploadImage, writePost } from "./store.mjs";
-import { FACETS, findOverlap, rankTopics, similarity } from "./topics.mjs";
+import { FACETS, TOPICS, findOverlap, rankTopics, similarity } from "./topics.mjs";
 import { CATEGORY_SLUGS, repairQuotes, validateDraft } from "./validate.mjs";
 
 const MAX_REVISIONS = 2;
@@ -143,7 +143,7 @@ export function usedPixabayIds(posts) {
 export const publishAtOf = (slot) => `${slot.date}T${slot.time}:00+09:00`;
 
 /** 회차 하나: 주제 → 근거 → 원고·검증·검토 → 이미지 → 저장 */
-export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }) {
+export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline, manual = false }) {
   takeModelsUsed(); // 이전 회차에서 남은 기록 비우기
   const files = await readAllPosts();
   const now = Date.now();
@@ -152,8 +152,9 @@ export async function generateSlot(slot, { dryRun, note, forcedTopic, deadline }
   // 1. 주제 선정 + 근거 확보
   let ranked = rankTopics(files);
   if (forcedTopic) {
-    if (!dryRun) throw new Error("--topic은 dry-run에서만 쓸 수 있습니다");
-    ranked = ranked.filter((t) => t.key === forcedTopic);
+    // 실제 저장은 사람이 지시한 재생성(manual)에서만: 보류한 글의 주제를 같은 회차에 다시 쓸 때
+    if (!dryRun && !manual) throw new Error("--topic은 dry-run에서만 쓸 수 있습니다");
+    ranked = (manual ? TOPICS : ranked).filter((t) => t.key === forcedTopic); // 재생성은 이미 쓴(보류된) 주제도 고를 수 있다
     if (!ranked.length) throw new Error(`주제를 찾을 수 없거나 이미 사용됨: ${forcedTopic}`);
   }
   const lawCache = new Map();
