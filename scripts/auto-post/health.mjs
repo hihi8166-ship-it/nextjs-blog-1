@@ -103,11 +103,14 @@ export async function healthMode() {
   if (!env.OPENAI_API_KEY) record("OpenAI(대체)", "not_configured", "OPENAI_API_KEY 없음 — EXAONE·NVIDIA가 모두 실패하면 그 회차는 생성되지 않습니다");
   else {
     try {
-      const res = await undiciFetch(`https://api.openai.com/v1/models/${gptModel(env)}`, {
-        headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
-        signal: AbortSignal.timeout(20_000),
+      // 모델 목록 조회는 단종된 모델도 통과시켜 실제로 짧게 호출해 본다
+      const res = await undiciFetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ model: gptModel(env), messages: [{ role: "user", content: "hi" }], max_completion_tokens: 16 }),
+        signal: AbortSignal.timeout(60_000),
       });
-      record(gptRole, res.ok ? "ok" : "error", res.ok ? (primary === "GPT" ? `주 모델 ${gptModel(env)} · API 인증 정상` : `마지막 대체 모델 ${gptModel(env)} 준비됨 (EXAONE·NVIDIA 실패 시에만 사용)`) : `HTTP ${res.status} — OpenAI 키·결제 상태 확인 필요`);
+      record(gptRole, res.ok ? "ok" : "error", res.ok ? (primary === "GPT" ? `주 모델 ${gptModel(env)} · API 인증 정상` : `마지막 대체 모델 ${gptModel(env)} 준비됨 (EXAONE·NVIDIA 실패 시에만 사용)`) : `모델 ${gptModel(env)} 호출 HTTP ${res.status} — 모델 단종이면 OPENAI_MODEL을, 아니면 OpenAI 키·결제 상태를 확인해 주세요`);
     } catch (e) {
       record(gptRole, "error", e.message);
     }

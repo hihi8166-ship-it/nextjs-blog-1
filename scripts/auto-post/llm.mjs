@@ -116,7 +116,7 @@ const blocked = new Map();
 export const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 export const nvidiaModel = (env) => env.NVIDIA_MODEL || "nvidia/nemotron-3-ultra-550b-a55b";
 /** GPT 모델 id (OPENAI_MODEL, 예전 이름 FALLBACK_MODEL도 읽는다) */
-export const gptModel = (env) => env.OPENAI_MODEL || env.FALLBACK_MODEL || "gpt-5-mini";
+export const gptModel = (env) => env.OPENAI_MODEL || env.FALLBACK_MODEL || "gpt-5.4-mini"; // gpt-5-mini는 단종(404)
 /** 이번 글을 쓰는 데 실제로 쓴 모델 (generate.mjs가 회차마다 takeModelsUsed()로 꺼낸다) */
 let modelsUsed = new Set();
 
