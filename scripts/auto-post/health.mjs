@@ -67,7 +67,7 @@ export async function healthMode() {
     const exp = keyExpiry(env.EXAONE_KEY_EXPIRES_AT);
     try {
       const res = await undiciFetch(`${env.EXAONE_BASE_URL.replace(/\/+$/, "")}/models`, { headers: { Authorization: `Bearer ${env.EXAONE_API_KEY}` }, signal: AbortSignal.timeout(20_000) });
-      const role = primary === "EXAONE" ? "주 모델" : "대체 모델";
+      const role = primary === "EXAONE" ? "주 모델" : primary === "GPT" ? "대체 모델 (GPT 토큰 부족 시에만)" : "대체 모델";
       if (res.status === 401 || res.status === 403) record("EXAONE", "error", `API 키 인증 실패(HTTP ${res.status}) — GitHub Secrets의 EXAONE_API_KEY를 새 키로 바꿔 주세요`);
       else if (exp && exp.daysLeft <= 7) record("EXAONE", "error", `API 키 ${exp.daysLeft < 0 ? `만료됨(${exp.date})` : `${exp.daysLeft}일 후 만료(${exp.date})`} — 새 키로 바꾸거나 변수 AI_PRIMARY=nvidia로 주 모델을 바꿔 주세요`);
       else if (res.ok) record("EXAONE", "ok", `${role} · API 인증·응답 정상${exp ? ` · 키 만료 ${exp.date} (${exp.daysLeft}일 남음)` : ""}`);
@@ -80,7 +80,8 @@ export async function healthMode() {
   // NVIDIA: 1토큰짜리 호출(모델 목록은 키 없이도 열려 인증 확인이 안 된다) + API 키 만료일 알림 (GitHub 변수 NVIDIA_KEY_EXPIRES_AT, 7일 전부터 경고)
   const expiry = keyExpiry(env.NVIDIA_KEY_EXPIRES_AT);
   const fallback = env.OPENAI_API_KEY ? ` 그동안 ${gptModel(env)}로 대체해 생성합니다.` : "";
-  if (!env.NVIDIA_API_KEY) record("NVIDIA", "not_configured", "NVIDIA_API_KEY 없음");
+  if (primary === "GPT") record("NVIDIA", "ok", "사용 안 함 (AI_PRIMARY=gpt: GPT만 쓰고 토큰 부족 시 EXAONE)");
+  else if (!env.NVIDIA_API_KEY) record("NVIDIA", "not_configured", "NVIDIA_API_KEY 없음");
   else {
     try {
       const res = await undiciFetch(`${NVIDIA_BASE_URL}/chat/completions`, {

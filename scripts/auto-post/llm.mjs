@@ -109,6 +109,7 @@ where에는 원고의 해당 문장을 그대로 복사하고, detail에는 근�
 
 // ── 모델 호출 순서: 주 모델(AI_PRIMARY: exaone | nvidia | gpt, 기본 exaone) → 나머지 (EXAONE → NVIDIA → GPT 순) ──
 // 키가 없는 모델은 건너뛴다. GitHub에서는 변수 AI_PRIMARY로 코드 수정 없이 주 모델을 바꾼다.
+// AI_PRIMARY=gpt: GPT만 쓰고, GPT가 토큰·크레딧 부족(HTTP 429)일 때만 EXAONE로 바꾼다. NVIDIA는 쓰지 않는다.
 const FALLBACK_TIMEOUT_MS = 600_000;
 /** 이번 실행에서 더 부르지 않는 모델과 그 이유 (키 만료·인증 실패, 하루 호출 한도 소진) */
 const blocked = new Map();
@@ -133,12 +134,16 @@ export function primaryModel(env) {
   return "EXAONE";
 }
 
+/** GPT 전용 모드에서 EXAONE로 넘어가는 실패: 토큰·크레딧 부족 또는 토큰 한도 초과 (HTTP 429) */
+export const isTokenShortage = (e) => e?.status === 429;
+
 function providers(env) {
   const list = [];
+  const gptOnly = env.AI_PRIMARY === "gpt" && env.OPENAI_API_KEY;
   if (env.EXAONE_API_KEY && env.EXAONE_BASE_URL && env.EXAONE_MODEL) {
     list.push({ name: "EXAONE", label: "EXAONE", baseUrl: env.EXAONE_BASE_URL, apiKey: env.EXAONE_API_KEY, model: env.EXAONE_MODEL, maxTokens: Number(env.EXAONE_MAX_TOKENS) || 16000, timeoutMs: REQUEST_TIMEOUT_MS });
   }
-  if (env.NVIDIA_API_KEY) {
+  if (env.NVIDIA_API_KEY && !gptOnly) {
     list[env.AI_PRIMARY === "nvidia" ? "unshift" : "push"]({ name: "NVIDIA", baseUrl: NVIDIA_BASE_URL, apiKey: env.NVIDIA_API_KEY, model: nvidiaModel(env), maxTokens: Number(env.NVIDIA_MAX_TOKENS) || 32_000, timeoutMs: REQUEST_TIMEOUT_MS, stream: true });
   }
   if (env.OPENAI_API_KEY) {
@@ -196,6 +201,7 @@ async function callProvider(p, messages, { temperature, label, attempts }) {
         const err = new Error(`${p.name} HTTP ${res.status}: ${text.slice(0, 200)}`);
         err.status = res.status;
         err.dayRemaining = res.headers.get("x-day-rate-limit-remaining");
+        err.quota = /insufficient_quota/.test(text); // OpenAI 크레딧 소진 (본문 앞 200자 밖에 있을 수 있다)
         throw err;
       }
       let content, finish, usage;
@@ -219,6 +225,7 @@ async function callProvider(p, messages, { temperature, label, attempts }) {
       console.warn(`  ${p.name} ${label} 호출 실패 (${attempt}/${attempts}, ${((Date.now() - started) / 1000).toFixed(0)}초): ${e.message}${cause ? ` (${cause})` : ""}`);
       if (e.status === 401 || e.status === 403) break; // 키 만료·인증 실패: 재시도해도 같다
       if (e.status === 429 && e.dayRemaining === "0") break; // 하루 한도 소진
+      if (e.status === 429 && e.quota) break; // 크레딧 소진: 기다려도 같다
       if (e.status && e.status >= 400 && e.status < 500 && e.status !== 429) break;
       if (attempt < attempts) await new Promise((r) => setTimeout(r, e.status === 429 ? 30_000 * attempt : 5_000 * attempt));
     }
@@ -231,7 +238,8 @@ async function chat(env, messages, { temperature = 0.6, label = "" } = {}) {
   if (list.length === 0) throw new ApiError(`${label} 호출 불가: 사용할 수 있는 모델이 없습니다${blocked.size ? ` (${blockedReasons()})` : ""}`);
   const errors = [];
   for (const [i, p] of list.entries()) {
-    const hasFallback = i < list.length - 1;
+    const gptOnly = env.AI_PRIMARY === "gpt" && p.name === "GPT";
+    const hasFallback = i < list.length - 1 && !gptOnly;
     try {
       // 대체 모델이 있으면 1번만 시도한다 (시간 초과 재시도에 최대 15분이 더 걸리므로)
       return await callProvider(p, messages, { temperature, label, attempts: hasFallback ? 1 : 2 });
@@ -239,6 +247,12 @@ async function chat(env, messages, { temperature = 0.6, label = "" } = {}) {
       errors.push(`${p.name}: ${e.message}`);
       if (p.name !== "GPT" && (e.status === 401 || e.status === 403)) blocked.set(p.name, `인증 실패 HTTP ${e.status} (API 키 만료 가능성)`);
       if (e.status === 429 && e.dayRemaining === "0") blocked.set(p.name, "오늘 호출 한도 소진");
+      if (gptOnly) {
+        if (!isTokenShortage(e) || i === list.length - 1) break; // 토큰 부족이 아니면 EXAONE로 넘기지 않는다
+        if (e.quota) blocked.set("GPT", "크레딧(토큰) 소진");
+        console.warn(`  → GPT 토큰 부족: ${list[i + 1].name}(${list[i + 1].model})로 대체`);
+        continue;
+      }
       if (hasFallback) console.warn(`  → ${list[i + 1].name}(${list[i + 1].model})로 대체`);
     }
   }
