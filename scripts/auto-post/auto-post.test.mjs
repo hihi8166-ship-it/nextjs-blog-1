@@ -285,14 +285,16 @@ test("검색어 단어가 태그에 없으면 관련도가 낮다", () => {
   assert.ok(relevance("farm shed field", "city, night, building") < 0.5);
 });
 
-test("가로 1600px 이하 WebP로 바꾼다", async () => {
+test("가장자리를 잘라 가공한 가로 1600px 이하 WebP로 바꾼다", async () => {
   const png = await sharp({ create: { width: 3000, height: 1500, channels: 3, background: "#4a7" } }).png().toBuffer();
-  const out = await toWebp(png);
+  const out = await toWebp(png, 123);
   assert.equal(out.width, 1600);
-  assert.equal(out.height, 800);
-  assert.equal((await sharp(out.buffer).metadata()).format, "webp");
-  const small = await toWebp(await sharp({ create: { width: 800, height: 400, channels: 3, background: "#000" } }).png().toBuffer());
-  assert.equal(small.width, 800); // 작은 사진은 키우지 않는다
+  assert.equal(out.height, 800); // 비율은 유지
+  const meta = await sharp(out.buffer).metadata();
+  assert.equal(meta.format, "webp");
+  assert.equal(meta.exif, undefined); // 메타데이터 제거
+  const small = await toWebp(await sharp({ create: { width: 800, height: 400, channels: 3, background: "#000" } }).png().toBuffer(), 1);
+  assert.ok(small.width < 800 && small.width >= 740); // 작은 사진은 키우지 않고 가장자리만 잘린다
 });
 
 test("다른 글이 쓴 Pixabay 사진 id를 모은다", () => {

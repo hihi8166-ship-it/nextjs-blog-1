@@ -3,6 +3,8 @@
 // - 맞는 사진이 없으면 null을 돌려준다 (무관한 기본 사진으로 채우지 않는다).
 // - Pixabay API 약관상 이미지 URL을 영구적으로 직접 링크(hotlink)하면 안 되므로 내려받아
 //   가로 1600px 이하 WebP로 바꿔 Supabase Storage(choinseo-images/pixabay/<id>.webp)에 저장한다 (store.mjs).
+// - 원본을 그대로 올리지 않고 가공한다 (toWebp): 가장자리를 5~7% 잘라 구도를 바꾸고, 밝기·채도·대비와 선명도를 조금 손보고,
+//   메타데이터를 지운 WebP로 다시 만든다. 사진의 내용(무엇을 찍었는지)은 바꾸지 않는다 — 좌우 반전·합성·글자 넣기 없음.
 // - 라이선스: Pixabay Content License (https://pixabay.com/service/license-summary/) — 출처 표기는 의무가 아니지만 기록·표시한다.
 
 import sharp from "sharp";
@@ -74,14 +76,32 @@ export async function downloadImage(url) {
 
 export const MAX_WIDTH = 1600;
 
-/** 가로 MAX_WIDTH px 이하 WebP로 변환 (메타데이터 제거). 반환: { buffer, width, height } */
-export async function toWebp(input) {
-  const { data, info } = await sharp(input).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
+/**
+ * 사진 가공 + 가로 MAX_WIDTH px 이하 WebP 변환 (메타데이터 제거). seed(사진 id)에 따라 자르는 양·위치가 달라진다.
+ * 반환: { buffer, width, height }
+ */
+export async function toWebp(input, seed = 0) {
+  const base = await sharp(input).rotate().toBuffer({ resolveWithObject: true }); // EXIF 방향을 먼저 반영
+  const { width: w, height: h } = base.info;
+  const n = Math.abs(Number(seed) || 0);
+  const trim = 0.05 + (n % 3) * 0.01; // 5~7%
+  const cw = Math.round(w * (1 - trim));
+  const ch = Math.round(h * (1 - trim));
+  const left = Math.round((w - cw) * ((n % 5) / 4)); // 좌우 위치는 사진마다 다르게
+  const top = Math.round((h - ch) / 2);
+  const { data, info } = await sharp(base.data)
+    .extract({ left, top, width: cw, height: ch })
+    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+    .modulate({ brightness: 1.03, saturation: 1.07 })
+    .linear(1.04, -4) // 대비를 조금 올린다
+    .sharpen({ sigma: 0.6 })
+    .webp({ quality: 80 })
+    .toBuffer({ resolveWithObject: true });
   return { buffer: data, width: info.width, height: info.height };
 }
 
 /** 사진을 내려받아 WebP로 변환. 반환: { buffer, width, height } */
 export async function fetchWebp(found) {
   const { buffer } = await downloadImage(found.imageURL);
-  return toWebp(buffer);
+  return toWebp(buffer, found.id);
 }

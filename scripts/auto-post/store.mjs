@@ -47,9 +47,9 @@ export async function writePost(post, status) {
   unwrap(await db().from("posts").insert(postToRow(post, status)), "글 저장");
 }
 
-/** WebP 이미지를 올리고 공개 주소를 돌려준다. 파일 이름의 Pixabay id로 재사용 여부를 가린다 */
+/** 가공한 WebP 이미지를 올리고 공개 주소를 돌려준다. 파일 이름의 Pixabay id로 재사용 여부를 가린다 (<id>.v2.webp: 가공본) */
 export async function uploadImage(id, buffer) {
-  const path = `pixabay/${id}.webp`;
+  const path = `pixabay/${id}.v2.webp`;
   const bucket = db().storage.from(IMAGE_BUCKET);
   unwrap(await bucket.upload(path, buffer, { contentType: "image/webp", cacheControl: "31536000", upsert: true }), "이미지 업로드");
   return bucket.getPublicUrl(path).data.publicUrl;
